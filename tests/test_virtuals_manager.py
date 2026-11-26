@@ -702,7 +702,8 @@ def test_apply_global_config_counts_refusals_apart_from_skips(
     ledfx: MagicMock, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     ledfx.virtuals.set_effect(BIRD, "gradient", cfg({}))
-    ledfx.virtuals.set_effect(VirtualIdStr("matrix"), "rainbow", cfg({}))
+    # A diagnostic effect has no gradient setting at all
+    ledfx.virtuals.set_effect(VirtualIdStr("matrix"), "metro", cfg({}))
     bird = ledfx.virtuals.get_or_raise(BIRD).active_effect
     assert bird is not None
 
@@ -710,7 +711,7 @@ def test_apply_global_config_counts_refusals_apart_from_skips(
         raise ValueError("refused")
 
     monkeypatch.setattr(bird, "update_config", refuse)
-    # matrix has no gradient setting: skipped; bird refuses: failed.
+    # matrix runs an effect with no gradient setting: skipped; bird refuses: failed.
     assert ledfx.virtuals.apply_global_config(
         GlobalEffectUpdate(gradient="Dancefloor")
     ) == ApplyConfigResult(updated=0, skipped=1, failed=1)

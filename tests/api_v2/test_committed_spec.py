@@ -47,8 +47,12 @@ def test_committed_spec_is_current() -> None:
 # effect type adds its own config and state components, 12 to 14 KB apiece.
 # Raised to 2.8 MB with the 62 Corsair effects (2.64 MB measured), then to 3.7 MB
 # with 75 more (3.48 MB measured), then to 5 MB with 100 more (4.58 MB measured),
-# and back to 3.7 MB once 88 of them were removed (3.40 MB measured).
-SPEC_BUDGET_BYTES = 3_700_000
+# and back to 3.7 MB once 88 of them were removed (3.40 MB measured), then to 4.1 MB
+# with the 23 Room effects (3.79 MB measured), then to 4.6 MB with 20 more (4.02 MB
+# measured), and back to 3.7 MB once 48 Room effects were removed (3.69 MB measured),
+# then to 4.1 MB with the three gradient settings added to the 100 effects with no
+# gradient of their own, and the speed of the Room effects (4.01 MB measured).
+SPEC_BUDGET_BYTES = 4_100_000
 
 
 def test_committed_spec_size_within_budget() -> None:

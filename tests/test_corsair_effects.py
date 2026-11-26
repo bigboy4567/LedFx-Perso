@@ -9,75 +9,64 @@ from numpy.typing import NDArray
 
 from ledfx.effects import Effect
 from ledfx.effects.audio import AudioReactiveEffect
-from ledfx.effects.fan_aurora import FanAurora
-from ledfx.effects.fan_bar_counter import FanBarCounter
-from ledfx.effects.fan_battery import FanBattery
-from ledfx.effects.fan_bounce import FanBounce
-from ledfx.effects.fan_breathe import FanBreathe
-from ledfx.effects.fan_butterfly import FanButterfly
-from ledfx.effects.fan_cascade import FanCascade
-from ledfx.effects.fan_chase import FanChase
-from ledfx.effects.fan_clock import FanClock
-from ledfx.effects.fan_color_wheel import FanColorWheel
-from ledfx.effects.fan_comets import FanComets
-from ledfx.effects.fan_dice import FanDice
-from ledfx.effects.fan_eyes import FanEyes
-from ledfx.effects.fan_fire import FanFire
-from ledfx.effects.fan_fireworks import FanFireworks
-from ledfx.effects.fan_gauges import FanGauges
-from ledfx.effects.fan_glitch import FanGlitch
+from ledfx.effects.desk_comets import DeskComets
+from ledfx.effects.desk_meter import DeskMeter
+from ledfx.effects.desk_ping_pong import DeskPingPong
+from ledfx.effects.desk_pulse import DeskPulse
+from ledfx.effects.desk_rainbow import DeskRainbow
+from ledfx.effects.desk_spectrum import DeskSpectrum
+from ledfx.effects.desk_sweep import DeskSweep
+from ledfx.effects.fan_crossfire import FanCrossfire
+from ledfx.effects.fan_drums import FanDrums
+from ledfx.effects.fan_flare import FanFlare
+from ledfx.effects.fan_flutter import FanFlutter
+from ledfx.effects.fan_gate import FanGate
+from ledfx.effects.fan_groove import FanGroove
 from ledfx.effects.fan_kaleidoscope import FanKaleidoscope
-from ledfx.effects.fan_lava import FanLava
-from ledfx.effects.fan_meter import FanMeter
-from ledfx.effects.fan_metronome import FanMetronome
-from ledfx.effects.fan_note_color import FanNoteColor
-from ledfx.effects.fan_pinwheel import FanPinwheel
-from ledfx.effects.fan_planets import FanPlanets
+from ledfx.effects.fan_lasers import FanLasers
+from ledfx.effects.fan_liquid import FanLiquid
+from ledfx.effects.fan_moire import FanMoire
 from ledfx.effects.fan_plasma import FanPlasma
-from ledfx.effects.fan_pop import FanPop
 from ledfx.effects.fan_pulse import FanPulse
-from ledfx.effects.fan_rain import FanRain
-from ledfx.effects.fan_rainbow import FanRainbow
-from ledfx.effects.fan_relay import FanRelay
-from ledfx.effects.fan_ripple import FanRipple
-from ledfx.effects.fan_riser import FanRiser
-from ledfx.effects.fan_rotor import FanRotor
-from ledfx.effects.fan_scanner import FanScanner
+from ledfx.effects.fan_quake import FanQuake
+from ledfx.effects.fan_shimmer import FanShimmer
+from ledfx.effects.fan_sidechain import FanSidechain
 from ledfx.effects.fan_siren import FanSiren
-from ledfx.effects.fan_snake import FanSnake
 from ledfx.effects.fan_sparks import FanSparks
-from ledfx.effects.fan_spectrum import FanSpectrum
-from ledfx.effects.fan_stack import FanStack
-from ledfx.effects.fan_starfield import FanStarfield
-from ledfx.effects.fan_storm import FanStorm
-from ledfx.effects.fan_strobe import FanStrobe
-from ledfx.effects.fan_timer import FanTimer
-from ledfx.effects.fan_traffic_light import FanTrafficLight
-from ledfx.effects.fan_turntables import FanTurntables
-from ledfx.effects.fan_vortex import FanVortex
-from ledfx.effects.fan_wave import FanWave
-from ledfx.effects.fan_yin_yang import FanYinYang
+from ledfx.effects.fan_spokes import FanSpokes
+from ledfx.effects.fan_theremin import FanTheremin
+from ledfx.effects.fan_thermal import FanThermal
 from ledfx.effects.key_aurora import KeyAurora
 from ledfx.effects.key_bounce import KeyBounce
 from ledfx.effects.key_bouncing_logo import KeyBouncingLogo
 from ledfx.effects.key_breathe import KeyBreathe
+from ledfx.effects.key_climb import KeyClimb
 from ledfx.effects.key_color_wheel import KeyColorWheel
+from ledfx.effects.key_crossfire import KeyCrossfire
 from ledfx.effects.key_drum_kit import KeyDrumKit
 from ledfx.effects.key_equalizer import KeyEqualizer
 from ledfx.effects.key_fire import KeyFire
 from ledfx.effects.key_fireflies import KeyFireflies
 from ledfx.effects.key_fireworks import KeyFireworks
+from ledfx.effects.key_flare import KeyFlare
 from ledfx.effects.key_fountain import KeyFountain
+from ledfx.effects.key_gate import KeyGate
 from ledfx.effects.key_glitch import KeyGlitch
+from ledfx.effects.key_groove import KeyGroove
 from ledfx.effects.key_kaleidoscope import KeyKaleidoscope
+from ledfx.effects.key_lanes import KeyLanes
+from ledfx.effects.key_lasers import KeyLasers
 from ledfx.effects.key_lava_lamp import KeyLavaLamp
 from ledfx.effects.key_level import KeyLevel
+from ledfx.effects.key_liquid import KeyLiquid
 from ledfx.effects.key_marquee import KeyMarquee, text_bitmap
 from ledfx.effects.key_meteors import KeyMeteors
+from ledfx.effects.key_moire import KeyMoire
 from ledfx.effects.key_notes import KeyNotes
 from ledfx.effects.key_ocean import KeyOcean
 from ledfx.effects.key_plasma import KeyPlasma
 from ledfx.effects.key_pong import KeyPong
+from ledfx.effects.key_quake import KeyQuake
 from ledfx.effects.key_radar import KeyRadar
 from ledfx.effects.key_radial_eq import KeyRadialEq
 from ledfx.effects.key_rain import KeyRain
@@ -86,59 +75,45 @@ from ledfx.effects.key_raindrops import KeyRaindrops
 from ledfx.effects.key_ripple import KeyRipple
 from ledfx.effects.key_rows import KeyRows
 from ledfx.effects.key_scanner import KeyScanner
+from ledfx.effects.key_sidechain import KeySidechain
 from ledfx.effects.key_spectrogram import KeySpectrogram
 from ledfx.effects.key_spiral import KeySpiral
 from ledfx.effects.key_split import KeySplit
 from ledfx.effects.key_spotlight import KeySpotlight
+from ledfx.effects.key_starburst import KeyStarburst
 from ledfx.effects.key_storm import KeyStorm
 from ledfx.effects.key_strobe import KeyStrobe
+from ledfx.effects.key_theremin import KeyTheremin
+from ledfx.effects.key_thermal import KeyThermal
 from ledfx.effects.key_timer import KeyTimer
 from ledfx.effects.key_tunnel import KeyTunnel
 from ledfx.effects.key_twinkle import KeyTwinkle
 from ledfx.effects.key_warp import KeyWarp
 from ledfx.effects.key_wave import KeyWave
-from ledfx.effects.mat_aurora import MatAurora
-from ledfx.effects.mat_battery import MatBattery
-from ledfx.effects.mat_beat_counter import MatBeatCounter
-from ledfx.effects.mat_binary import MatBinary
-from ledfx.effects.mat_breathe import MatBreathe
-from ledfx.effects.mat_chase import MatChase
-from ledfx.effects.mat_comets import MatComets
-from ledfx.effects.mat_converge import MatConverge
+from ledfx.effects.key_wipe import KeyWipe
+from ledfx.effects.mat_alternate import MatAlternate
 from ledfx.effects.mat_drum_kit import MatDrumKit
-from ledfx.effects.mat_embers import MatEmbers
-from ledfx.effects.mat_fire import MatFire
-from ledfx.effects.mat_fireworks import MatFireworks
-from ledfx.effects.mat_flow import MatFlow
-from ledfx.effects.mat_fountain import MatFountain
-from ledfx.effects.mat_glitch import MatGlitch
-from ledfx.effects.mat_halfpipe import MatHalfpipe
-from ledfx.effects.mat_history import MatHistory
-from ledfx.effects.mat_lava_lamp import MatLavaLamp
-from ledfx.effects.mat_level import MatLevel
-from ledfx.effects.mat_meter import MatMeter
-from ledfx.effects.mat_neon import MatNeon
-from ledfx.effects.mat_note_color import MatNoteColor
+from ledfx.effects.mat_echo import MatEcho
+from ledfx.effects.mat_flare import MatFlare
+from ledfx.effects.mat_flutter import MatFlutter
+from ledfx.effects.mat_fold import MatFold
+from ledfx.effects.mat_gate import MatGate
+from ledfx.effects.mat_liquid import MatLiquid
+from ledfx.effects.mat_overload import MatOverload
 from ledfx.effects.mat_plasma import MatPlasma
-from ledfx.effects.mat_pop import MatPop
-from ledfx.effects.mat_pulse_line import MatPulseLine
-from ledfx.effects.mat_rain import MatRain
-from ledfx.effects.mat_rainbow import MatRainbow
-from ledfx.effects.mat_ripples import MatRipples
+from ledfx.effects.mat_shimmer import MatShimmer
+from ledfx.effects.mat_shuttle import MatShuttle
+from ledfx.effects.mat_sidechain import MatSidechain
 from ledfx.effects.mat_siren import MatSiren
-from ledfx.effects.mat_snake import MatSnake
 from ledfx.effects.mat_sparkle import MatSparkle
 from ledfx.effects.mat_spectrum import MatSpectrum
-from ledfx.effects.mat_splash import MatSplash
+from ledfx.effects.mat_spin import MatSpin
 from ledfx.effects.mat_split import MatSplit
-from ledfx.effects.mat_spotlight import MatSpotlight
-from ledfx.effects.mat_starfield import MatStarfield
 from ledfx.effects.mat_storm import MatStorm
 from ledfx.effects.mat_strobe import MatStrobe
-from ledfx.effects.mat_tempo_gauge import MatTempoGauge
-from ledfx.effects.mat_timer import MatTimer
-from ledfx.effects.mat_tug_of_war import MatTugOfWar
-from ledfx.effects.mat_wave import MatWave
+from ledfx.effects.mat_theremin import MatTheremin
+from ledfx.effects.mat_thermal import MatThermal
+from ledfx.effects.mat_wipe import MatWipe
 from ledfx.effects.mouse_meter import MouseMeter
 from ledfx.effects.mouse_mood import MouseMood
 from ledfx.effects.mouse_pulse import MousePulse
@@ -146,18 +121,49 @@ from ledfx.effects.mouse_rainbow import MouseRainbow
 from ledfx.effects.mouse_strobe import MouseStrobe
 from ledfx.effects.pump_collide import PumpCollide
 from ledfx.effects.pump_comets import PumpComets
+from ledfx.effects.pump_drums import PumpDrums
+from ledfx.effects.pump_echo import PumpEcho
+from ledfx.effects.pump_flutter import PumpFlutter
+from ledfx.effects.pump_fold import PumpFold
+from ledfx.effects.pump_gate import PumpGate
+from ledfx.effects.pump_groove import PumpGroove
+from ledfx.effects.pump_liquid import PumpLiquid
+from ledfx.effects.pump_moire import PumpMoire
+from ledfx.effects.pump_overload import PumpOverload
+from ledfx.effects.pump_quake import PumpQuake
+from ledfx.effects.pump_shimmer import PumpShimmer
+from ledfx.effects.pump_sidechain import PumpSidechain
 from ledfx.effects.pump_split import PumpSplit
+from ledfx.effects.pump_spokes import PumpSpokes
 from ledfx.effects.pump_storm import PumpStorm
 from ledfx.effects.pump_strobe import PumpStrobe
+from ledfx.effects.pump_thermal import PumpThermal
+from ledfx.effects.pump_wipe import PumpWipe
 from ledfx.effects.ram_bounce import RamBounce
 from ledfx.effects.ram_center_pulse import RamCenterPulse
+from ledfx.effects.ram_crossfire import RamCrossfire
 from ledfx.effects.ram_drum_kit import RamDrumKit
+from ledfx.effects.ram_echo import RamEcho
 from ledfx.effects.ram_fire import RamFire
+from ledfx.effects.ram_flare import RamFlare
+from ledfx.effects.ram_flutter import RamFlutter
+from ledfx.effects.ram_fold import RamFold
+from ledfx.effects.ram_gate import RamGate
+from ledfx.effects.ram_lasers import RamLasers
+from ledfx.effects.ram_liquid import RamLiquid
 from ledfx.effects.ram_meter import RamMeter
 from ledfx.effects.ram_mirror_meter import RamMirrorMeter
+from ledfx.effects.ram_overload import RamOverload
 from ledfx.effects.ram_plasma import RamPlasma
+from ledfx.effects.ram_quake import RamQuake
+from ledfx.effects.ram_shimmer import RamShimmer
+from ledfx.effects.ram_sidechain import RamSidechain
 from ledfx.effects.ram_strobe import RamStrobe
+from ledfx.effects.ram_theremin import RamTheremin
+from ledfx.effects.ram_thermal import RamThermal
+from ledfx.effects.ram_wipe import RamWipe
 from ledfx.effects.rig_wave import RigWave
+from ledfx.effects.utils import corsair
 from ledfx.effects.utils.corsair import (
     BAR,
     CORSAIR_CATEGORY,
@@ -166,40 +172,29 @@ from ledfx.effects.utils.corsair import (
     G_KEY,
     KEY,
     LOGO,
+    WALL_LEDS,
+    CorsairEffect,
     aio_layout,
+    desk_layout,
     fan_layout,
-    fan_xy,
     keyboard_layout,
     keyboard_rows,
     mat_height,
     mat_layout,
     ram_layout,
     rig_layout,
-    stack_height,
 )
+from ledfx.effects.utils.corsair_moves import device_shape
 from tests import test_custom_effects as custom
-from tests.test_custom_effects import FakeAudio, frame, literal_options, run
+from tests.test_custom_effects import FPS, FakeAudio, frame, literal_options, run
 
 CORSAIR_EFFECTS: list[type[AudioReactiveEffect]] = [
-    FanRotor,
-    FanMeter,
-    FanCascade,
     RamMeter,
     KeyRipple,
     KeyEqualizer,
-    MatSplash,
-    MatMeter,
     RigWave,
-    FanButterfly,
-    FanChase,
-    FanFire,
-    FanLava,
-    FanPinwheel,
-    FanPlanets,
     FanPulse,
     FanSparks,
-    FanStack,
-    FanVortex,
     PumpSplit,
     RamCenterPulse,
     RamFire,
@@ -214,31 +209,10 @@ CORSAIR_EFFECTS: list[type[AudioReactiveEffect]] = [
     KeySpotlight,
     KeyTwinkle,
     KeyWave,
-    MatBeatCounter,
-    MatChase,
-    MatComets,
-    MatConverge,
-    MatFire,
-    MatFlow,
-    MatHalfpipe,
     MatSparkle,
     MatSplit,
     MousePulse,
-    FanAurora,
-    FanBounce,
-    FanBreathe,
-    FanDice,
-    FanMetronome,
-    FanRain,
-    FanRelay,
     FanSiren,
-    FanSpectrum,
-    FanStarfield,
-    FanStorm,
-    FanStrobe,
-    FanTimer,
-    FanTrafficLight,
-    FanYinYang,
     PumpCollide,
     PumpStrobe,
     RamBounce,
@@ -255,41 +229,12 @@ CORSAIR_EFFECTS: list[type[AudioReactiveEffect]] = [
     KeyStorm,
     KeyStrobe,
     KeyWarp,
-    MatAurora,
-    MatBreathe,
-    MatFireworks,
-    MatGlitch,
-    MatLavaLamp,
-    MatPulseLine,
-    MatRain,
-    MatRainbow,
-    MatRipples,
     MatSiren,
-    MatSnake,
     MatSpectrum,
     MatStrobe,
-    MatTimer,
     MouseMood,
-    FanBarCounter,
-    FanBattery,
-    FanClock,
-    FanColorWheel,
-    FanComets,
-    FanEyes,
-    FanFireworks,
-    FanGauges,
-    FanGlitch,
     FanKaleidoscope,
-    FanNoteColor,
     FanPlasma,
-    FanPop,
-    FanRainbow,
-    FanRipple,
-    FanRiser,
-    FanScanner,
-    FanSnake,
-    FanTurntables,
-    FanWave,
     PumpComets,
     PumpStorm,
     RamDrumKit,
@@ -310,29 +255,105 @@ CORSAIR_EFFECTS: list[type[AudioReactiveEffect]] = [
     KeyRaindrops,
     KeyTimer,
     KeyTunnel,
-    MatBattery,
-    MatBinary,
     MatDrumKit,
-    MatEmbers,
-    MatFountain,
-    MatHistory,
-    MatLevel,
-    MatNeon,
-    MatNoteColor,
     MatPlasma,
-    MatPop,
-    MatSpotlight,
-    MatStarfield,
     MatStorm,
-    MatTempoGauge,
-    MatTugOfWar,
-    MatWave,
     MouseMeter,
     MouseRainbow,
     MouseStrobe,
+    DeskSweep,
+    DeskComets,
+    DeskMeter,
+    DeskPingPong,
+    DeskSpectrum,
+    DeskRainbow,
+    DeskPulse,
 ]
-# The pixel counts of the gear as the bridge streams it, and of its two groups
-GEAR_COUNTS = [16, 24, 40, 48, 112, 134, 262]
+# Ten more for each device, every one of them following the music
+NEW_DEVICE_EFFECTS: list[type[AudioReactiveEffect]] = [
+    FanCrossfire,
+    FanDrums,
+    FanGate,
+    FanLasers,
+    FanLiquid,
+    FanQuake,
+    FanShimmer,
+    FanSidechain,
+    FanSpokes,
+    FanThermal,
+    KeyClimb,
+    KeyCrossfire,
+    KeyGate,
+    KeyLanes,
+    KeyLasers,
+    KeyLiquid,
+    KeyQuake,
+    KeySidechain,
+    KeyStarburst,
+    KeyThermal,
+    MatAlternate,
+    MatEcho,
+    MatGate,
+    MatLiquid,
+    MatOverload,
+    MatShimmer,
+    MatShuttle,
+    MatSidechain,
+    MatSpin,
+    MatThermal,
+    PumpDrums,
+    PumpEcho,
+    PumpGate,
+    PumpLiquid,
+    PumpOverload,
+    PumpQuake,
+    PumpShimmer,
+    PumpSidechain,
+    PumpSpokes,
+    PumpThermal,
+    RamCrossfire,
+    RamEcho,
+    RamGate,
+    RamLasers,
+    RamLiquid,
+    RamOverload,
+    RamQuake,
+    RamShimmer,
+    RamSidechain,
+    RamThermal,
+]
+# Five more for each device, the same way
+MORE_DEVICE_EFFECTS: list[type[AudioReactiveEffect]] = [
+    KeyTheremin,
+    KeyWipe,
+    KeyMoire,
+    KeyFlare,
+    KeyGroove,
+    MatTheremin,
+    MatWipe,
+    MatFlare,
+    MatFold,
+    MatFlutter,
+    FanTheremin,
+    FanMoire,
+    FanFlare,
+    FanGroove,
+    FanFlutter,
+    PumpWipe,
+    PumpMoire,
+    PumpFold,
+    PumpGroove,
+    PumpFlutter,
+    RamTheremin,
+    RamWipe,
+    RamFold,
+    RamFlare,
+    RamFlutter,
+]
+CORSAIR_EFFECTS += NEW_DEVICE_EFFECTS + MORE_DEVICE_EFFECTS
+# The pixel counts of the gear as the bridge streams it, and of its two groups, then of
+# the wall alone and after the whole desk
+GEAR_COUNTS = [16, 24, 40, 48, 112, 134, 150, 262, 412]
 
 E = typing.TypeVar("E", bound=AudioReactiveEffect)
 
@@ -428,57 +449,28 @@ def test_rig_layouts_follow_the_device_groups() -> None:
     assert rig_layout(100).stages == 1
 
 
-def brightest_angle(effect: FanRotor, fan: int) -> float:
-    pixels = effect.pixels
-    assert pixels is not None
-    fans = effect._fans
-    rim = np.flatnonzero((fans.fan == fan) & (fans.ring == FAN_RIM))
-    return float(fans.angle[rim[np.argmax(pixels[rim].sum(axis=1))]])
-
-
-def test_fan_rotor_spins_neighbouring_fans_opposite_ways() -> None:
-    effect = make(FanRotor, 48, blades=1, turns_per_beat=1.0)
-    frame(effect)
-    effect._tempo.beats = 0.25
-    frame(effect)
-    # A quarter of a turn: clockwise on the top fan, the other way on the middle one
-    assert brightest_angle(effect, 0) == pytest.approx(0.25, abs=0.09)
-    assert brightest_angle(effect, 1) == pytest.approx(0.75, abs=0.09)
+def test_the_wall_ends_the_chain() -> None:
+    assert WALL_LEDS == 150
+    desk = rig_layout(262 + WALL_LEDS)
+    assert desk.stages == 6
+    assert np.bincount(desk.stage).tolist() == [134, 16, 48, 24, 40, 150]
+    # It follows the bass, from one end of the wall to the other
+    assert (desk.band[desk.stage == 5] == 0).all()
+    wall = desk.local[desk.stage == 5]
+    assert wall.min() == 0
+    assert wall.max() == 1
+    assert (np.diff(wall) > 0).all()
+    # The devices before it are laid out as they were without it
+    assert desk.local[:262].tolist() == rig_layout(262).local.tolist()
+    # The PC alone with the wall would count 262 LEDs, the whole desk's: the whole desk wins
+    assert 112 + WALL_LEDS == 262
+    assert rig_layout(262).stages == 5
 
 
 def rim_lit(pixels: NDArray[np.float64], fan: int, above: float = 100) -> int:
     fans = fan_layout(48)
     rim = (fans.fan == fan) & (fans.ring == FAN_RIM)
     return int(np.count_nonzero(pixels[rim].max(axis=1) > above))
-
-
-def test_fan_meter_shows_a_band_on_each_fan() -> None:
-    def fill(order: str) -> tuple[int, int]:
-        effect = make(FanMeter, 48, order=order)
-        # Each band is measured against its own recent peak: set all three first
-        run(effect, 1, FakeAudio(lows=1.0, mids=1.0, highs=1.0))
-        pixels = run(effect, 1, FakeAudio(lows=1.0, mids=0.0, highs=0.0))
-        return rim_lit(pixels, 0), rim_lit(pixels, 2)
-
-    top, bottom = fill("Bass at the top")
-    assert top >= 10 > bottom
-    top, bottom = fill("Treble at the top")
-    assert bottom >= 10 > top
-
-
-def test_fan_cascade_falls_from_the_top_fan_to_the_bottom_one() -> None:
-    effect = make(FanCascade, 48, speed=10.0)
-    early = frame(effect, FakeAudio(beat=True))
-    assert rim_lit(early, 0, above=60) + 1 > rim_lit(early, 2, above=60)
-    fans = fan_layout(48)
-    top_hub = early[(fans.fan == 0) & (fans.ring == FAN_HUB)].sum()
-    bottom_hub = early[(fans.fan == 2) & (fans.ring == FAN_HUB)].sum()
-    assert top_hub > bottom_hub
-    later = run(effect, 0.45)
-    assert (
-        later[(fans.fan == 2)].sum()
-        > later[(fans.fan == 0) & (fans.ring == FAN_HUB)].sum()
-    )
 
 
 def test_ram_meter_gives_each_stick_its_band() -> None:
@@ -522,29 +514,6 @@ def test_key_equalizer_stands_the_bass_taller_than_the_treble() -> None:
     assert not lit[bar[-1]]
 
 
-def test_mat_splash_climbs_the_pad_from_the_bottom_and_colors_the_mouse() -> None:
-    effect = make(MatSplash, 16, speed=1.0)
-    early = run(effect, 0.15, FakeAudio(beat=True))
-    mat = mat_layout(16)
-    bottom = np.abs(mat.along - 0.5) < 0.15
-    tips = np.abs(mat.along - 0.5) > 0.4
-    assert early[bottom & ~mat.mouse].mean() > early[tips].mean()
-    later = run(effect, 0.8)
-    assert later[tips].mean() > later[bottom & ~mat.mouse].mean()
-    assert early[mat.mouse].max() > 50
-
-
-def test_mat_meter_rises_up_both_sides_with_the_volume() -> None:
-    def lit(level: float) -> int:
-        pixels = run(
-            make(MatMeter, 16), 1, FakeAudio(lows=level, mids=level, highs=level)
-        )
-        return int(np.count_nonzero(pixels[:15].max(axis=1) > 100))
-
-    assert lit(0.05) < 5
-    assert lit(0.8) == 15
-
-
 def test_rig_wave_runs_from_the_keyboard_to_the_ram() -> None:
     effect = make(RigWave, 262, speed=3.0, glow=False)
     rig = rig_layout(262)
@@ -552,6 +521,50 @@ def test_rig_wave_runs_from_the_keyboard_to_the_ram() -> None:
     assert early[rig.stage == 0].max() > early[rig.stage == 4].max()
     later = run(effect, 1.4)
     assert later[rig.stage == 4].max() > later[rig.stage == 0].max()
+
+
+def test_the_chain_enters_the_wall_by_its_last_led(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    rig = rig_layout(262 + WALL_LEDS)
+    wall = rig.stage == 5
+    # The LEDs themselves keep their order, but the way through the wall starts at the end
+    assert (np.diff(rig.local[wall]) > 0).all()
+    assert rig.along[wall][0] == 1
+    assert rig.along[wall][-1] == 0
+    assert (np.diff(rig.along[wall]) < 0).all()
+    # Every other device is entered at its start, as before
+    assert rig.along[~wall].tolist() == rig.local[~wall].tolist()
+    # Any other strip is just a strip
+    assert rig_layout(100).along.tolist() == rig_layout(100).local.tolist()
+    monkeypatch.setattr(corsair, "WALL_ENTERED_AT_END", False)
+    assert rig_layout(262 + WALL_LEDS).along.tolist() == rig.local.tolist()
+
+
+def test_rig_wave_enters_the_wall_by_its_last_led() -> None:
+    count = 262 + WALL_LEDS
+    effect = make(RigWave, count, speed=3.0, glow=False)
+    rig = rig_layout(count)
+    wall = np.flatnonzero(rig.stage == 5)
+    run(effect, 0.0, FakeAudio(beat=True))
+    reached: dict[int, int] = {}
+    for index in range(int(2.5 * FPS)):
+        pixels = frame(effect, FakeAudio(beat=index == 0))
+        for led in (int(wall[0]), int(wall[-1])):
+            if led not in reached and pixels[led].max() > 120:
+                reached[led] = index
+    # The last LED of the wall, next to the RAM, lights before the first, at the far end
+    assert reached[int(wall[-1])] < reached[int(wall[0])]
+
+
+def test_rig_wave_goes_on_to_the_wall() -> None:
+    count = 262 + WALL_LEDS
+    effect = make(RigWave, count, speed=3.0, glow=False)
+    rig = rig_layout(count)
+    early = run(effect, 0.1, FakeAudio(beat=True))
+    assert early[rig.stage == 0].max() > early[rig.stage == 5].max()
+    later = run(effect, 1.8)
+    assert later[rig.stage == 5].max() > later[rig.stage == 0].max()
 
 
 # The ten more effects for each device
@@ -585,18 +598,6 @@ def lit(pixels: NDArray[np.float64], above: float = 100) -> NDArray[np.bool_]:
     return pixels.max(axis=1) > above
 
 
-def test_fan_vortex_turns_the_rim_and_the_hub_opposite_ways() -> None:
-    effect = plain(make(FanVortex, 48, arms=1, turns_per_beat=1.0))
-    run(effect, 0.1, SILENCE)
-    effect.song.beats = 0.25
-    pixels = frame(effect)
-    fans = fan_layout(48)
-    rim = (fans.fan == 0) & (fans.ring == FAN_RIM)
-    hub = (fans.fan == 0) & (fans.ring == FAN_HUB)
-    assert brightest(pixels, fans.angle, rim) == pytest.approx(0.25, abs=0.09)
-    assert brightest(pixels, fans.angle, hub) == pytest.approx(0.75, abs=0.13)
-
-
 def test_fan_pulse_spreads_from_the_hub_to_the_rim() -> None:
     effect = plain(make(FanPulse, 48, speed=2.0))
     fans = fan_layout(48)
@@ -605,78 +606,6 @@ def test_fan_pulse_spreads_from_the_hub_to_the_rim() -> None:
     assert early[hub].mean() > early[rim].mean() * 2
     later = run(effect, 0.6, SILENCE)
     assert later[rim].mean() > later[hub].mean()
-
-
-def test_fan_pinwheel_snaps_a_slice_round_on_each_beat() -> None:
-    effect = make(FanPinwheel, 48, slices=4, drift=0.0)
-    flash = frame(effect, FakeAudio(beat=True))
-    fans = fan_layout(48)
-    assert flash[fans.ring == FAN_HUB].min() > 200
-    run(effect, 1, SILENCE)
-    assert effect._turn == pytest.approx(0.25, abs=0.01)
-
-
-def test_fan_fire_burns_from_the_bottom_of_each_fan() -> None:
-    loud = run(make(FanFire, 48, flicker=0.0), 1, BASS)
-    quiet = run(make(FanFire, 48, flicker=0.0), 1, SILENCE)
-    assert loud.sum() > quiet.sum() * 1.3
-    fans = fan_layout(48)
-    rim = fans.ring == FAN_RIM
-    bottom = loud[rim & (np.abs(fans.angle - 0.5) < 0.05)]
-    top = loud[rim & (fans.angle < 0.05)]
-    assert bottom.sum() > top.sum() * 2
-
-
-def test_fan_stack_fills_the_three_fans_from_the_bottom() -> None:
-    quiet = run(make(FanStack, 48), 1, FakeAudio(lows=0.05, mids=0.05, highs=0.05))
-    loud = run(make(FanStack, 48), 1, FakeAudio(lows=0.4, mids=0.4, highs=0.4))
-    assert np.count_nonzero(lit(loud)) > np.count_nonzero(lit(quiet)) + 20
-    fans = fan_layout(48)
-    # Whatever is lit at a low volume is on the bottom fan
-    assert lit(quiet)[fans.fan != 2].sum() <= lit(quiet)[fans.fan == 2].sum()
-
-
-def test_fan_planets_moves_the_moons_with_the_song() -> None:
-    effect = plain(make(FanPlanets, 48, moons=1, orbits_per_beat=0.25))
-    fans = fan_layout(48)
-    rim = (fans.fan == 0) & (fans.ring == FAN_RIM)
-    before = brightest(run(effect, 0.1, SILENCE), fans.angle, rim)
-    effect.song.beats = 1.0
-    after = brightest(frame(effect), fans.angle, rim)
-    assert abs((after - before + 0.5) % 1 - 0.5) == pytest.approx(0.25, abs=0.09)
-
-
-@pytest.mark.parametrize("path, order", [("Down", [1, 2, 0]), ("Up", [1, 0, 2])])
-def test_fan_chase_jumps_from_fan_to_fan_on_the_beat(
-    path: str, order: list[int]
-) -> None:
-    effect = make(FanChase, 48, path=path)
-    fans = fan_layout(48)
-    seen: list[int] = []
-    for _ in order:
-        pixels = frame(effect, FakeAudio(beat=True))
-        seen.append(int(np.argmax([pixels[fans.fan == fan].sum() for fan in range(3)])))
-        run(effect, 0.3, SILENCE)
-    assert seen == order
-
-
-def test_fan_butterfly_opens_and_closes_its_wings_with_the_song() -> None:
-    effect = plain(make(FanButterfly, 48, flaps_per_beat=0.5))
-    fans = fan_layout(48)
-    x, _ = fan_xy(fans)
-    outer = np.abs(x) > 0.8
-    run(effect, 0.05, LOUD)
-    effect.song.beats = 0.5
-    opened = frame(effect).copy()
-    effect.song.beats = 1.5
-    closed = frame(effect)
-    assert opened[outer].sum() > closed[outer].sum() * 2
-
-
-def test_fan_lava_swells_its_blobs_with_the_bass() -> None:
-    loud = run(make(FanLava, 48, swell=2.0), 1, BASS)
-    quiet = run(make(FanLava, 48, swell=2.0), 1, SILENCE)
-    assert np.count_nonzero(lit(loud, 150)) > np.count_nonzero(lit(quiet, 150))
 
 
 def test_fan_sparks_lights_rim_leds_on_each_hit() -> None:
@@ -832,44 +761,6 @@ MAT = mat_layout(16)
 EDGE = ~MAT.mouse
 
 
-def test_mat_chase_runs_tip_to_tip_and_flashes_the_mouse_midway() -> None:
-    effect = plain(make(MatChase, 16, beats_per_lap=2.0))
-    run(effect, 0.05, SILENCE)
-    effect.song.beats = 0.5
-    pixels = frame(effect)
-    assert brightest(pixels, MAT.along, EDGE) == pytest.approx(0.25, abs=0.1)
-    assert pixels[MAT.mouse].max() < 50
-    effect.song.beats = 1.2
-    assert frame(effect)[MAT.mouse].min() > 200
-
-
-def test_mat_flow_speeds_up_with_the_music() -> None:
-    loud = make(MatFlow, 16)
-    run(loud, 1, LOUD)
-    quiet = make(MatFlow, 16)
-    run(quiet, 1, SILENCE)
-    assert loud._speed > 0.8
-    assert quiet._speed < 0.2
-
-
-def test_mat_converge_runs_down_from_the_tips_and_bursts_at_the_mouse() -> None:
-    effect = plain(make(MatConverge, 16, speed=2.0))
-    height = mat_height(MAT)
-    early = run(effect, 0.1, FakeAudio(beat=True))
-    assert early[EDGE & (height > 0.7)].mean() > early[EDGE & (height < 0.3)].mean()
-    assert early[MAT.mouse].max() < 50
-    later = run(effect, 0.45, SILENCE)
-    assert later[MAT.mouse].min() > 100
-
-
-def test_mat_fire_burns_up_both_sides_from_the_bottom() -> None:
-    loud = run(make(MatFire, 16, flicker=0.0), 1, BASS)
-    quiet = run(make(MatFire, 16, flicker=0.0), 1, SILENCE)
-    assert loud.sum() > quiet.sum() * 1.2
-    height = mat_height(MAT)
-    assert loud[EDGE & (height < 0.2)].mean() > loud[EDGE & (height > 0.8)].mean() * 1.5
-
-
 def test_mat_sparkle_sparks_the_mouse_on_a_hit_and_the_edge_with_the_treble() -> None:
     effect = make(MatSparkle, 16)
     pixels = frame(effect, FakeAudio(onset=True, lows=0.0, mids=0.0, highs=0.0))
@@ -890,32 +781,6 @@ def test_mat_split_shows_the_bass_left_and_the_treble_right() -> None:
     assert lit(run(make(MatSplit, 16), 1, LOUD))[MAT.mouse].all()
 
 
-def test_mat_halfpipe_swings_higher_on_the_beat() -> None:
-    def highest(effect: MatHalfpipe, audio: FakeAudio) -> float:
-        reach = 0.0
-        for index in range(100):
-            pixels = frame(effect, audio if index == 0 else SILENCE)
-            reach = max(reach, abs(brightest(pixels, MAT.along, EDGE) - 0.5))
-        return reach
-
-    kicked = plain(make(MatHalfpipe, 16, kick=0.6))
-    calm = plain(make(MatHalfpipe, 16, kick=0.6))
-    run(calm, 5, SILENCE)
-    assert highest(kicked, FakeAudio(beat=True)) > highest(calm, SILENCE) + 0.2
-
-
-def test_mat_beat_counter_fills_the_pad_beat_by_beat() -> None:
-    effect = plain(make(MatBeatCounter, 16, beats_per_bar=4))
-    run(effect, 0.3, SILENCE)
-    effect.song.beats = 1.0
-    on = lit(frame(effect))
-    assert on[EDGE & (MAT.along < 0.45)].all()
-    assert not on[EDGE & (MAT.along > 0.55)].any()
-    assert not on[MAT.mouse].any()
-    effect.song.beats = 4.0
-    assert lit(frame(effect))[MAT.mouse].all()
-
-
 def test_mouse_pulse_throbs_and_ripples_up_the_pad() -> None:
     effect = plain(make(MousePulse, 16))
     height = mat_height(MAT)
@@ -927,22 +792,6 @@ def test_mouse_pulse_throbs_and_ripples_up_the_pad() -> None:
     assert later[middle].mean() > later[EDGE & (height < 0.15)].mean()
 
 
-def test_mat_comets_shoot_from_alternate_tips() -> None:
-    effect = plain(make(MatComets, 16))
-    pixels = frame(effect, FakeAudio(onset=True, lows=0.0, mids=0.0, highs=0.0))
-    assert brightest(pixels, MAT.along, EDGE) < 0.1
-    pixels = run(effect, 0.36, SILENCE)
-    # Passing the middle of the pad, the comet sparkles the mouse
-    assert pixels[MAT.mouse].min() > 150
-    pixels = frame(effect, FakeAudio(onset=True, lows=0.0, mids=0.0, highs=0.0))
-    assert effect._comets[-1, 1] == -1
-    newest = EDGE & (MAT.along > 0.9)
-    assert pixels[newest].max() > 200
-
-
-# Fifteen more for each device
-
-
 FANS = fan_layout(48)
 RIM = FANS.ring == FAN_RIM
 HUB = FANS.ring == FAN_HUB
@@ -950,113 +799,6 @@ HUB = FANS.ring == FAN_HUB
 
 def fan_sums(pixels: NDArray[np.float64], mask: NDArray[np.bool_] = RIM) -> list[float]:
     return [float(pixels[mask & (FANS.fan == fan)].sum()) for fan in range(3)]
-
-
-def test_fan_metronome_swings_its_arm_with_the_beat() -> None:
-    effect = make(FanMetronome, 48, color="#FFFFFF", swing=0.25)
-    run(effect, 0.1, SILENCE)
-    rim = RIM & (FANS.fan == 0)
-    effect.song.beats = 0.5
-    assert brightest(frame(effect), FANS.angle, rim) == pytest.approx(0.25)
-    effect.song.beats = 1.5
-    assert brightest(frame(effect), FANS.angle, rim) == pytest.approx(0.75)
-    assert frame(effect, FakeAudio(beat=True))[HUB].min() > 200
-
-
-def test_fan_spectrum_puts_the_bass_round_the_bottom_fan() -> None:
-    sums = fan_sums(run(plain(make(FanSpectrum, 48, gain=1.0)), 0.5, LOUD))
-    assert sums[2] > sums[1] > sums[0]
-
-
-def test_fan_relay_hands_the_runner_from_fan_to_fan() -> None:
-    effect = plain(make(FanRelay, 48, laps_per_beat=0.5))
-    run(effect, 0.05, SILENCE)
-    effect.song.beats = 0.5
-    pixels = frame(effect)
-    assert FANS.fan[np.argmax(pixels.sum(axis=1))] == 0
-    assert brightest(pixels, FANS.angle, RIM & (FANS.fan == 0)) == pytest.approx(
-        0.25, abs=0.09
-    )
-    effect.song.beats = 2.5
-    assert FANS.fan[np.argmax(frame(effect).sum(axis=1))] == 1
-
-
-def test_fan_breathe_breathes_the_hub_against_the_rim() -> None:
-    effect = plain(make(FanBreathe, 48, beats_per_breath=4.0, spread=0.0))
-    run(effect, 0.05, LOUD)
-    effect.song.beats = 2.0
-    pixels = frame(effect, LOUD)
-    assert pixels[RIM].mean() > pixels[HUB].mean() * 3
-    effect.song.beats = 4.0
-    pixels = frame(effect, LOUD)
-    assert pixels[HUB].mean() > pixels[RIM].mean() * 3
-
-
-@pytest.mark.parametrize(
-    "order, fans", [("Top to bottom", [1, 2, 0]), ("Bottom to top", [1, 0, 2])]
-)
-def test_fan_strobe_flashes_the_fans_in_order(order: str, fans: list[int]) -> None:
-    effect = make(FanStrobe, 48, order=order)
-    seen: list[int] = []
-    for _ in fans:
-        pixels = frame(effect, FakeAudio(beat=True))
-        seen.append(int(np.argmax(fan_sums(pixels))))
-        run(effect, 0.3, SILENCE)
-    assert seen == fans
-    pixels = frame(effect, FakeAudio(onset=True))
-    assert pixels[HUB].min() > 200
-
-
-def test_fan_strobe_can_flash_every_fan() -> None:
-    pixels = frame(make(FanStrobe, 48, order="All"), FakeAudio(beat=True))
-    assert pixels[RIM].min() > 200
-
-
-def test_fan_dice_shows_each_fans_roll_in_pips() -> None:
-    effect = plain(make(FanDice, 48))
-    frame(effect, FakeAudio(beat=True))
-    pixels = run(effect, 0.5, SILENCE)
-    for fan in range(3):
-        pips = np.count_nonzero(lit(pixels[RIM & (FANS.fan == fan)]))
-        assert pips == effect._faces[fan]
-        six = lit(pixels[HUB & (FANS.fan == fan)]).all()
-        assert six == (effect._faces[fan] == 6)
-
-
-def test_fan_bounce_drops_the_ball_and_the_beat_throws_it_up() -> None:
-    effect = make(FanBounce, 48)
-    run(effect, 0.6, SILENCE)
-    low = effect.ball
-    assert low < 0.5
-    frame(effect, FakeAudio(beat=True))
-    run(effect, 0.2, SILENCE)
-    assert effect.ball > low + 0.1
-
-
-def test_fan_rain_falls_down_the_stack() -> None:
-    effect = make(FanRain, 48, rain=0.2)
-    height = stack_height(FANS)
-    early = brightest(
-        run(effect, 0.1, FakeAudio(onset=True, lows=0.0, mids=0.0, highs=0.0)),
-        height,
-        np.ones(48, dtype=bool),
-    )
-    later = brightest(run(effect, 0.6, SILENCE), height, np.ones(48, dtype=bool))
-    assert later < early
-
-
-def test_fan_aurora_glows_with_the_music() -> None:
-    loud = run(make(FanAurora, 48), 1, LOUD)
-    quiet = run(make(FanAurora, 48), 1, SILENCE)
-    assert loud.sum() > quiet.sum() * 1.5
-
-
-def test_fan_yin_yang_splits_each_fan_in_two() -> None:
-    pixels = run(make(FanYinYang, 48), 0.5, LOUD)
-    white = pixels.min(axis=1) > 200
-    for fan in range(3):
-        assert np.count_nonzero(white[RIM & (FANS.fan == fan)]) == 6
-        assert np.count_nonzero(white[HUB & (FANS.fan == fan)]) == 2
 
 
 def test_fan_siren_spins_faster_when_loud() -> None:
@@ -1069,49 +811,6 @@ def test_fan_siren_spins_faster_when_loud() -> None:
     top, middle = RIM & (FANS.fan == 0), RIM & (FANS.fan == 1)
     assert pixels[top, 0].sum() > pixels[top, 2].sum()
     assert pixels[middle, 2].sum() > pixels[middle, 0].sum()
-
-
-def test_fan_starfield_shoots_a_star_on_a_hit_and_waxes_the_moon() -> None:
-    effect = make(FanStarfield, 48)
-    pixels = frame(effect, FakeAudio(onset=True, lows=0.0, mids=0.0, highs=0.0))
-    assert pixels[RIM].min(axis=1).max() > 100
-    bright = run(make(FanStarfield, 48), 0.5, BASS)[HUB].sum()
-    dark = run(make(FanStarfield, 48), 0.5, SILENCE)[HUB].sum()
-    assert bright > dark * 2
-
-
-def test_fan_timer_runs_the_fans_down_one_after_another() -> None:
-    effect = plain(make(FanTimer, 48, beats_per_fan=4.0))
-    run(effect, 0.05, SILENCE)
-
-    def rims_lit() -> list[int]:
-        on = lit(frame(effect))
-        return [int(np.count_nonzero(on[RIM & (FANS.fan == fan)])) for fan in range(3)]
-
-    effect.song.beats = 2.0
-    assert rims_lit() == [6, 12, 12]
-    effect.song.beats = 6.0
-    assert rims_lit() == [0, 6, 12]
-
-
-@pytest.mark.parametrize("beats, fan", [(1.0, 2), (2.5, 1), (3.5, 0)])
-def test_fan_traffic_light_goes_green_amber_red(beats: float, fan: int) -> None:
-    effect = make(FanTrafficLight, 48)
-    run(effect, 0.05, SILENCE)
-    effect.song.beats = beats
-    assert int(np.argmax(fan_sums(frame(effect)))) == fan
-
-
-def test_fan_storm_strikes_a_fan_and_flickers_again() -> None:
-    effect = make(FanStorm, 48)
-    run(effect, 0.1, SILENCE)
-    pixels = frame(effect, FakeAudio(onset=True))
-    struck = pixels.min(axis=1) > 200
-    assert np.unique(FANS.fan[struck]).size == 1
-    assert np.count_nonzero(struck) == 16
-    dimmed = run(effect, 0.05, SILENCE).max()
-    again = run(effect, 0.04, SILENCE).max()
-    assert again > dimmed
 
 
 def test_pump_collide_bursts_where_the_pulses_meet() -> None:
@@ -1271,17 +970,6 @@ def test_key_spiral_turns_with_the_song() -> None:
 HEIGHT = mat_height(MAT)
 
 
-def test_mat_breathe_fills_the_pad_from_the_bottom() -> None:
-    effect = plain(make(MatBreathe, 16, beats_per_breath=4.0))
-    run(effect, 0.05, SILENCE)
-    effect.song.beats = 1.0
-    on = lit(frame(effect))
-    assert on[EDGE & (HEIGHT < 0.3)].all()
-    assert not on[EDGE & (HEIGHT > 0.7)].any()
-    effect.song.beats = 2.0
-    assert lit(frame(effect)).all()
-
-
 def test_mat_strobe_flashes_the_sides_in_turn_and_the_mouse_on_hits() -> None:
     effect = make(MatStrobe, 16)
     left, right = EDGE & (MAT.along < 0.45), EDGE & (MAT.along > 0.55)
@@ -1295,78 +983,11 @@ def test_mat_strobe_flashes_the_sides_in_turn_and_the_mouse_on_hits() -> None:
     assert lit(frame(effect, FakeAudio(onset=True))[MAT.mouse]).all()
 
 
-def test_mat_rain_pools_round_the_mouse() -> None:
-    effect = make(MatRain, 16, rain=0.2)
-    frame(effect, FakeAudio(onset=True, lows=0.0, mids=0.0, highs=0.0))
-    assert len(effect._drops) >= 2
-    pixels = run(effect, 2, SILENCE)
-    assert effect.pool > 0
-    assert pixels[MAT.mouse].max() > 10
-
-
-def test_mat_aurora_glows_with_the_music() -> None:
-    loud = run(make(MatAurora, 16), 1, LOUD)
-    quiet = run(make(MatAurora, 16), 1, SILENCE)
-    assert loud.sum() > quiet.sum() * 1.5
-
-
 def test_mat_spectrum_puts_the_bass_at_the_bottom() -> None:
     pixels = run(plain(make(MatSpectrum, 16, gain=1.0)), 0.5, LOUD)
     assert (
         pixels[EDGE & (HEIGHT < 0.2)].mean() > pixels[EDGE & (HEIGHT > 0.8)].mean() * 2
     )
-
-
-def test_mat_lava_lamp_glows_hotter_with_the_music() -> None:
-    loud = run(make(MatLavaLamp, 16), 1, LOUD)
-    quiet = run(make(MatLavaLamp, 16), 1, SILENCE)
-    assert loud.sum() > quiet.sum()
-
-
-def test_mat_snake_grows_on_the_beat_and_crosses_under_the_mouse() -> None:
-    effect = make(MatSnake, 16)
-    frame(effect, FakeAudio(beat=True, lows=1.0, mids=1.0, highs=1.0))
-    assert effect.length == pytest.approx(0.16)
-    passing = 0.0
-    for _ in range(60):
-        passing = max(passing, float(frame(effect, LOUD)[MAT.mouse].max()))
-    assert passing > 200
-
-
-def test_mat_rainbow_jolts_round_on_the_beat() -> None:
-    effect = make(MatRainbow, 16, jump=0.2)
-    run(effect, 0.1, SILENCE)
-    before = effect.shift
-    frame(effect, FakeAudio(beat=True))
-    run(effect, 0.5, SILENCE)
-    assert effect.shift - before == pytest.approx(0.2, abs=0.03)
-
-
-def test_mat_pulse_line_writes_a_spike_on_the_beat() -> None:
-    effect = make(MatPulseLine, 16, color="#00FF00")
-    run(effect, 0.1, SILENCE)
-    effect.song.beats = 0.5
-    pixels = frame(effect, FakeAudio(beat=True))
-    spiked = EDGE & (MAT.along > 0.02) & (MAT.along <= 0.12)
-    assert pixels[spiked].min() > 200
-    assert pixels[MAT.mouse].min() > 200
-
-
-def test_mat_ripples_spread_and_reach_the_mouse() -> None:
-    effect = make(MatRipples, 16)
-    frame(effect, FakeAudio(onset=True, lows=0.0, mids=0.0, highs=0.0))
-    assert len(effect._ripples) == 1
-    flash = 0.0
-    for _ in range(90):
-        flash = max(flash, float(frame(effect, SILENCE)[MAT.mouse].max()))
-    assert flash > 150
-
-
-def test_mat_glitch_inverts_the_pad_on_a_hit() -> None:
-    pixels = frame(
-        make(MatGlitch, 16), FakeAudio(onset=True, lows=0.0, mids=0.0, highs=0.0)
-    )
-    assert pixels[EDGE].min() > 180
 
 
 @pytest.mark.parametrize("audio, red", [(BASS, True), (TREBLE, False)])
@@ -1375,26 +996,6 @@ def test_mouse_mood_turns_red_for_bass_and_blue_for_treble(
 ) -> None:
     mouse = run(make(MouseMood, 16), 3, audio)[MAT.mouse][0]
     assert (mouse[0] > mouse[2]) if red else (mouse[2] > mouse[0])
-
-
-def test_mat_timer_runs_the_pad_down_from_the_right() -> None:
-    effect = plain(make(MatTimer, 16, beats=8))
-    run(effect, 0.3, SILENCE)
-    effect.song.beats = 4.0
-    on = lit(frame(effect))
-    assert on[EDGE & (MAT.along < 0.45)].all()
-    assert not on[EDGE & (MAT.along > 0.55)].any()
-    assert not on[MAT.mouse].any()
-    effect.song.beats = 8.0
-    assert lit(frame(effect))[MAT.mouse].all()
-
-
-def test_mat_fireworks_launch_from_the_mouse_and_burst_at_a_tip() -> None:
-    effect = make(MatFireworks, 16)
-    assert frame(effect, FakeAudio(beat=True))[MAT.mouse].min() > 200
-    pixels = run(effect, 0.6, SILENCE)
-    assert len(effect._bursts) == 1
-    assert pixels[EDGE & (HEIGHT > 0.8)].max() > 50
 
 
 def test_mat_siren_flashes_one_side_at_a_time() -> None:
@@ -1446,23 +1047,6 @@ def rim_of(fan: int) -> NDArray[np.bool_]:
     return RIM & (FANS.fan == fan)
 
 
-def test_fan_clock_shows_the_hours_minutes_and_seconds() -> None:
-    effect = make(FanClock, 48)
-    vars(effect)["clock"] = clock_at(3.0, 15.0, 30.0)
-    pixels = frame(effect)
-    assert brightest(pixels, FANS.angle, rim_of(0)) == pytest.approx(0.25)
-    assert brightest(pixels, FANS.angle, rim_of(1)) == pytest.approx(0.25)
-    assert brightest(pixels, FANS.angle, rim_of(2)) == pytest.approx(0.5)
-
-
-def test_fan_color_wheel_turns_each_fan_a_third_further() -> None:
-    pixels = frame(make(FanColorWheel, 48), LOUD)
-    top_fan = np.flatnonzero(rim_of(0) & np.isclose(FANS.angle, 4 / 12, atol=0.01))[0]
-    next_fan = np.flatnonzero(rim_of(1) & np.isclose(FANS.angle, 0, atol=0.01))[0]
-    np.testing.assert_allclose(pixels[top_fan], pixels[next_fan], atol=1)
-    assert frame(make(FanColorWheel, 48), FakeAudio(beat=True))[HUB].min() > 200
-
-
 def test_fan_kaleidoscope_mirrors_each_rim() -> None:
     pixels = run(make(FanKaleidoscope, 48, mirrors=3), 0.5, LOUD)
     one = np.flatnonzero(rim_of(0) & np.isclose(FANS.angle, 1 / 12, atol=0.01))[0]
@@ -1474,154 +1058,6 @@ def test_fan_plasma_glows_brighter_with_the_bass() -> None:
     loud = run(make(FanPlasma, 48), 1, BASS)
     quiet = run(make(FanPlasma, 48), 1, SILENCE)
     assert loud.sum() > quiet.sum() * 1.5
-
-
-def test_fan_ripple_spreads_from_a_hit() -> None:
-    effect = make(FanRipple, 48)
-    assert run(effect, 0.3, SILENCE).max() == 0
-    frame(effect, QUIET_HIT)
-    assert run(effect, 0.2, SILENCE).max() > 50
-
-
-def test_fan_wave_rises_with_the_song_and_the_volume() -> None:
-    effect = plain(make(FanWave, 48))
-    before = run(effect, 0.05, LOUD).copy()
-    effect.song.beats = 0.5
-    assert not np.allclose(before, frame(effect, LOUD))
-    quiet = run(plain(make(FanWave, 48)), 1, SILENCE)
-    assert run(plain(make(FanWave, 48)), 1, LOUD).sum() > quiet.sum() * 1.5
-
-
-def test_fan_fireworks_climb_and_burst_in_a_fan() -> None:
-    effect = make(FanFireworks, 48)
-    frame(effect, FakeAudio(beat=True))
-    assert len(effect._rockets) == 1
-    pixels = run(effect, 0.8, SILENCE)
-    assert len(effect._bursts) == 1
-    burst = int(effect._bursts[0, 0])
-    sums = fan_sums(pixels)
-    assert sums[burst] == max(sums)
-    assert sums[burst] > 0
-
-
-def test_fan_snake_grows_when_it_reaches_its_food() -> None:
-    effect = make(FanSnake, 48)
-    effect.food = 2.0
-    run(effect, 1.6, SILENCE)
-    assert effect.length == 4
-
-
-def test_fan_glitch_inverts_a_fan_on_a_hit() -> None:
-    pixels = frame(make(FanGlitch, 48), QUIET_HIT)
-    inverted = pixels.min(axis=1) > 180
-    assert np.count_nonzero(inverted) == 16
-    assert np.unique(FANS.fan[inverted]).size == 1
-
-
-def test_fan_comets_go_round_one_rim() -> None:
-    effect = make(FanComets, 48)
-    frame(effect, QUIET_HIT)
-    on = lit(run(effect, 0.2, SILENCE), 30)
-    assert on.any()
-    assert RIM[on].all()
-    assert np.unique(FANS.fan[on]).size == 1
-
-
-def test_fan_rainbow_stands_up_the_stack_and_rises_with_the_song() -> None:
-    effect = make(FanRainbow, 48)
-    before = frame(effect, LOUD).copy()
-    height = stack_height(FANS)
-    assert not np.allclose(before[np.argmax(height)], before[np.argmin(height)])
-    effect.song.beats = 1.0
-    assert not np.allclose(before, frame(effect, LOUD))
-
-
-@pytest.mark.parametrize("audio, side", [(BASS, 0.75), (TREBLE, 0.25)])
-def test_fan_eyes_look_towards_the_louder_end(audio: FakeAudio, side: float) -> None:
-    pixels = run(make(FanEyes, 48, blink_every=32), 1, audio)
-    iris = pixels[:, 2] - pixels[:, 0]
-    assert brightest(
-        np.column_stack((iris, iris, iris)), FANS.angle, rim_of(0)
-    ) == pytest.approx(side, abs=0.17)
-
-
-def test_fan_battery_charges_the_fans_from_the_bottom_up() -> None:
-    effect = make(FanBattery, 48, charge_rate=2.0)
-    run(effect, 0.75, LOUD)
-    assert effect.charges[2] == 1
-    assert effect.charges[1] > 0
-    assert effect.charges[0] == 0
-    quiet = make(FanBattery, 48)
-    run(quiet, 1, SILENCE)
-    assert not quiet.charges.any()
-
-
-def test_fan_gauges_read_the_bass_on_the_bottom_fan() -> None:
-    effect = make(FanGauges, 48)
-    run(effect, 1, BASS)
-    assert effect.needles[2] > 0.8
-    assert effect.needles[0] < 0.1
-
-
-def test_fan_riser_builds_up_and_drops() -> None:
-    effect = plain(make(FanRiser, 48, beats_per_build=16))
-    run(effect, 0.05, SILENCE)
-    effect.song.beats = 2.0
-    early = frame(effect).sum()
-    effect.song.beats = 14.0
-    late = frame(effect).sum()
-    assert late > early * 3
-    effect.song.beats = 16.0
-    assert frame(effect).min() > 200
-
-
-def test_fan_turntables_spin_with_the_song_and_scratch_on_hits() -> None:
-    effect = make(FanTurntables, 48, turns_per_beat=0.25)
-    run(effect, 0.05, SILENCE)
-    before = effect.turns.copy()
-    effect.song.beats = 4.0
-    frame(effect)
-    np.testing.assert_allclose(effect.turns - before, 1.0, atol=0.02)
-    frame(effect, QUIET_HIT)
-    assert np.count_nonzero(effect._scratched < 0.1) == 1
-
-
-def test_fan_pop_pops_a_fan_on_the_beat_and_the_hubs_on_hits() -> None:
-    effect = make(FanPop, 48)
-    pixels = frame(effect, FakeAudio(beat=True))
-    sums = fan_sums(pixels)
-    assert sorted(sums)[1] == 0
-    assert max(sums) > 0
-    assert frame(make(FanPop, 48), FakeAudio(onset=True))[HUB].min() > 200
-
-
-def test_fan_bar_counter_fills_a_slice_each_beat() -> None:
-    effect = plain(make(FanBarCounter, 48, beats_per_bar=4))
-
-    def rims_lit() -> list[int]:
-        on = lit(frame(effect))
-        return [int(np.count_nonzero(on[rim_of(fan)])) for fan in range(3)]
-
-    effect.song.beats = 1.0
-    assert rims_lit() == [6, 0, 0]
-    effect.song.beats = 5.0
-    assert rims_lit() == [12, 6, 0]
-
-
-def test_fan_scanner_sweeps_up_the_stack_with_the_song() -> None:
-    effect = plain(make(FanScanner, 48, beats_per_sweep=1.0))
-    run(effect, 0.05, SILENCE)
-    effect.song.beats = 0.5
-    height = stack_height(FANS)
-    assert brightest(frame(effect), height, np.ones(48, dtype=bool)) == pytest.approx(
-        0.5, abs=0.12
-    )
-
-
-@pytest.mark.parametrize("note, channel", [(60, 0), (64, 1)])
-def test_fan_note_color_takes_the_color_of_the_note(note: int, channel: int) -> None:
-    pixels = run(make(FanNoteColor, 48), 1.5, FakeAudio(pitch=note))
-    assert int(np.argmax(pixels[RIM].sum(axis=0))) == channel
 
 
 def test_pump_comets_go_round_the_ring_and_flash_the_radiator() -> None:
@@ -1779,26 +1215,10 @@ def test_key_fountain_throws_water_up_from_the_front_row() -> None:
     assert (effect._drops[:, 1] > 0.05).all()
 
 
-def test_mat_wave_runs_round_the_pad_with_the_song() -> None:
-    effect = plain(make(MatWave, 16))
-    before = frame(effect, LOUD).copy()
-    effect.song.beats = 0.5
-    assert not np.allclose(before, frame(effect, LOUD))
-
-
 def test_mat_plasma_glows_brighter_with_the_bass() -> None:
     loud = run(make(MatPlasma, 16), 1, BASS)
     quiet = run(make(MatPlasma, 16), 1, SILENCE)
     assert loud.sum() > quiet.sum() * 1.5
-
-
-def test_mat_level_fills_the_pad_from_the_left_tip() -> None:
-    pixels = run(
-        plain(make(MatLevel, 16)), 1, FakeAudio(lows=0.15, mids=0.15, highs=0.15)
-    )
-    on = lit(pixels)
-    assert on[EDGE & (MAT.along < 0.2)].all()
-    assert not on[EDGE & (MAT.along > 0.5)].any()
 
 
 def test_mat_storm_runs_down_a_side_and_grounds_at_the_mouse() -> None:
@@ -1808,19 +1228,6 @@ def test_mat_storm_runs_down_a_side_and_grounds_at_the_mouse() -> None:
     assert pixels[MAT.mouse].min() > 150
 
 
-def test_mat_starfield_shoots_stars_and_waxes_the_moon() -> None:
-    effect = make(MatStarfield, 16)
-    frame(effect, QUIET_HIT)
-    assert run(effect, 0.1, SILENCE)[EDGE].min(axis=1).max() > 100
-    bright = run(make(MatStarfield, 16), 0.5, BASS)[MAT.mouse].sum()
-    assert bright > run(make(MatStarfield, 16), 0.5, SILENCE)[MAT.mouse].sum() * 2
-
-
-def test_mat_note_color_takes_the_color_of_the_note() -> None:
-    pixels = run(make(MatNoteColor, 16), 1.5, FakeAudio(pitch=60))
-    assert int(np.argmax(pixels.sum(axis=0))) == 0
-
-
 def test_mat_drum_kit_kicks_the_bottom_and_the_mouse() -> None:
     pixels = frame(
         make(MatDrumKit, 16), FakeAudio(beat=True, lows=0.0, mids=0.0, highs=0.0)
@@ -1828,90 +1235,6 @@ def test_mat_drum_kit_kicks_the_bottom_and_the_mouse() -> None:
     assert lit(pixels[MAT.mouse]).all()
     assert lit(pixels[EDGE & (HEIGHT < 0.3)]).all()
     assert not lit(pixels[EDGE & (HEIGHT > 0.5)]).any()
-
-
-@pytest.mark.parametrize("audio, right", [(BASS, True), (TREBLE, False)])
-def test_mat_tug_of_war_pulls_the_knot_to_the_winning_side(
-    audio: FakeAudio, right: bool
-) -> None:
-    effect = make(MatTugOfWar, 16)
-    run(effect, 2, audio)
-    assert (effect.knot > 0.8) if right else (effect.knot < 0.2)
-
-
-def test_mat_battery_charges_from_the_left_tip() -> None:
-    effect = make(MatBattery, 16, charge_rate=1.0)
-    pixels = run(effect, 0.5, LOUD)
-    on = lit(pixels, 50)
-    assert on[EDGE & (MAT.along < 0.4)].all()
-    assert not on[EDGE & (MAT.along > 0.6)].any()
-
-
-def test_mat_binary_counts_the_beats_from_the_left_tip() -> None:
-    effect = plain(make(MatBinary, 16))
-    effect.song.beats = 5.0
-    on = lit(frame(effect))
-    order = np.argsort(np.where(MAT.mouse, np.inf, MAT.along), kind="stable")
-    assert on[order[0]] and on[order[2]]
-    assert not on[order[1]]
-    assert np.count_nonzero(on[EDGE]) == 2
-
-
-def test_mat_history_carries_the_volume_round_the_pad() -> None:
-    effect = plain(make(MatHistory, 16, steps_per_second=10.0))
-    run(effect, 0.3, LOUD)
-    pixels = run(effect, 0.5, SILENCE)
-    assert brightest(pixels, MAT.along, EDGE) > 0.2
-    assert pixels[EDGE & (MAT.along < 0.05)].max() < 10
-
-
-def test_mat_fountain_spouts_up_both_sides_on_the_beat() -> None:
-    effect = make(MatFountain, 16)
-    assert frame(effect, FakeAudio(beat=True))[MAT.mouse].min() > 100
-    assert len(effect._drops) == 2
-    pixels = run(effect, 0.3, SILENCE)
-    left, right = EDGE & (MAT.along < 0.45), EDGE & (MAT.along > 0.55)
-    assert lit(pixels[left], 30).any()
-    assert lit(pixels[right], 30).any()
-
-
-def test_mat_pop_pops_on_the_beat_and_the_mouse_on_hits() -> None:
-    assert lit(frame(make(MatPop, 16), FakeAudio(beat=True))[EDGE]).all()
-    pixels = frame(make(MatPop, 16), FakeAudio(onset=True))
-    assert pixels[MAT.mouse].min() > 200
-    assert pixels[EDGE].max() == 0
-
-
-def test_mat_embers_glow_hotter_with_the_bass() -> None:
-    loud = run(make(MatEmbers, 16), 1, BASS)
-    quiet = run(make(MatEmbers, 16), 1, SILENCE)
-    assert loud.sum() > quiet.sum()
-
-
-def test_mat_tempo_gauge_reads_the_tempo() -> None:
-    def gauge(rate: float) -> int:
-        effect = make(MatTempoGauge, 16)
-        effect.song.rate = rate
-        return int(np.count_nonzero(lit(frame(effect)[EDGE], 60)))
-
-    assert gauge(3.0) > gauge(1.0) + 8
-
-
-def test_mat_neon_flickers_out_on_a_hit() -> None:
-    effect = make(MatNeon, 16)
-    steady = frame(effect, SILENCE).copy()
-    assert lit(steady).all()
-    flickered = frame(effect, QUIET_HIT)
-    assert not lit(flickered).all()
-    assert lit(run(effect, 0.3, SILENCE)).all()
-
-
-def test_mat_spotlight_moves_on_the_beat() -> None:
-    effect = plain(make(MatSpotlight, 16))
-    run(effect, 0.5, LOUD)
-    frame(effect, FakeAudio(beat=True, lows=1.0, mids=1.0, highs=1.0))
-    pixels = run(effect, 1, LOUD)
-    assert brightest(pixels, MAT.along, EDGE) == pytest.approx(effect._aim, abs=0.12)
 
 
 def test_mouse_rainbow_cycles_and_colors_the_pad() -> None:
@@ -1935,3 +1258,423 @@ def test_mouse_strobe_flashes_the_mouse_on_hits() -> None:
 def test_mouse_meter_turns_red_when_loud(audio: FakeAudio, red: bool) -> None:
     mouse = run(make(MouseMeter, 16), 1, audio)[MAT.mouse][0]
     assert (mouse[0] > mouse[1]) if red else (mouse[1] > mouse[0])
+
+
+# Across the whole desk: the keyboard, the mat and mouse, then the PC
+
+DESK = desk_layout(262)
+
+
+def test_desk_layout_runs_from_the_keyboard_over_the_mouse_to_the_pc() -> None:
+    assert DESK.x.min() == 0
+    assert DESK.x.max() == 1
+    assert DESK.x[:134].max() <= 0.42
+    assert (DESK.x[134:150] >= 0.46).all()
+    assert (DESK.x[134:150] <= 0.58).all()
+    assert (DESK.x[150:] >= 0.64).all()
+    pc_only = desk_layout(112)
+    assert pc_only.x.min() == 0
+    assert desk_layout(5).x.tolist() == [0, 0.25, 0.5, 0.75, 1]
+
+
+def test_desk_layout_puts_the_wall_above_the_pc() -> None:
+    desk = desk_layout(262 + WALL_LEDS)
+    # The desk is laid out exactly as without the wall
+    assert desk.x[:262].tolist() == DESK.x.tolist()
+    wall = desk.x[262:]
+    assert wall.min() == pytest.approx(0.64)
+    assert wall.max() == pytest.approx(1.0)
+    assert (np.diff(wall) > 0).all()
+    # It runs along the wall across the width of the PC, at the top of the room
+    pc = DESK.x[150:]
+    assert wall.min() <= pc.min() + 1e-9
+    assert wall.max() >= pc.max() - 1e-9
+    assert (desk.height[262:] == 1).all()
+    assert desk.height[262:].min() > desk.height[:262].max()
+
+
+def test_desk_layout_can_run_the_wall_the_other_way(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.setattr(corsair, "WALL_REVERSED", True)
+    wall = desk_layout(262 + WALL_LEDS).x[262:]
+    assert (np.diff(wall) < 0).all()
+    assert wall.min() == pytest.approx(0.64)
+    assert wall.max() == pytest.approx(1.0)
+
+
+def test_desk_sweep_crosses_the_desk_with_the_song() -> None:
+    effect = plain(make(DeskSweep, 262, beats_per_sweep=2.0))
+    run(effect, 0.05, SILENCE)
+    effect.song.beats = 1.0
+    everywhere = np.ones(262, dtype=bool)
+    assert brightest(frame(effect), DESK.x, everywhere) == pytest.approx(0.5, abs=0.05)
+
+
+def test_desk_comets_fly_from_the_keyboard_into_the_pc() -> None:
+    effect = plain(make(DeskComets, 262, speed=1.2))
+    frame(effect, QUIET_HIT)
+    early = run(effect, 0.1, SILENCE).copy()
+    assert early[DESK.x < 0.15].max() > 100
+    assert early[DESK.x > 0.64].max() < 10
+    later = run(effect, 0.5, SILENCE)
+    assert later[DESK.x > 0.64].mean() > 50
+
+
+def test_desk_comets_land_in_the_pc_and_the_wall() -> None:
+    count = 262 + WALL_LEDS
+    desk = desk_layout(count)
+    effect = plain(make(DeskComets, count, speed=1.2))
+    frame(effect, QUIET_HIT)
+    early = run(effect, 0.1, SILENCE).copy()
+    assert early[desk.x < 0.1].max() > 100
+    assert early[desk.x >= 0.62].max() < 10
+    # The wall above the PC lights up with it
+    later = run(effect, 0.5, SILENCE)
+    assert later[desk.x >= 0.62].mean() > 50
+    assert later[262:].mean() > 50
+
+
+def test_desk_meter_reaches_the_pc_only_when_loud() -> None:
+    pixels = run(
+        plain(make(DeskMeter, 262)), 1, FakeAudio(lows=0.2, mids=0.2, highs=0.2)
+    )
+    on = lit(pixels)
+    assert on[DESK.x < 0.3].all()
+    assert not on[DESK.x > 0.64].any()
+    assert lit(run(plain(make(DeskMeter, 262)), 1, LOUD))[DESK.x > 0.64].all()
+
+
+def test_desk_ping_pong_crosses_the_desk_each_beat() -> None:
+    effect = plain(make(DeskPingPong, 262, beats_per_shot=1.0))
+    run(effect, 0.05, SILENCE)
+    effect.song.beats = 0.5
+    middle = (DESK.x > 0.15) & (DESK.x < 0.85)
+    assert brightest(frame(effect), DESK.x, middle) == pytest.approx(0.5, abs=0.05)
+    effect.song.beats = 1.0
+    pixels = frame(effect)
+    # The ball just hit the PC's end, which flashes
+    assert pixels[DESK.x > 0.9].min() > 200
+
+
+def test_desk_spectrum_puts_the_bass_in_the_pc() -> None:
+    pixels = run(plain(make(DeskSpectrum, 262, gain=1.0)), 0.5, LOUD)
+    assert pixels[DESK.x > 0.9].mean() > pixels[DESK.x < 0.1].mean() * 2
+
+
+def test_desk_rainbow_flows_across_the_desk() -> None:
+    effect = make(DeskRainbow, 262)
+    before = frame(effect, LOUD).copy()
+    assert not np.allclose(before[0], before[200])
+    effect.song.beats = 1.0
+    assert not np.allclose(before, frame(effect, LOUD))
+
+
+def test_desk_pulse_thumps_the_pc_and_rolls_out_to_the_keyboard() -> None:
+    effect = plain(make(DeskPulse, 262, speed=1.0))
+    first = frame(effect, FakeAudio(beat=True)).copy()
+    assert first[DESK.x > 0.64].mean() > 200
+    assert first[DESK.x < 0.3].max() < 10
+    later = run(effect, 0.5, SILENCE)
+    everywhere = np.ones(262, dtype=bool)
+    assert brightest(later, DESK.x, everywhere) == pytest.approx(0.5, abs=0.06)
+
+
+def test_desk_pulse_thumps_the_pc_and_the_wall() -> None:
+    count = 262 + WALL_LEDS
+    desk = desk_layout(count)
+    effect = plain(make(DeskPulse, count, speed=1.0))
+    first = frame(effect, FakeAudio(beat=True)).copy()
+    assert first[desk.x >= 0.62].mean() > 200
+    assert first[262:].mean() > 200
+    assert first[desk.x < 0.2].max() < 10
+
+
+# Ten more for each device, all of them following the music
+
+# The pixel count of the device each effect is drawn for, by the start of its name
+DEVICE_COUNTS = {"Key": 134, "Mat": 16, "Fan": 48, "Pump": 24, "RAM": 40}
+
+
+def song(index: int) -> FakeAudio:
+    """A frame of a song: kicks, hits, bands that rise and fall, and a moving tempo."""
+    t = index / 60
+    return FakeAudio(
+        beat=index % 30 == 0,
+        onset=index % 20 == 5,
+        lows=0.5 + 0.5 * np.sin(t * 2.1),
+        mids=0.5 + 0.5 * np.sin(t * 3.3),
+        highs=0.5 + 0.5 * np.sin(t * 5.7),
+        bar=index / 30 % 4,
+        pitch=60 + index // 40,
+    )
+
+
+def listening(effect: E) -> E:
+    """The effect with a spectrum that follows its three bands, as a real one follows the song."""
+    assert isinstance(effect, CorsairEffect)
+
+    def spectrum(filtered: bool = False, size: int = 0) -> NDArray[np.float64]:
+        return np.interp(np.linspace(0, 1, size or 24), [0, 0.5, 1], effect.levels)
+
+    vars(effect)["melbank"] = spectrum
+    return effect
+
+
+@pytest.mark.parametrize(
+    "cls", NEW_DEVICE_EFFECTS + MORE_DEVICE_EFFECTS, ids=lambda cls: cls.__name__
+)
+def test_follows_the_music_and_rests_in_silence(
+    cls: type[AudioReactiveEffect],
+) -> None:
+    count = DEVICE_COUNTS[cls.NAME.split()[0]]
+    quiet = listening(make(cls, count))
+    silent = np.array([frame(quiet, SILENCE).copy() for _ in range(180)])[60:]
+    playing = listening(make(cls, count))
+    played = np.array([frame(playing, song(index)).copy() for index in range(240)])[60:]
+    # The music changes what it shows, and keeps it moving
+    assert np.abs(played.mean(axis=0) - silent.mean(axis=0)).mean() > 4
+    assert np.abs(np.diff(played, axis=0)).mean() > 0.3
+    # Silence leaves it all but still
+    assert np.abs(np.diff(silent, axis=0)).mean() < 1
+
+
+def test_sidechain_ducks_on_the_kick_and_swells_back() -> None:
+    effect = make(KeySidechain, 134)
+    before = run(effect, 1, LOUD).mean()
+    ducked = frame(effect, FakeAudio(beat=True, lows=1.0, mids=1.0, highs=1.0)).mean()
+    assert ducked < before * 0.3
+    assert run(effect, 0.4, LOUD).mean() > before * 0.9
+
+
+def test_thermal_heats_the_bass_fan_first() -> None:
+    pixels = run(make(FanThermal, 48), 2, BASS)
+    # The bottom fan answers to the bass, the top one to the treble
+    assert pixels[FANS.fan == 2].sum() > pixels[FANS.fan == 0].sum() * 3
+
+
+def test_gate_chops_the_light_with_the_tempo() -> None:
+    effect = make(RamGate, 40)
+    played = [frame(effect, song(index)).copy() for index in range(120)]
+    patterns = {tuple(lit(pixels, 50)) for pixels in played}
+    assert len(patterns) > 4
+    # In silence the open steps keep only a faint glow
+    assert run(make(RamGate, 40), 1, SILENCE).max() < 15
+
+
+def test_shimmer_sparkles_white_with_the_treble() -> None:
+    def sparkles(pixels: NDArray[np.float64]) -> int:
+        return int(np.count_nonzero(pixels.min(axis=1) > 200))
+
+    assert sparkles(run(make(MatShimmer, 16), 1, SILENCE)) == 0
+    effect = make(MatShimmer, 16, sparkle=4.0)
+    assert max(sparkles(frame(effect, TREBLE).copy()) for _ in range(60)) > 0
+
+
+def test_quake_cracks_open_on_the_kick() -> None:
+    effect = make(PumpQuake, 24)
+    before = run(effect, 0.5, LOUD)
+    assert np.count_nonzero(before.min(axis=1) > 220) == 0
+    after = frame(effect, FakeAudio(beat=True, lows=1.0, mids=1.0, highs=1.0))
+    assert np.count_nonzero(after.min(axis=1) > 220) > 0
+
+
+def test_liquid_fills_higher_when_loud() -> None:
+    def filled(audio: FakeAudio) -> float:
+        effect = make(RamLiquid, 40, slosh=0.0)
+        run(effect, 2, audio)
+        return float(np.mean([lit(frame(effect, audio), 60).sum() for _ in range(60)]))
+
+    assert filled(LOUD) > filled(FakeAudio(lows=0.1, mids=0.1, highs=0.1)) + 10
+
+
+def test_overload_charges_with_the_bass_then_blows() -> None:
+    effect = make(MatOverload, 16, charge_speed=4.0)
+    run(effect, 0.5, BASS)
+    assert effect.charge > 0.1
+    charges = [effect.charge]
+    for _ in range(600):
+        frame(effect, BASS)
+        charges.append(effect.charge)
+    # Once full it empties at once, in a flash
+    assert min(np.diff(charges)) < -0.5
+
+
+def test_echo_fades_away_through_the_sticks() -> None:
+    effect = make(RamEcho, 40)
+    first = frame(effect, FakeAudio(beat=True))
+    assert first[RAM.stick == 0].max() > 200
+    assert first[RAM.stick == 3].max() < 5
+    later = run(effect, 0.8, SILENCE)
+    assert later[RAM.stick == 3].max() > later[RAM.stick == 0].max()
+
+
+def test_lasers_fire_from_one_side_of_the_board() -> None:
+    effect = plain(make(KeyLasers, 134))
+    pixels = frame(effect, FakeAudio(onset=True, lows=1.0, mids=1.0, highs=1.0))
+    assert brightest(pixels, BOARD.x, KEYS) < 0.1
+    later = run(effect, 0.2, LOUD)
+    assert 0.2 < brightest(later, BOARD.x, KEYS) < 0.9
+
+
+def test_crossfire_beams_close_in_then_burst() -> None:
+    effect = plain(make(KeyCrossfire, 134))
+    early = run(effect, 0.1, FakeAudio(beat=True))
+    middle = np.abs(BOARD.x - 0.5) < 0.1
+    ends = np.abs(BOARD.x - 0.5) > 0.4
+    assert early[ends].max() > 150
+    assert early[middle].max() < 50
+    burst = run(effect, 0.85, SILENCE)
+    assert burst[middle].max() > 150
+
+
+def test_spokes_multiply_with_the_volume() -> None:
+    quiet = make(FanSpokes, 48)
+    run(quiet, 2, FakeAudio(lows=0.05, mids=0.05, highs=0.05))
+    loud = make(FanSpokes, 48)
+    run(loud, 2, LOUD)
+    assert round(quiet.spokes) <= 2
+    assert round(loud.spokes) >= 5
+
+
+def test_drums_flash_the_pump_on_the_kick() -> None:
+    pixels = frame(make(PumpDrums, 24), FakeAudio(beat=True))
+    assert pixels[:16].max(axis=1).min() > 150
+    assert pixels[16:].max() < 60
+
+
+def test_key_starburst_goes_off_on_a_hit() -> None:
+    effect = make(KeyStarburst, 134)
+    assert run(effect, 0.5, SILENCE).max() == 0
+    frame(effect, FakeAudio(onset=True))
+    assert effect.bursts.shape[0] == 1
+    assert lit(run(effect, 0.1, SILENCE), 50).sum() > 3
+
+
+def test_key_lanes_run_the_kick_along_the_front_row() -> None:
+    effect = make(KeyLanes, 134)
+    pixels = run(effect, 0.3, FakeAudio(beat=True))
+    rows, count = keyboard_rows(BOARD)
+    shining = lit(pixels, 120)
+    assert shining.any()
+    assert (rows[shining] == count - 1).all()
+
+
+def test_key_climb_climbs_a_row_each_beat() -> None:
+    effect = make(KeyClimb, 134)
+    for _ in range(3):
+        frame(effect, FakeAudio(beat=True))
+        run(effect, 0.2, LOUD)
+    assert effect.top == 2
+
+
+def test_mat_shuttle_runs_faster_when_loud() -> None:
+    quiet = make(MatShuttle, 16)
+    run(quiet, 0.3, FakeAudio(lows=0.1, mids=0.1, highs=0.1))
+    loud = make(MatShuttle, 16)
+    run(loud, 0.3, LOUD)
+    assert loud.place > quiet.place * 2
+
+
+def test_mat_spin_turns_back_on_the_kick() -> None:
+    effect = make(MatSpin, 16)
+    run(effect, 0.2, LOUD)
+    turning = effect.phase
+    assert turning > 0
+    frame(effect, FakeAudio(beat=True, lows=1.0, mids=1.0, highs=1.0))
+    run(effect, 0.3, LOUD)
+    assert effect.phase < turning
+
+
+def test_mat_alternate_swaps_halves_on_each_hit() -> None:
+    effect = plain(make(MatAlternate, 16))
+    edge = ~MAT.mouse
+    before = run(effect, 0.5, LOUD)
+    odd = np.zeros(16, dtype=bool)
+    odd[np.argsort(MAT.along[edge])[1::2]] = True
+    assert before[odd].mean() < before[edge & ~odd].mean()
+    frame(effect, FakeAudio(onset=True, lows=1.0, mids=1.0, highs=1.0))
+    after = run(effect, 0.5, LOUD)
+    assert after[odd].mean() > after[edge & ~odd].mean()
+
+
+# Five more for each device, the same way
+
+
+def test_theremin_follows_the_note_along_the_device() -> None:
+    effect = make(KeyTheremin, 134)
+    run(effect, 0.6, FakeAudio(pitch=84))
+    assert effect.place > 0.9
+    run(effect, 0.6, FakeAudio(pitch=36))
+    assert effect.place < 0.1
+    assert run(make(KeyTheremin, 134), 1, SILENCE).max() < 5
+
+
+def test_theremin_without_a_note_follows_the_treble() -> None:
+    effect = make(MatTheremin, 16)
+    run(effect, 0.6, TREBLE)
+    assert effect.place > 0.8
+    run(effect, 0.6, BASS)
+    assert effect.place < 0.2
+
+
+def test_wipe_runs_a_new_color_across_on_each_beat() -> None:
+    effect = make(KeyWipe, 134)
+    before = run(effect, 1, LOUD).copy()
+    after = run(effect, 0.15, FakeAudio(beat=True, lows=1.0, mids=1.0, highs=1.0))
+    left, right = BOARD.x < 0.15, BOARD.x > 0.85
+    # The beat's color has reached the left end, and not yet the right
+    assert np.abs(after[left] - before[left]).mean() > 20
+    assert np.abs(after[right] - before[right]).mean() < 5
+    # Given time, it has crossed the whole board
+    done = run(effect, 1, LOUD)
+    assert np.abs(done[right] - before[right]).mean() > 20
+
+
+def test_moire_only_moves_with_the_music() -> None:
+    effect = make(FanMoire, 48)
+    still = frame(effect, SILENCE).copy()
+    assert np.allclose(frame(effect, SILENCE), still)
+    first = frame(effect, LOUD).copy()
+    assert not np.allclose(run(effect, 0.3, LOUD), first)
+
+
+def test_flare_lights_one_part_and_never_the_same_twice() -> None:
+    effect = make(FanFlare, 48)
+    part = device_shape("fans", 48).part
+    quiet = FakeAudio(onset=True, lows=0.2, mids=0.2, highs=0.2)
+    previous = -1
+    for _ in range(6):
+        shining = frame(effect, quiet).min(axis=1) > 140
+        flared = set(part[shining].tolist())
+        assert len(flared) == 1
+        (current,) = flared
+        assert shining.sum() == (part == current).sum()
+        assert current != previous
+        previous = current
+        run(effect, 0.5, SILENCE)
+
+
+def test_fold_stands_the_bass_in_the_middle() -> None:
+    effect = listening(make(RamFold, 40))
+    pixels = run(effect, 1, BASS)
+    middle = pixels[(RAM.stick == 1) | (RAM.stick == 2)].sum()
+    outer = pixels[(RAM.stick == 0) | (RAM.stick == 3)].sum()
+    assert middle > outer * 3
+    assert run(listening(make(RamFold, 40)), 1, SILENCE).max() < 20
+
+
+def test_groove_repeats_every_beat_of_the_song() -> None:
+    effect = plain(make(KeyGroove, 134, waves=1.0, punch=0.0))
+    start = frame(effect, LOUD).copy()
+    effect.song.beats = 0.5
+    assert not np.allclose(frame(effect, LOUD), start)
+    effect.song.beats = 1.0
+    assert np.allclose(frame(effect, LOUD), start, atol=1)
+
+
+def test_flutter_follows_the_band_of_each_led() -> None:
+    band = device_shape("mat", 16).band
+    pixels = run(make(MatFlutter, 16), 1.5, BASS).copy()
+    bass_leds, treble_leds = band == 0, band == 2
+    assert pixels[bass_leds].mean() > pixels[treble_leds].mean() * 4

@@ -100,7 +100,9 @@ async def test_apply_config_counts_a_refusing_effect_as_failed(
     monkeypatch.setattr(effect, "update_config", refuse)
     resp = await v2_client.post(f"{V}/apply-config", json={"gradient": "Rainbow"})
     assert resp.status == 200
-    assert await resp.json() == {"updated": 0, "skipped": 1, "failed": 1}
+    # dj bird's effect takes the gradient (effects with none of their own are recolored
+    # with it); matrix's refuses it
+    assert await resp.json() == {"updated": 1, "skipped": 0, "failed": 1}
 
 
 async def test_apply_config_answers_500_for_a_real_error(

@@ -13,6 +13,8 @@ from pydantic import Field
 from ledfx.color import LEDFX_COLORS, hsv_to_rgb, parse_color
 from ledfx.configuration.fields import X_LEGACY, X_OMIT_DEFAULT, CoercedFloat, Color
 from ledfx.configuration.plugin import PluginConfig, TypedConfig
+from ledfx.effects.recolor import install as install_recolor
+from ledfx.effects.recolor import recolor_pixels
 from ledfx.effects.utils.logsec_helper import LogSecHelper
 from ledfx.events import EffectUpdatedEvent
 from ledfx.utils import BaseRegistry, RegistryLoader
@@ -312,6 +314,14 @@ class Effect(BaseRegistry):
 
     config = TypedConfig(Config)
 
+    @classmethod
+    def registry(cls):
+        """Every registered effect; those with no gradient of their own get the settings to
+        recolor them with one (see ledfx.effects.recolor)."""
+        registry = super().registry()
+        install_recolor(registry)
+        return registry
+
     def __init__(self, ledfx, config):
         self._ledfx = ledfx
         self._config = None
@@ -464,6 +474,12 @@ class Effect(BaseRegistry):
                         # inherently symetrical
                         mirrored_pixels = np.concatenate((pixels[::-1], pixels))
                         pixels = np.maximum(mirrored_pixels[::2], mirrored_pixels[1::2])
+
+                    # An effect with no gradient of its own can be recolored with one
+                    if getattr(config, "recolor", False):
+                        pixels = recolor_pixels(
+                            pixels, config.gradient, config.recolor_by
+                        )
 
                     if self.bg_color_use and self.background_mode == "additive":
                         pixels += self._bg_color

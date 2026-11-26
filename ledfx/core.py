@@ -506,6 +506,7 @@ class LedFxCore:
         self.virtuals.reset_for_core(self)
         self.integrations = Integrations(self)
         self.scenes = Scenes(self)
+        self.scenes.drop_retired()
         self.playlists = PlaylistManager(self)
         self.silence_scene = SilenceSceneController(self)
         self.colors, self.gradients = build_user_collections(self)
@@ -533,7 +534,9 @@ class LedFxCore:
         self._load_sendspin_servers()
 
         self.zeroconf = ZeroConfRunner(ledfx=self)
+        self.virtuals.drop_retired_effects(self.config.virtuals)
         self.virtuals.create_from_config(self.config.virtuals, pause_all=pause_all)
+        self.virtuals.ensure_room()
         self.integrations.create_from_config(self.config.integrations)
 
         # Start the HTTP server once internal registries are initialized so

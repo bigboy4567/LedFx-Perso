@@ -46,6 +46,13 @@ from ledfx.events import (
     VirtualPauseEvent,
     VirtualUpdateEvent,
 )
+from ledfx.room import (
+    RETIRED_ROOM_EFFECTS,
+    ROOM_DEVICES,
+    ROOM_ICON,
+    ROOM_NAME,
+    is_room_effect,
+)
 from ledfx.transitions import Transitions
 from ledfx.utils import (
     Teleplot,
@@ -1626,6 +1633,30 @@ class Virtuals:
                 VirtualConfigUpdateEvent(entry.id, new_virtual.config)
             )
 
+    def drop_retired_effects(self, config: list[VirtualEntry]) -> int:
+        """Forget the retired Room effects (RETIRED_ROOM_EFFECTS) a config still names:
+        the effect a virtual ran, its saved settings and its last effect. It runs before
+        the virtuals are built, which would otherwise warn about each at every start
+        (LedFx keeps what it does not know, in case the effect comes back). Returns how
+        many entries it dropped; nothing is dropped while the config is read-only."""
+        if self._ledfx.config_store.read_only:
+            return 0
+        dropped = 0
+        for entry in config:
+            if entry.effect is not None and entry.effect.type in RETIRED_ROOM_EFFECTS:
+                entry.effect = None
+                dropped += 1
+            for effect_type in [t for t in entry.effects if t in RETIRED_ROOM_EFFECTS]:
+                del entry.effects[effect_type]
+                dropped += 1
+            if entry.last_effect in RETIRED_ROOM_EFFECTS:
+                entry.last_effect = None
+                dropped += 1
+        if dropped:
+            _LOGGER.info("Forgot %d entries of retired Room effects", dropped)
+            self._ledfx.config_store.request_save()
+        return dropped
+
     def _repair_effect_history(self, entry: VirtualEntry) -> None:
         """Startup: validate each stored effect config leniently, as the active
         one is, so switching back to an effect never meets a bad value. A slot
@@ -2027,6 +2058,10 @@ class Virtuals:
         ensure_writable(self._ledfx)
         virtual = self.get_or_raise(virtual_id)
         self._ensure_type(type_id)
+        room = self._room_for(type_id, virtual)
+        if room is not None:
+            virtual = room
+            virtual_id = VirtualIdStr(room.id)
         if config is not None:
             self._check_effect_config(type_id, config)
         if fallback is not None and virtual.streaming:
@@ -2038,6 +2073,79 @@ class Virtuals:
         if store:
             self._ledfx.config_store.request_save()
         return virtual
+
+    # ---- the room ----------------------------------------------------------
+
+    def _room_segments(self) -> list[Segment] | None:
+        """Every pixel of each device of the room, in order; None if one is missing."""
+        segments = []
+        for device_id in ROOM_DEVICES:
+            device = self._ledfx.devices.get(device_id)
+            if device is None:
+                return None
+            segments.append(Segment(device_id, 0, device.pixel_count - 1, False))
+        return segments
+
+    def room_virtual(self) -> Virtual | None:
+        """The virtual that runs every device of the room, whatever its name."""
+        wanted = self._room_segments()
+        if wanted is None:
+            return None
+        wanted_pixels = [tuple(segment) for segment in wanted]
+        for virtual in self._virtuals.values():
+            if [tuple(segment) for segment in virtual.segments] == wanted_pixels:
+                return virtual
+        return None
+
+    def ensure_room(self) -> Virtual | None:
+        """Make the room virtual exist once every device of the room does.
+
+        Nothing is made while the config is read-only, or when a device of the room is
+        missing (then a Room effect just runs on the virtual it was chosen on)."""
+        room = self.room_virtual()
+        segments = self._room_segments()
+        if room is not None or segments is None or self._ledfx.config_store.read_only:
+            return room
+        room = self.add(
+            VirtualConfig.model_validate(
+                {"name": ROOM_NAME, "icon_name": ROOM_ICON, "grouping": 1}
+            )
+        )
+        _LOGGER.info("Created the room virtual %s", room.id)
+        return self.set_segments(VirtualIdStr(room.id), segments)
+
+    def effect_host(self, virtual: Virtual, type_id: str | None = None) -> Virtual:
+        """The virtual an effect shown on a virtual really runs on.
+
+        A Room effect chosen on a virtual of room devices runs on the room virtual (see
+        set_effect), so the virtual it was chosen on has none of its own while the page
+        for it still shows one. With type_id, the virtual that effect would run on; without,
+        the room virtual if this one has no effect and the room runs a Room effect, so that
+        its settings and presets are the room's. Otherwise the virtual itself."""
+        if type_id is not None:
+            return self._room_for(type_id, virtual) or virtual
+        own = virtual.active_effect
+        if own is not None and not isinstance(own, DummyEffect):
+            return virtual
+        devices = {segment[0] for segment in virtual.segments}
+        room = self.room_virtual()
+        if room is None or room is virtual or not devices <= set(ROOM_DEVICES):
+            return virtual
+        shown = room.active_effect
+        if shown is None or isinstance(shown, DummyEffect) or not is_room_effect(shown):
+            return virtual
+        return room
+
+    def _room_for(self, type_id: str, virtual: Virtual) -> Virtual | None:
+        """The room virtual, when a Room effect is chosen on a virtual made only of
+        room devices, so that it lights the whole room; None for anything else."""
+        if not is_room_effect(self._ledfx.effects.get_class(type_id)):
+            return None
+        devices = {segment[0] for segment in virtual.segments}
+        if not devices or not devices <= set(ROOM_DEVICES):
+            return None
+        room = self.room_virtual()
+        return None if room is None or room is virtual else room
 
     def patch_effect(
         self,
@@ -2271,7 +2379,8 @@ class Virtuals:
 
         Returns the counts: skipped effects have none of the settings, failed
         ones refused them.
-        A gradient also sets the colours sampled from it, except those given.
+        A gradient also sets the colours sampled from it, except those given, and turns
+        on the recoloring of the effects that have no gradient of their own.
         Raises NotFound for an unknown id.
         """
         ensure_writable(self._ledfx)
@@ -2294,6 +2403,10 @@ class Virtuals:
                 )
             except ValueError as err:
                 raise Invalid(str(err), loc=("body", "gradient")) from err
+        if "gradient" in given:
+            # An effect with no gradient of its own shows it by recoloring itself with it
+            # (see ledfx.effects.recolor); the others have no such setting and ignore this
+            changes["recolor"] = True
         result = _apply_to_running_effects(
             self.values(), changes, target_ids=virtual_ids
         )

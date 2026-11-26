@@ -3,12 +3,36 @@ setlocal
 title LedFx (sources)
 pushd "%~dp0"
 
+rem Droits : la passerelle iCUE doit avoir les memes droits qu'iCUE. iCUE tourne normalement
+rem SANS droits administrateur, alors rien n'est demande. ADMIN=1 seulement si iCUE a ete regle
+rem pour tourner en administrateur : le script se relance alors en administrateur (Windows
+rem demande confirmation) et cette fenetre se ferme.
+set "ADMIN=0"
+if not "%ADMIN%"=="1" goto after_admin
+fltmc >nul 2>&1
+if not errorlevel 1 goto after_admin
+echo Demande des droits administrateur...
+if "%~1"=="" (
+    powershell -NoProfile -Command "Start-Process -FilePath '%~f0' -Verb RunAs -WorkingDirectory '%~dp0'"
+) else (
+    powershell -NoProfile -Command "Start-Process -FilePath '%~f0' -ArgumentList '%*' -Verb RunAs -WorkingDirectory '%~dp0'"
+)
+if errorlevel 1 (
+    echo Droits administrateur refuses : rien n'a ete lance.
+    pause
+)
+popd
+exit /b
+:after_admin
+
 rem Config de dev separee : ne touche jamais a %APPDATA%\.ledfx (LedFx 2.1.9)
 set "CONFIG_DIR=%~dp0dev_config"
-rem 8888 est pris par LedFx 2.1.9
-set "PORT=8899"
+rem Les ports sont au-dessus de 15000 expres : la plage dynamique de Windows va de 1024
+rem a 15000, et Hyper-V/WSL/Docker y reservent des blocs de 100 ports qui changent a
+rem chaque demarrage (winerror 10013). 8888 est de toute facon pris par LedFx 2.1.9.
+set "PORT=18899"
 rem Port HTTPS pour le telephone (Pinceau LED) ; 8443 est pris par ThermoDash
-set "PORT_S=8900"
+set "PORT_S=18900"
 
 if not exist ".venv\Scripts\python.exe" (
     echo [ERREUR] Environnement .venv introuvable dans %~dp0
@@ -17,36 +41,25 @@ if not exist ".venv\Scripts\python.exe" (
     exit /b 1
 )
 
-rem Passerelle iCUE (icue_bridge\) : envoie les effets aux peripheriques Corsair.
-rem Elle demarre dans sa propre fenetre, sauf si elle tourne deja (port du clavier pris).
-rem START_BRIDGE=0 pour lancer LedFx seul ; BRIDGE_MODE : unique, group ou fusion.
+rem Passerelle iCUE (icue_bridge\) : envoie les effets aux peripheriques Corsair. Elle tourne
+rem cachee dans cette meme fenetre (son journal : icue_bridge\ledfx_icue_bridge.log), et
+rem s'arrete avec LedFx. START_BRIDGE=0 pour lancer LedFx seul ; BRIDGE_MODE : unique,
+rem group ou fusion.
 set "START_BRIDGE=1"
 set "BRIDGE_MODE=unique"
 set "BRIDGE_PORT=6477"
-if "%START_BRIDGE%"=="1" (
-    netstat -ano -p UDP | findstr /C:":%BRIDGE_PORT% " >nul
-    if errorlevel 1 (
-        echo Lancement de la passerelle iCUE ^(mode %BRIDGE_MODE%^)...
-        start "LedFx iCUE Bridge" /min cmd /c ""%~dp0icue_bridge\lancer_bridge.bat" --mode %BRIDGE_MODE%"
-    ) else (
-        echo La passerelle iCUE tourne deja.
-    )
-)
+set "BRIDGE_ARGS="
+if "%START_BRIDGE%"=="1" set "BRIDGE_ARGS=--bridge %BRIDGE_MODE% --bridge-port %BRIDGE_PORT%"
 
-rem Deja lance (double-clic de trop) : on ouvre juste l'interface au lieu d'un 2e LedFx
+rem Deja lance (double-clic de trop) : on ouvre juste l'interface au lieu d'un 2e LedFx.
+rem Via explorer : le navigateur s'ouvre ainsi avec les droits normaux, meme en ADMIN=1.
 netstat -ano | findstr /R /C:":%PORT% .*LISTENING" >nul
 if not errorlevel 1 (
     echo LedFx tourne deja sur le port %PORT% : ouverture de l'interface web.
-    start "" "http://localhost:%PORT%"
+    explorer "http://localhost:%PORT%"
     popd
     exit /b 0
 )
-
-rem Sans argument : ouvre l'interface web. Avec arguments : ils remplacent --open-ui
-rem   ex. lancer_ledfx.bat -v          (logs detailles)
-rem       lancer_ledfx.bat --pause-all (demarre sans effets actifs)
-set "ARGS=--open-ui"
-if not "%~1"=="" set "ARGS=%*"
 
 rem Certificat HTTPS du telephone : les capteurs de mouvement exigent HTTPS.
 rem Ne change rien s'il est a jour ; le reemet si l'adresse IP du PC a change.
@@ -61,15 +74,19 @@ echo   Config : %CONFIG_DIR%
 echo   Web    : http://localhost:%PORT%
 if defined LAN_IP echo   Phone  : https://%LAN_IP%:%PORT_S%/phone
 echo   Ctrl+C pour arreter
-echo.
+echo(
 
-rem --offline : pas de rapports Sentry vers LedFx ni de verification de mise a jour
-".venv\Scripts\python.exe" -m ledfx -c "%CONFIG_DIR%" -p %PORT% --port_secure %PORT_S% --offline %ARGS%
+rem Sans argument : ouvre l'interface web. Avec arguments : ils vont a LedFx et ne l'ouvrent pas
+rem   ex. lancer_ledfx.bat -v          (logs detailles)
+rem       lancer_ledfx.bat --pause-all (demarre sans effets actifs)
+rem Le lanceur (tools\lancer.py) demarre la passerelle et LedFx dans cette fenetre,
+rem avec --offline : pas de rapports Sentry vers LedFx ni de verification de mise a jour
+".venv\Scripts\python.exe" tools\lancer.py --config "%CONFIG_DIR%" --port %PORT% --port-secure %PORT_S% %BRIDGE_ARGS% %*
 set "CODE=%ERRORLEVEL%"
 
 popd
 if not "%CODE%"=="0" (
-    echo.
+    echo(
     echo LedFx s'est arrete avec le code %CODE%. Journal : %CONFIG_DIR%\ledfx.log
     pause
 )

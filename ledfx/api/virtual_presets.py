@@ -58,6 +58,10 @@ class VirtualPresetsEndpoint(RestEndpoint):
         virtual = self._ledfx.virtuals.get(virtual_id)
         if virtual is None:
             return await self.invalid_request(f"Virtual with ID {virtual_id} not found")
+        if not virtual.active_effect or isinstance(virtual.active_effect, DummyEffect):
+            # A Room effect chosen on this virtual runs on the room virtual
+            virtual = self._ledfx.virtuals.effect_host(virtual)
+            virtual_id = virtual.id
 
         if not virtual.active_effect or isinstance(virtual.active_effect, DummyEffect):
             return await self.invalid_request(
@@ -199,6 +203,10 @@ class VirtualPresetsEndpoint(RestEndpoint):
         virtual = self._ledfx.virtuals.get(virtual_id)
         if virtual is None:
             return await self.invalid_request(f"Virtual with ID {virtual_id} not found")
+        if not virtual.active_effect or isinstance(virtual.active_effect, DummyEffect):
+            # A Room effect chosen on this virtual runs on the room virtual
+            virtual = self._ledfx.virtuals.effect_host(virtual)
+            virtual_id = virtual.id
 
         if not virtual.active_effect or isinstance(virtual.active_effect, DummyEffect):
             return await self.invalid_request(
@@ -250,6 +258,8 @@ class VirtualPresetsEndpoint(RestEndpoint):
         if virtual is None:
             return await self.invalid_request(f"Virtual with ID {virtual_id} not found")
 
+        if not virtual.active_effect or isinstance(virtual.active_effect, DummyEffect):
+            virtual_id = self._ledfx.virtuals.effect_host(virtual).id
         self._ledfx.virtuals.clear_effect(VirtualIdStr(virtual_id))
 
         response = {"status": "success", "effect": {}}

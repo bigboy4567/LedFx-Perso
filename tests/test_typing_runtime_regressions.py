@@ -78,6 +78,7 @@ async def test_randomize_skips_unsupported_schema_without_reusing_values(
 
     ledfx = MagicMock()
     virtual = ledfx.virtuals.get.return_value
+    virtual.id = "virtual"
     effect = MagicMock()
     effect.type = "test-effect"
     effect.name = "Test Effect"

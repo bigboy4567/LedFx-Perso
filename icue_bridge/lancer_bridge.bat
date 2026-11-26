@@ -1,6 +1,7 @@
 @echo off
 setlocal EnableExtensions
-title LedFx iCUE Bridge
+rem LEDFX_EMBEDDED : lance par lancer_ledfx.bat, dans sa fenetre : ni titre ni pause.
+if not defined LEDFX_EMBEDDED title LedFx iCUE Bridge
 cd /d "%~dp0"
 
 rem Find a Python 3 interpreter: the "py" launcher first, then "python".
@@ -12,7 +13,7 @@ if not defined PY (
 if not defined PY (
     echo Python 3 est introuvable. Installe-le depuis https://www.python.org/downloads/
     echo ^(coche "Add python.exe to PATH" pendant l'installation^).
-    pause
+    if not defined LEDFX_EMBEDDED pause
     exit /b 1
 )
 
@@ -23,7 +24,7 @@ if errorlevel 1 (
     %PY% -m pip install -r requirements.txt
     if errorlevel 1 (
         echo Echec de l'installation des dependances.
-        pause
+        if not defined LEDFX_EMBEDDED pause
         exit /b 1
     )
 )
@@ -34,8 +35,8 @@ set "EXIT_CODE=%errorlevel%"
 
 rem Exit code 75 = the bridge restarted itself in a new process: nothing to show here.
 if not "%EXIT_CODE%"=="0" if not "%EXIT_CODE%"=="75" (
-    echo.
+    echo(
     echo Le bridge s'est arrete avec le code %EXIT_CODE%. Details dans ledfx_icue_bridge.log
-    pause
+    if not defined LEDFX_EMBEDDED pause
 )
 exit /b %EXIT_CODE%

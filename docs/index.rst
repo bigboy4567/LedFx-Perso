@@ -1,4 +1,4 @@
-.. include:: ../README.rst
+.. include:: projet/README.rst
 
 .. toctree::
    :maxdepth: 2

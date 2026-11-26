@@ -1,5 +1,14 @@
 from tests.test_utilities.test_utils import APITestCase, SystemInfo
 
+# What every effect with no gradient of its own has besides (see ledfx.effects.recolor)
+RECOLOR = {
+    "recolor": False,
+    "gradient": (
+        "linear-gradient(90deg, rgb(255, 0, 0) 0%, rgb(255, 120, 0) 14%, rgb(255, 200, 0) 28%, rgb(0, 255, 0) 42%, rgb(0, 199, 140) 56%, rgb(0, 0, 255) 70%, rgb(128, 0, 128) 84%, rgb(255, 0, 178) 98%)"
+    ),
+    "recolor_by": "Brightness",
+}
+
 test_count = 1
 
 virtual_config_tests = {
@@ -423,6 +432,7 @@ virtual_config_tests = {
                         "mirror": True,
                         "speed": 3.0,
                         "diag": False,
+                        **RECOLOR,
                     },
                     "name": "Rainbow",
                     "type": "rainbow",
@@ -476,6 +486,7 @@ virtual_config_tests = {
                         "mirror": True,
                         "speed": 3.0,
                         "diag": False,
+                        **RECOLOR,
                     },
                     "name": "Rainbow",
                     "type": "rainbow",
@@ -657,6 +668,7 @@ virtual_config_tests = {
                         "mirror": True,
                         "speed": 0.3,
                         "diag": False,
+                        **RECOLOR,
                     },
                     "name": "Rainbow",
                     "type": "rainbow",
@@ -688,6 +700,7 @@ virtual_config_tests = {
                         "mirror": True,
                         "speed": 0.3,
                         "diag": False,
+                        **RECOLOR,
                     },
                     "name": "Rainbow",
                     "type": "rainbow",
@@ -719,6 +732,7 @@ virtual_config_tests = {
                         "mirror": True,
                         "speed": 0.3,
                         "diag": False,
+                        **RECOLOR,
                     },
                     "name": "Rainbow",
                     "type": "rainbow",

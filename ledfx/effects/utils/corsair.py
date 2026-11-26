@@ -184,8 +184,12 @@ def mat_layout(pixel_count: int) -> Mat:
     )
 
 
-# Bands each device answers to: the fans and the pump the bass, the RAM the mids,
-# the keyboard and the pad the treble
+# The LED strip on the wall (the "led du mur" device, over DDP): the last device of the
+# chain, after the PC
+WALL_LEDS = 150
+
+# Bands each device answers to: the fans, the pump and the wall the bass, the RAM the
+# mids, the keyboard and the pad the treble
 LOWS, MIDS, HIGHS = range(3)
 
 
@@ -193,12 +197,15 @@ LOWS, MIDS, HIGHS = range(3)
 class Rig:
     """The whole setup as one path: for each LED, which device along the way it is
     on, how far through that device the path has come (0 to 1), and the band the
-    device answers to."""
+    device answers to. local follows the order of the LEDs; along follows the way the path
+    runs through the device, which is the same except on the wall (see WALL_ENTERED_AT_END).
+    """
 
     stage: IntArray
     local: FloatArray
     band: IntArray
     stages: int
+    along: FloatArray
 
 
 def _rim_height(fans: Fans) -> FloatArray:
@@ -220,24 +227,30 @@ def _device_path(kind: str, pixel_count: int) -> tuple[FloatArray, int]:
     if kind == "aio":
         aio = aio_layout(pixel_count)
         return np.where(aio.pump, aio.angle, 1.0), LOWS
+    if kind == "wall":
+        return np.arange(pixel_count) / max(pixel_count - 1, 1), LOWS
     ram = ram_layout(pixel_count)
     return (ram.stick + ram.height) / max(ram.sticks, 1), MIDS
 
 
-# The device groups of the setup, in the order their segments run
-RIGS = {
-    KEYBOARD_LEDS + MAT_LEDS + MOUSE_LEDS + FAN_LEDS + AIO_LEDS + RAM_LEDS: (
-        ("keyboard", KEYBOARD_LEDS),
-        ("mat", MAT_LEDS + MOUSE_LEDS),
-        ("fans", FAN_LEDS),
-        ("aio", AIO_LEDS),
-        ("ram", RAM_LEDS),
-    ),
-    FAN_LEDS + AIO_LEDS + RAM_LEDS: (
-        ("fans", FAN_LEDS),
-        ("aio", AIO_LEDS),
-        ("ram", RAM_LEDS),
-    ),
+Devices = tuple[tuple[str, int], ...]
+_DESK_DEVICES: Devices = (
+    ("keyboard", KEYBOARD_LEDS),
+    ("mat", MAT_LEDS + MOUSE_LEDS),
+    ("fans", FAN_LEDS),
+    ("aio", AIO_LEDS),
+    ("ram", RAM_LEDS),
+)
+_PC_DEVICES: Devices = _DESK_DEVICES[2:]
+_WALL_DEVICES: Devices = (("wall", WALL_LEDS),)
+
+# The device groups of the setup, in the order their segments run: the PC alone, the
+# whole desk, and the whole desk with the wall after it. The PC alone with the wall
+# is left out: its 262 LEDs are as many as the whole desk, so the count could not tell
+# them apart.
+RIGS: dict[int, Devices] = {
+    sum(count for _, count in devices): devices
+    for devices in (_PC_DEVICES, _DESK_DEVICES, _DESK_DEVICES + _WALL_DEVICES)
 }
 
 
@@ -247,21 +260,28 @@ def rig_layout(pixel_count: int) -> Rig:
         # Any other strip: one device, from one end to the other
         local = np.arange(pixel_count) / max(pixel_count - 1, 1)
         return Rig(
-            np.zeros(pixel_count, dtype=int), local, np.full(pixel_count, MIDS), 1
+            np.zeros(pixel_count, dtype=int),
+            local,
+            np.full(pixel_count, MIDS),
+            1,
+            local,
         )
     stages: list[IntArray] = []
     locals_: list[FloatArray] = []
+    alongs: list[FloatArray] = []
     bands: list[IntArray] = []
     for stage, (kind, count) in enumerate(devices):
         local, band = _device_path(kind, count)
         stages.append(np.full(count, stage))
         locals_.append(local)
+        alongs.append(1 - local if kind == "wall" and WALL_ENTERED_AT_END else local)
         bands.append(np.full(count, band))
     return Rig(
         np.concatenate(stages),
         np.concatenate(locals_),
         np.concatenate(bands),
         len(devices),
+        np.concatenate(alongs),
     )
 
 
@@ -386,3 +406,127 @@ class DrumLatch:
         """The drums hit since the last call."""
         drums, self._pending = self._pending, set()
         return drums
+
+
+# Where each device sits across the desk, left to right, as shares of its width:
+# the keyboard, the mat and mouse to its right, then the PC with its fans, AIO and RAM
+DESK_SPANS: dict[str, tuple[float, float]] = {
+    "keyboard": (0.0, 0.42),
+    "mat": (0.46, 0.58),
+    "fans": (0.64, 0.74),
+    "aio": (0.76, 0.86),
+    "ram": (0.88, 1.0),
+    # The led du mur runs along the wall above the PC, across the PC's width
+    "wall": (0.64, 1.0),
+}
+# True when the wall's first LED is on the far side of the PC from the keyboard
+WALL_REVERSED = False
+# True when what runs through the devices one after the other (a wave, a snake, a loading
+# bar...) enters the wall by its last LED and runs to its first; False for the other way
+WALL_ENTERED_AT_END = True
+# The room's full height (the desk to the wall), in desk widths
+ROOM_HEIGHT = 0.6
+
+
+@dataclass(frozen=True)
+class Desk:
+    """Each LED's place on the desk: x from the keyboard's left edge (0) to the far side
+    of the PC (1), and its height above the desk, 0 to 1. The wall is above the PC, at
+    the top of the height range."""
+
+    x: FloatArray
+    height: FloatArray
+
+
+def _desk_device(kind: str, pixel_count: int) -> tuple[FloatArray, FloatArray]:
+    """How far across its own device each LED is, 0 to 1, and how high it is."""
+    if kind == "keyboard":
+        board = keyboard_layout(pixel_count)
+        return board.x, np.full(pixel_count, 0.05)
+    if kind == "mat":
+        mat = mat_layout(pixel_count)
+        return mat.along, np.zeros(pixel_count)
+    if kind == "fans":
+        fans = fan_layout(pixel_count)
+        x, _ = fan_xy(fans)
+        return (x + 1) / 2, stack_height(fans)
+    if kind == "aio":
+        aio = aio_layout(pixel_count)
+        turn = 2 * np.pi * aio.angle
+        return (np.sin(turn) + 1) / 2, 0.75 + 0.15 * np.cos(turn)
+    if kind == "wall":
+        # High on the wall, along it from one end to the other
+        along = np.arange(pixel_count) / max(pixel_count - 1, 1)
+        return (1 - along if WALL_REVERSED else along), np.ones(pixel_count)
+    ram = ram_layout(pixel_count)
+    return ram.stick / max(ram.sticks - 1, 1), 0.35 + 0.3 * ram.height
+
+
+def desk_layout(pixel_count: int) -> Desk:
+    devices = RIGS.get(pixel_count)
+    if devices is None:
+        # Any other strip: from one end to the other
+        return Desk(
+            np.arange(pixel_count) / max(pixel_count - 1, 1), np.full(pixel_count, 0.5)
+        )
+    spans = DESK_SPANS
+    if devices[0][0] != "keyboard":
+        # The PC alone: its devices share the whole width
+        spans = {
+            kind: (index / len(devices), (index + 0.85) / len(devices))
+            for index, (kind, _) in enumerate(devices)
+        }
+    xs: list[FloatArray] = []
+    heights: list[FloatArray] = []
+    for kind, count in devices:
+        across, height = _desk_device(kind, count)
+        left, right = spans[kind]
+        xs.append(left + across * (right - left))
+        heights.append(height)
+    return Desk(np.concatenate(xs), np.concatenate(heights))
+
+
+@dataclass(frozen=True)
+class Room:
+    """The desk and the wall as one room: the chain of devices (see Rig), where each LED
+    is (x across the desk, 0 to 1, and height, 0 at the desk to 1 on the wall), and which
+    LEDs are the wall, with how far along it each sits, 0 to 1, and how far each is along
+    the whole chain of LEDs (path, 0 to 1): the order the LEDs run in, the wall entered at its
+    last LED when WALL_ENTERED_AT_END.
+
+    The wall runs above the PC, so what spreads through the room from the PC reaches the
+    wall as soon as the desk. Without the wall in the gear none of the LEDs is the wall;
+    any other strip is all wall, so a room effect still draws something on it."""
+
+    rig: Rig
+    x: FloatArray
+    height: FloatArray
+    wall: BoolArray
+    across: FloatArray
+    path: FloatArray
+
+    def distance_from(self, x: float, height: float) -> FloatArray:
+        """How far each LED is from a point of the room, in desk widths."""
+        return np.hypot(self.x - x, (self.height - height) * ROOM_HEIGHT)
+
+
+def room_layout(pixel_count: int) -> Room:
+    rig = rig_layout(pixel_count)
+    desk = desk_layout(pixel_count)
+    devices = RIGS.get(pixel_count)
+    height = desk.height
+    if devices is None:
+        wall = np.ones(pixel_count, dtype=bool)
+    elif devices[-1][0] == "wall":
+        wall = rig.stage == rig.stages - 1
+    else:
+        wall = np.zeros(pixel_count, dtype=bool)
+    if devices is not None and devices[0][0] == "keyboard":
+        # Seen from the front, the keyboard's far rows sit a little higher than its near ones
+        height = height.copy()
+        height[:KEYBOARD_LEDS] = 0.02 + 0.2 * (1 - keyboard_layout(KEYBOARD_LEDS).y)
+    path = np.arange(pixel_count) / max(pixel_count - 1, 1)
+    if devices is not None and wall.any() and WALL_ENTERED_AT_END:
+        # The wall's LEDs are a block at the end of the chain, taken from its last LED back
+        path[wall] = path[wall][::-1]
+    return Room(rig, desk.x, height, wall, np.where(wall, rig.local, 0.0), path)

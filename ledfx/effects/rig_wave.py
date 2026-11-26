@@ -51,7 +51,7 @@ class RigWave(AudioReactiveEffect, GradientEffect):
         rig = rig_layout(pixel_count)
         self._band = rig.band
         # The whole setup as one path, a unit of length per device
-        self._path: FloatArray = rig.stage + rig.local
+        self._path: FloatArray = rig.stage + rig.along
         self._length = float(rig.stages)
         self._fronts: FloatArray = np.full(MAX_WAVES, np.inf)
         self._levels: FloatArray = np.zeros(3)

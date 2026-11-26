@@ -47,7 +47,7 @@ dependencies = [
 name = "LedFx"
 version = "2.2.0"
 description = "A network based light effect controller"
-readme = "README.rst"
+readme = "docs/projet/README.rst"
 
 [dependency-groups]
 dev = [
@@ -90,10 +90,9 @@ includes = [
     "ledfx_frontend",
     "ledfx_assets",
     "loopback",
-    "README.rst",
-    "AUTHORS.rst",
-    "CHANGELOG.rst",
-    "LICENSE.txt",
+    "docs/projet/README.rst",
+    "docs/projet/AUTHORS.rst",
+    "docs/projet/LICENSE.txt",
     "ledfx.env",
 ]
 [build-system]
@@ -169,11 +168,11 @@ project-excludes = [
     "ledfx_frontend",
 ]
 
-# Type-coverage ratchet: existing errors live in pyrefly_errors.json, checked
+# Type-coverage ratchet: existing errors live in tools/pyrefly_errors.json, checked
 # in the locked project environment so CI, weekly maintenance, and local
 # checks see the same diagnostics. New errors fail CI; routine pay-down prunes
 # fixed entries with --prune-baseline; --update-baseline is for full resets.
-baseline = "pyrefly_errors.json"
+baseline = "tools/pyrefly_errors.json"
 
 [tool.pyrefly.errors]
 # Platform-specific optional imports are not present in every locked

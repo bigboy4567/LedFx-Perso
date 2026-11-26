@@ -6,6 +6,7 @@
 !setup.cfg
 *.orig
 *.log
+*.log.*
 *.pot
 .cache/*
 .*.swp

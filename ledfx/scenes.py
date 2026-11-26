@@ -14,6 +14,31 @@ from ledfx.utils import generate_default_config, generate_id
 
 _LOGGER = logging.getLogger(__name__)
 
+# Scenes this fork used to build itself for the Corsair devices, since retired;
+# tagged PC, so a scene of the user's own with one of these ids is kept
+RETIRED_SCENE_TAGS = "PC"
+RETIRED_SCENE_IDS = (
+    "pc-arc-en-ciel",
+    "pc-arc-en-ciel-bureau",
+    "pc-aurore",
+    "pc-auto",
+    "pc-balayage",
+    "pc-cometes",
+    "pc-feu",
+    "pc-feu-d-artifice",
+    "pc-onde-de-choc",
+    "pc-orage",
+    "pc-ping-pong",
+    "pc-plasma",
+    "pc-respiration",
+    "pc-retour",
+    "pc-spectre",
+    "pc-spectre-bureau",
+    "pc-stroboscope",
+    "pc-vague",
+    "pc-vumetre",
+)
+
 
 def scene_action(virtual_config: SceneVirtual) -> str:
     """The scene action, inferring legacy entries (no action field)."""
@@ -54,6 +79,22 @@ class Scenes:
 
     def save_to_config(self):
         self._ledfx.config_store.request_save()
+
+    def drop_retired(self) -> list[str]:
+        """Delete the retired PC scenes left in the config; the ids deleted."""
+        if self._ledfx.config_store.read_only:
+            return []
+        retired = [
+            scene_id
+            for scene_id in RETIRED_SCENE_IDS
+            if (scene := self._scenes.get(scene_id)) is not None
+            and scene.scene_tags == RETIRED_SCENE_TAGS
+        ]
+        for scene_id in retired:
+            del self._scenes[scene_id]
+        if retired:
+            self.save_to_config()
+        return retired
 
     def create_from_config(self, config):
         # maybe use this to sanitise scenes on startup or smth

@@ -59,6 +59,10 @@ class EffectsEndpoint(RestEndpoint):
         virtual = self._ledfx.virtuals.get(virtual_id)
         if virtual is None:
             return await self.invalid_request(f"Virtual with ID {virtual_id} not found")
+        if not virtual.active_effect or isinstance(virtual.active_effect, DummyEffect):
+            # A Room effect chosen on this virtual runs on the room virtual
+            virtual = self._ledfx.virtuals.effect_host(virtual)
+            virtual_id = virtual.id
 
         # Protect from DummyEffect
         response: dict[str, object]
@@ -89,6 +93,10 @@ class EffectsEndpoint(RestEndpoint):
         virtual = self._ledfx.virtuals.get(virtual_id)
         if virtual is None:
             return await self.invalid_request(f"Virtual with ID {virtual_id} not found")
+        if not virtual.active_effect or isinstance(virtual.active_effect, DummyEffect):
+            # A Room effect chosen on this virtual runs on the room virtual
+            virtual = self._ledfx.virtuals.effect_host(virtual)
+            virtual_id = virtual.id
 
         if not virtual.active_effect or isinstance(virtual.active_effect, DummyEffect):
             return await self.invalid_request(
@@ -224,13 +232,14 @@ class EffectsEndpoint(RestEndpoint):
             # v1-compat: without a config the type's stored one applies; check
             # it here (a stale one answers 400) and hand the manager typed values.
             vid = VirtualIdStr(virtual_id)
+            host = self._ledfx.virtuals.effect_host(virtual, effect_type)
             virtual = self._ledfx.virtuals.set_effect(
                 vid,
                 effect_type,
                 validated_effect_config(
                     self._ledfx,
                     effect_type,
-                    virtual.get_effects_config(effect_type)
+                    host.get_effects_config(effect_type)
                     if effect_config is None
                     else effect_config,
                 ),
@@ -255,7 +264,10 @@ class EffectsEndpoint(RestEndpoint):
             "name": effect.name,
             "type": effect.type,
         }
-        response = {"status": "success", "effect": effect_response}
+        response: dict[str, object] = {"status": "success", "effect": effect_response}
+        if virtual.id != virtual_id:
+            # A Room effect runs on the room virtual: the page goes where it runs
+            response["virtual_id"] = virtual.id
         return await self.bare_request_success(response)
 
     async def delete(self, virtual_id: str) -> web.Response:
@@ -268,9 +280,12 @@ class EffectsEndpoint(RestEndpoint):
         Returns:
             web.Response: The response indicating the success or failure of the deletion.
         """
-        if self._ledfx.virtuals.get(virtual_id) is None:
+        virtual = self._ledfx.virtuals.get(virtual_id)
+        if virtual is None:
             return await self.invalid_request(f"Virtual with ID {virtual_id} not found")
 
+        if not virtual.active_effect or isinstance(virtual.active_effect, DummyEffect):
+            virtual_id = self._ledfx.virtuals.effect_host(virtual).id
         self._ledfx.virtuals.clear_effect(VirtualIdStr(virtual_id))
         response: dict[str, object] = {"status": "success", "effect": {}}
         return await self.bare_request_success(response)

@@ -6,11 +6,13 @@ Reçoit les flux UDP de [LedFx](https://www.ledfx.app/) (WLED DRGB/DNRGB/WARLS, 
 
 - Windows avec **iCUE** lancé et l'option *SDK* activée (Paramètres iCUE → « Activer le SDK »).
 - Python 3.10+ si tu lances depuis les sources : `py -3 -m pip install -r requirements.txt`.
-- Le bridge et iCUE doivent tourner avec les mêmes droits (tous deux admin, ou aucun des deux).
+- Le bridge et iCUE doivent tourner avec les mêmes droits (tous deux admin, ou aucun des deux). iCUE tourne normalement sans droits administrateur, et le bridge aussi.
 
 ## Lancement
 
 Double-clique sur **`lancer_bridge.bat`** : il vérifie Python, installe les dépendances au premier lancement, puis démarre le bridge. Les arguments sont transmis, par exemple `lancer_bridge.bat --mode fusion`.
+
+Dans ce dépôt, `lancer_ledfx.bat` (à la racine) démarre aussi le bridge, caché, dans la même fenêtre que LedFx, sans droits administrateur (`ADMIN=1` en tête du fichier seulement si iCUE tourne en administrateur) ; il s'arrête avec LedFx. Son journal reste `ledfx_icue_bridge.log`.
 
 ```
 py -3 ledfx_icue_bridge.py              # fenêtre de choix du mode
