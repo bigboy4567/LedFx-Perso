@@ -1,4 +1,6 @@
 import logging
+import unicodedata
+from collections.abc import Mapping
 from json import JSONDecodeError
 
 from aiohttp import web
@@ -19,6 +21,32 @@ from ledfx.utils import (
 )
 
 _LOGGER = logging.getLogger(__name__)
+
+
+def preset_id_for(name: str, taken: Mapping[str, Preset]) -> str:
+    """The id a new preset is saved under, made from its name and never one that another
+    preset already has.
+
+    An id keeps only the letters and digits of a name, so two names can come to the same one,
+    and a preset saved under an id replaces the preset that was there: "Été" and "été" were
+    both "t", a name of nothing but accents or symbols was "default" (so each such preset wiped
+    the last), "Rouge!" and "rouge" were one. The accents are taken off the letters first
+    ("Été" is "ete"), and a name that still lands on the id of a preset with another name gets
+    a number after it ("ete-2"). A preset saved again under the very name it already has is
+    the same preset: it is updated.
+    """
+    plain = "".join(
+        letter
+        for letter in unicodedata.normalize("NFKD", name)
+        if not unicodedata.combining(letter)
+    )
+    base = generate_id(plain)
+    preset_id = base
+    number = 2
+    while preset_id in taken and taken[preset_id].name != name:
+        preset_id = f"{base}-{number}"
+        number += 1
+    return preset_id
 
 
 class VirtualPresetsEndpoint(RestEndpoint):
@@ -225,11 +253,13 @@ class VirtualPresetsEndpoint(RestEndpoint):
         # Validate before touching user_presets.
         preset = Preset(name=preset_name, config=virtual.active_effect.config.as_dict())
 
-        preset_id = generate_id(preset_name)
         effect_id = virtual.active_effect.type
 
-        # Update the preset if it already exists, else create it
-        self._ledfx.config.user_presets.setdefault(effect_id, {})[preset_id] = preset
+        # Update the preset if one has this very name, else create it: a different name that
+        # comes to the same id must not take the place of the preset that has it
+        saved = self._ledfx.config.user_presets.setdefault(effect_id, {})
+        preset_id = preset_id_for(preset_name, saved)
+        saved[preset_id] = preset
 
         self._ledfx.config_store.request_save()
 

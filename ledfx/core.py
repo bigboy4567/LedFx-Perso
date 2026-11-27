@@ -39,6 +39,7 @@ from ledfx.nowplaying import NowPlayingService
 from ledfx.nowplaying.providers.mpris import MPRISNowPlayingProvider
 from ledfx.nowplaying.providers.smtc import SMTCNowPlayingProvider
 from ledfx.playlists import PlaylistManager
+from ledfx.room import load_room_layout
 from ledfx.scenes import Scenes
 from ledfx.sendspin.config import eager_start as sendspin_eager_start
 from ledfx.silence_scene import SilenceSceneController, StartupRecoveryOutcome
@@ -535,6 +536,8 @@ class LedFxCore:
 
         self.zeroconf = ZeroConfRunner(ledfx=self)
         self.virtuals.drop_retired_effects(self.config.virtuals)
+        # Where the user put the devices of the room, before any effect works out its places
+        load_room_layout(self.config_dir)
         self.virtuals.create_from_config(self.config.virtuals, pause_all=pause_all)
         self.virtuals.ensure_room()
         self.integrations.create_from_config(self.config.integrations)

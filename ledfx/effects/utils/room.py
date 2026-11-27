@@ -6,6 +6,7 @@ running along the top above the PC. An effect describes what happens in that pla
 LEDs of the keyboard, the fans, the RAM, the wall... simply sit at their own spots in it.
 """
 
+import copy
 from typing import ClassVar
 
 import numpy as np
@@ -22,6 +23,7 @@ from ledfx.effects.utils.corsair import (
     MIDS,
     ROOM_HEIGHT,
     CorsairEffect,
+    layout_version,
     room_layout,
 )
 from ledfx.effects.utils.custom import FloatArray
@@ -119,6 +121,8 @@ class RoomEffect(CorsairEffect, GradientEffect):
     HIDDEN_KEYS: ClassVar[list[str]] = ["gradient_roll"]  # pyrefly: ignore[bad-override]
 
     def on_activate(self, pixel_count: int) -> None:
+        # The places of the LEDs as they are now (see sync_layout)
+        self._layout_seen = layout_version()
         room = room_layout(pixel_count)
         self.room = room
         self.size = pixel_count
@@ -181,6 +185,43 @@ class RoomEffect(CorsairEffect, GradientEffect):
     def begin(self) -> None:
         """Set up the effect's own state; the room's geometry is ready."""
 
+    # What an effect has learned of the music: the levels, the tempo, the beat clock...
+    MUSIC = (
+        "levels", "loudness", "heard", "song", "_song_seen", "_band_peaks", "mood",
+        "energy", "kick", "snap", "pulse", "alive", "_average", "cycle", "_beat_gap",
+        "_since_beat",
+    )  # fmt: skip
+
+    def music_state(self) -> dict[str, object]:
+        """A copy of what this effect has learned of the music."""
+        return {
+            name: copy.deepcopy(getattr(self, name))
+            for name in self.MUSIC
+            if hasattr(self, name)
+        }
+
+    def adopt(self, other: "RoomEffect") -> None:
+        """Take over what another Room effect has learned of the music, so that this one,
+        started in the middle of a song (by the Autopilot), is already on the beat, at the
+        song's tempo and against its peaks, instead of learning them again."""
+        for name, value in other.music_state().items():
+            setattr(self, name, value)
+
+    def sync_layout(self) -> None:
+        """Work out the places of the LEDs again if the devices were moved (in the simulator)
+        since this effect did: it starts over where it is, on the music it was playing."""
+        seen = self.__dict__.get("_layout_seen")
+        now = layout_version()
+        if seen is None:
+            self._layout_seen = now
+        elif seen != now:
+            music = self.music_state()
+            for base in (*type(self).__bases__, type(self)):
+                if hasattr(base, "on_activate"):
+                    base.on_activate(self, self.pixel_count)
+            for name, value in music.items():
+                setattr(self, name, value)
+
     def runs_first(self) -> list[int]:
         """The first LED of each device."""
         return [first for first, _ in self.runs]
@@ -196,6 +237,7 @@ class RoomEffect(CorsairEffect, GradientEffect):
 
     @override
     def render(self) -> None:
+        self.sync_layout()
         passed = self.step()
         # How the music is followed (smoothing, hits) does not depend on the speed ...
         self._follow(passed)

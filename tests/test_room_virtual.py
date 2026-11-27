@@ -76,7 +76,7 @@ ROOM_TYPES = sorted(
 
 
 def test_the_room_effect_types_are_all_there() -> None:
-    assert len(ROOM_TYPES) == len(ROOM_EFFECTS) == 16
+    assert len(ROOM_TYPES) == len(ROOM_EFFECTS) == 38
     assert {"room_drop", "room_glitch", "room_sequencer", "room_tunnel"} <= set(
         ROOM_TYPES
     )
@@ -239,6 +239,28 @@ KEPT = {
     "room_beat_repeat", "room_marquee", "room_loading", "room_lasers", "room_meteors",
     "room_sequencer", "room_tunnel", "room_disco", "room_bounce", "room_glitch",
     "room_sections",
+    "room_strobe_zones",
+    "room_panels",
+    "room_cascade",
+    "room_mirror_sections",
+    "room_spectrum_blocks",
+    "room_swatches",
+    "room_duel",
+    "room_accordion",
+    "room_staircase",
+    "room_shards",
+    "room_cutouts",
+    "room_level_blocks",
+    "room_subdivide",
+    "room_beacons",
+    "room_pointer",
+    "room_build_drop",
+    "room_autopilot",
+    "room_fireflies",
+    "room_race",
+    "room_packets",
+    "room_solar_system",
+    "room_ballad",
 }  # fmt: skip
 
 
@@ -257,7 +279,7 @@ def stored(*types: str, active: str | None, last: str | None = None) -> VirtualE
 
 
 def test_the_removed_effects_are_gone_and_the_others_are_all_there() -> None:
-    assert len(RETIRED_ROOM_EFFECTS) == 48
+    assert len(RETIRED_ROOM_EFFECTS) == 49
     assert RETIRED_ROOM_EFFECTS.isdisjoint(Effect.registry())
     assert set(ROOM_TYPES) == KEPT
     assert RETIRED_ROOM_EFFECTS.isdisjoint(KEPT)

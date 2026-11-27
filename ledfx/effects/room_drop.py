@@ -191,6 +191,7 @@ class RoomDrop(RoomEffect):
 
     @override
     def render(self) -> None:
+        self.sync_layout()
         dt = self.step()
         bass = self._listen(dt)
         self._kick *= float(np.exp(-dt * KICK_FADE))

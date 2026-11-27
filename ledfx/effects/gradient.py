@@ -34,6 +34,11 @@ class GradientEffect(Effect):
     config = TypedConfig(Config)
 
     _gradient_curve = None
+    # The gradient setting the curve was made from: when the setting changes, the curve is
+    # made again. (An effect is told of a change of its settings only through the hooks of
+    # its own class and its direct parents, so an effect two levels or more under this one
+    # never heard it: the curve is checked against the setting instead.)
+    _gradient_source: str | None = None
     _gradient_roll_counter: float = 0
 
     def _comb(self, N, k):
@@ -66,6 +71,7 @@ class GradientEffect(Effect):
 
     def _generate_gradient_curve(self, gradient, gradient_length):
         _LOGGER.debug("Generating new gradient curve: %s", gradient)
+        self._gradient_source = gradient
 
         try:
             gradient = parse_gradient(gradient)
@@ -121,6 +127,7 @@ class GradientEffect(Effect):
     def _assert_gradient(self):
         if (
             self._gradient_curve is None  # Uninitialized gradient
+            or self._gradient_source != self.config.gradient  # Another gradient is set
             or len(self._gradient_curve[0])
             != self.gradient_pixel_count  # Incorrect size
         ):

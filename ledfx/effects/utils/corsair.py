@@ -5,6 +5,7 @@ device, as the LedFx to iCUE bridge streams it, the real positions are used;
 with any other count the effect still runs, on a simple stand-in layout.
 """
 
+from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
 
 import numpy as np
@@ -427,6 +428,47 @@ WALL_ENTERED_AT_END = True
 # The room's full height (the desk to the wall), in desk widths
 ROOM_HEIGHT = 0.6
 
+# The devices of the room that can be moved, and how far from their place (to the right and up,
+# in desk widths) a device can be put. The gear is not where the layout puts it in every
+# room: the simulator moves the devices (see ledfx.api.room, ledfx.room) and every Room effect
+# follows, since they all take the places of the LEDs from here.
+MOVABLE = ("keyboard", "mat", "fans", "aio", "ram", "wall")
+OFFSET_LIMITS = (1.0, 0.6)
+_offsets: dict[str, tuple[float, float]] = {}
+_layout_version = 0
+
+
+def device_offsets() -> dict[str, tuple[float, float]]:
+    """How far each moved device is from its place: (right, up), in desk widths."""
+    return dict(_offsets)
+
+
+def layout_version() -> int:
+    """A number that changes each time the devices are moved, so that what was worked out
+    from the places of the LEDs (the Room effects do it as they start) can be worked out again."""
+    return _layout_version
+
+
+def set_device_offsets(offsets: Mapping[str, Sequence[float]]) -> bool:
+    """Put the devices where the offsets say (what is not named is back in its place): each
+    is kept inside the limits. Returns whether anything moved."""
+    global _layout_version
+    moved: dict[str, tuple[float, float]] = {}
+    for kind, offset in offsets.items():
+        if kind not in MOVABLE:
+            continue
+        right, up = (float(value) if np.isfinite(value) else 0.0 for value in offset)
+        right = round(float(np.clip(right, -OFFSET_LIMITS[0], OFFSET_LIMITS[0])), 4)
+        up = round(float(np.clip(up, -OFFSET_LIMITS[1], OFFSET_LIMITS[1])), 4)
+        if (right, up) != (0.0, 0.0):
+            moved[kind] = (right, up)
+    if moved == _offsets:
+        return False
+    _offsets.clear()
+    _offsets.update(moved)
+    _layout_version += 1
+    return True
+
 
 @dataclass(frozen=True)
 class Desk:
@@ -481,8 +523,9 @@ def desk_layout(pixel_count: int) -> Desk:
     for kind, count in devices:
         across, height = _desk_device(kind, count)
         left, right = spans[kind]
-        xs.append(left + across * (right - left))
-        heights.append(height)
+        moved_right, moved_up = _offsets.get(kind, (0.0, 0.0))
+        xs.append(left + across * (right - left) + moved_right)
+        heights.append(height + moved_up / ROOM_HEIGHT)
     return Desk(np.concatenate(xs), np.concatenate(heights))
 
 
@@ -524,7 +567,11 @@ def room_layout(pixel_count: int) -> Room:
     if devices is not None and devices[0][0] == "keyboard":
         # Seen from the front, the keyboard's far rows sit a little higher than its near ones
         height = height.copy()
-        height[:KEYBOARD_LEDS] = 0.02 + 0.2 * (1 - keyboard_layout(KEYBOARD_LEDS).y)
+        height[:KEYBOARD_LEDS] = (
+            0.02
+            + 0.2 * (1 - keyboard_layout(KEYBOARD_LEDS).y)
+            + _offsets.get("keyboard", (0.0, 0.0))[1] / ROOM_HEIGHT
+        )
     path = np.arange(pixel_count) / max(pixel_count - 1, 1)
     if devices is not None and wall.any() and WALL_ENTERED_AT_END:
         # The wall's LEDs are a block at the end of the chain, taken from its last LED back

@@ -279,3 +279,60 @@ def test_the_launcher_goes_straight_on_without_asking_for_administrator(
     )
     assert "REACHED" in result.stdout
     assert "droits administrateur" not in result.stdout.lower()
+
+
+# The web interface is not opened at each start, unless asked to
+
+
+def browser_lines() -> str:
+    """The lines of the launcher that settle whether the interface opens by itself."""
+    text = LAUNCHER.read_text(encoding="utf-8")
+    start = text.index('set "OPEN_BROWSER=')
+    end = text.index('if "%OPEN_BROWSER%"=="1" set "BROWSER_ARG="')
+    return text[start : end + len('if "%OPEN_BROWSER%"=="1" set "BROWSER_ARG="')]
+
+
+def test_the_launcher_does_not_open_the_interface_unless_told_to() -> None:
+    text = LAUNCHER.read_text(encoding="utf-8")
+    assert 'set "OPEN_BROWSER=0"' in text
+    assert 'set "BROWSER_ARG=--no-browser"' in text
+    # What it hands to LedFx's own launcher carries that unless it was turned on
+    command = next(
+        line for line in text.splitlines() if "lancer.py" in line and "--config" in line
+    )
+    assert "%BROWSER_ARG%" in command
+    # The settings come after the part that asks for rights, with the others
+    assert text.index('set "OPEN_BROWSER=0"') > text.index(":after_admin")
+
+
+@WINDOWS
+@pytest.mark.parametrize(("setting", "argument"), [("0", "--no-browser"), ("1", "")])
+def test_the_switch_adds_no_browser_when_off_and_nothing_when_on(
+    tmp_path: Path, setting: str, argument: str
+) -> None:
+    script = tmp_path / "browser.bat"
+    lines = browser_lines().replace(
+        'set "OPEN_BROWSER=0"', f'set "OPEN_BROWSER={setting}"'
+    )
+    # (a batch file wants CR LF at the end of each line)
+    text = (
+        "@echo off" + chr(10) + lines + chr(10) + "echo ARG=[%BROWSER_ARG%]" + chr(10)
+    )
+    script.write_bytes(text.replace(chr(10), chr(13) + chr(10)).encode())
+    result = subprocess.run(
+        ["cmd", "/c", str(script)],
+        capture_output=True,
+        text=True,
+        timeout=60,
+        check=False,
+        stdin=subprocess.DEVNULL,
+    )
+    assert f"ARG=[{argument}]" in result.stdout
+
+
+def test_the_launcher_script_in_python_opens_nothing_when_told_not_to() -> None:
+    source = (ROOT / "tools" / "lancer.py").read_text(encoding="utf-8")
+    # Both places that open the interface are behind the same switch
+    assert source.count("--no-browser") >= 1
+    assert "if not rest and not args.no_browser:" in source
+    assert "if not args.no_browser:" in source

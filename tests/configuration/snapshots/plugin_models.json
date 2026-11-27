@@ -26564,6 +26564,825 @@
   },
   "type": "object"
  },
+ "ledfx.effects.room_accordion:room_accordion": {
+  "additionalProperties": true,
+  "properties": {
+   "blur": {
+    "default": 0.0,
+    "description": "Amount to blur the effect",
+    "maximum": 10,
+    "minimum": 0.0,
+    "title": "Blur",
+    "type": "number"
+   },
+   "flip": {
+    "default": false,
+    "description": "Flip the effect",
+    "title": "Flip",
+    "type": "boolean"
+   },
+   "mirror": {
+    "default": false,
+    "description": "Mirror the effect",
+    "title": "Mirror",
+    "type": "boolean"
+   },
+   "brightness": {
+    "default": 1.0,
+    "description": "Brightness of strip",
+    "maximum": 1.0,
+    "minimum": 0.0,
+    "title": "Brightness",
+    "type": "number"
+   },
+   "background_color": {
+    "default": "#000000",
+    "description": "Apply a background color",
+    "format": "color",
+    "title": "Background Color",
+    "type": "string"
+   },
+   "background_brightness": {
+    "default": 1.0,
+    "description": "Brightness of the background color",
+    "maximum": 1.0,
+    "minimum": 0.0,
+    "title": "Background Brightness",
+    "type": "number"
+   },
+   "diag": {
+    "default": false,
+    "description": "Enable diagnostic logging",
+    "title": "Diag",
+    "type": "boolean"
+   },
+   "advanced": {
+    "anyOf": [
+     {
+      "type": "boolean"
+     },
+     {
+      "type": "null"
+     }
+    ],
+    "default": null,
+    "title": "Advanced",
+    "x-ledfx-legacy": {
+     "description": false
+    },
+    "x-ledfx-omit-default": true
+   },
+   "gradient": {
+    "default": "linear-gradient(90deg, rgb(255, 0, 0) 0%, rgb(255, 120, 0) 14%, rgb(255, 200, 0) 28%, rgb(0, 255, 0) 42%, rgb(0, 199, 140) 56%, rgb(0, 0, 255) 70%, rgb(128, 0, 128) 84%, rgb(255, 0, 178) 98%)",
+    "description": "Color gradient to display",
+    "format": "gradient",
+    "title": "Gradient",
+    "type": "string"
+   },
+   "gradient_roll": {
+    "default": 0,
+    "description": "Amount to shift the gradient",
+    "maximum": 10,
+    "minimum": 0,
+    "title": "Gradient Roll",
+    "type": "number"
+   },
+   "speed": {
+    "default": 1.0,
+    "description": "How fast the effect runs (1 is its own pace, 2 twice as fast, 0.5 half as fast)",
+    "maximum": 4.0,
+    "minimum": 0.2,
+    "title": "Speed",
+    "type": "number"
+   },
+   "flash_length": {
+    "default": 0.15,
+    "description": "How long each flash stays on, in seconds",
+    "maximum": 0.8,
+    "minimum": 0.03,
+    "title": "Flash Length",
+    "type": "number"
+   },
+   "fade": {
+    "default": 0.0,
+    "description": "0 cuts each flash dead, 1 lets it fade out smoothly",
+    "maximum": 1.0,
+    "minimum": 0.0,
+    "title": "Fade",
+    "type": "number"
+   },
+   "pause": {
+    "default": 0.05,
+    "description": "The dark pause a section keeps after a flash, in seconds",
+    "maximum": 0.4,
+    "minimum": 0.0,
+    "title": "Pause",
+    "type": "number"
+   },
+   "sensitivity": {
+    "default": 0.6,
+    "description": "How easily the music sets off a flash: low waits for a hard hit, high flashes on soft ones",
+    "maximum": 1.0,
+    "minimum": 0.0,
+    "title": "Sensitivity",
+    "type": "number"
+   },
+   "reacts_to": {
+    "default": "All",
+    "description": "Which part of the music sets off the flashes: Bass (the kick and the low notes), Mids, Highs, or All (the bass and the mids, the treble adding quick flashes of its own)",
+    "enum": [
+     "All",
+     "Bass",
+     "Mids",
+     "Highs"
+    ],
+    "title": "Reacts To",
+    "type": "string"
+   },
+   "layout": {
+    "default": "Across",
+    "description": "How the room is cut: Across (slices from the keyboard to the PC, the wall above the PC cut with it), Chain (along the chain of devices, the wall last), Devices (whole devices, never cut) or Mixed (each of these in turn, one every move)",
+    "enum": [
+     "Across",
+     "Chain",
+     "Devices",
+     "Mixed"
+    ],
+    "title": "Layout",
+    "type": "string"
+   },
+   "sections": {
+    "default": 4,
+    "description": "How many sections the room is cut into",
+    "maximum": 12,
+    "minimum": 2,
+    "title": "Sections",
+    "type": "integer"
+   },
+   "swing": {
+    "default": 0.6,
+    "description": "How far the edges swing, as a share of the way to the next one",
+    "maximum": 0.9,
+    "minimum": 0.1,
+    "title": "Swing",
+    "type": "number"
+   }
+  },
+  "type": "object"
+ },
+ "ledfx.effects.room_autopilot:room_autopilot": {
+  "additionalProperties": true,
+  "properties": {
+   "blur": {
+    "default": 0.0,
+    "description": "Amount to blur the effect",
+    "maximum": 10,
+    "minimum": 0.0,
+    "title": "Blur",
+    "type": "number"
+   },
+   "flip": {
+    "default": false,
+    "description": "Flip the effect",
+    "title": "Flip",
+    "type": "boolean"
+   },
+   "mirror": {
+    "default": false,
+    "description": "Mirror the effect",
+    "title": "Mirror",
+    "type": "boolean"
+   },
+   "brightness": {
+    "default": 1.0,
+    "description": "Brightness of strip",
+    "maximum": 1.0,
+    "minimum": 0.0,
+    "title": "Brightness",
+    "type": "number"
+   },
+   "background_color": {
+    "default": "#000000",
+    "description": "Apply a background color",
+    "format": "color",
+    "title": "Background Color",
+    "type": "string"
+   },
+   "background_brightness": {
+    "default": 1.0,
+    "description": "Brightness of the background color",
+    "maximum": 1.0,
+    "minimum": 0.0,
+    "title": "Background Brightness",
+    "type": "number"
+   },
+   "diag": {
+    "default": false,
+    "description": "Enable diagnostic logging",
+    "title": "Diag",
+    "type": "boolean"
+   },
+   "advanced": {
+    "anyOf": [
+     {
+      "type": "boolean"
+     },
+     {
+      "type": "null"
+     }
+    ],
+    "default": null,
+    "title": "Advanced",
+    "x-ledfx-legacy": {
+     "description": false
+    },
+    "x-ledfx-omit-default": true
+   },
+   "gradient": {
+    "default": "linear-gradient(90deg, rgb(255, 0, 0) 0%, rgb(255, 120, 0) 14%, rgb(255, 200, 0) 28%, rgb(0, 255, 0) 42%, rgb(0, 199, 140) 56%, rgb(0, 0, 255) 70%, rgb(128, 0, 128) 84%, rgb(255, 0, 178) 98%)",
+    "description": "Color gradient to display",
+    "format": "gradient",
+    "title": "Gradient",
+    "type": "string"
+   },
+   "gradient_roll": {
+    "default": 0,
+    "description": "Amount to shift the gradient",
+    "maximum": 10,
+    "minimum": 0,
+    "title": "Gradient Roll",
+    "type": "number"
+   },
+   "speed": {
+    "default": 1.0,
+    "description": "How fast the effect runs (1 is its own pace, 2 twice as fast, 0.5 half as fast)",
+    "maximum": 4.0,
+    "minimum": 0.2,
+    "title": "Speed",
+    "type": "number"
+   },
+   "calm_effect": {
+    "default": "Auto",
+    "description": "What plays when the music is quiet (an intro, an outro)",
+    "enum": [
+     "Auto",
+     "Room Accordion",
+     "Room Ballad",
+     "Room Beacons",
+     "Room Beat Repeat",
+     "Room Bounce",
+     "Room Build Drop",
+     "Room Cascade",
+     "Room Chromatic",
+     "Room Cutouts",
+     "Room Disco",
+     "Room Drop",
+     "Room Duel",
+     "Room Fireflies",
+     "Room Fuse",
+     "Room Glitch",
+     "Room Lasers",
+     "Room Level Blocks",
+     "Room Loading",
+     "Room Marquee",
+     "Room Meteors",
+     "Room Mirror Sections",
+     "Room Mosaic",
+     "Room Packets",
+     "Room Panels",
+     "Room Pointer",
+     "Room Race",
+     "Room Sections",
+     "Room Sequencer",
+     "Room Shards",
+     "Room Shuffle",
+     "Room Solar System",
+     "Room Spectrum Blocks",
+     "Room Staircase",
+     "Room Strobe Zones",
+     "Room Subdivide",
+     "Room Swatches",
+     "Room Tunnel"
+    ],
+    "title": "Calm Effect",
+    "type": "string"
+   },
+   "groove_effect": {
+    "default": "Auto",
+    "description": "What plays in the groove, the body of the song, and when it comes back after a drop",
+    "enum": [
+     "Auto",
+     "Room Accordion",
+     "Room Ballad",
+     "Room Beacons",
+     "Room Beat Repeat",
+     "Room Bounce",
+     "Room Build Drop",
+     "Room Cascade",
+     "Room Chromatic",
+     "Room Cutouts",
+     "Room Disco",
+     "Room Drop",
+     "Room Duel",
+     "Room Fireflies",
+     "Room Fuse",
+     "Room Glitch",
+     "Room Lasers",
+     "Room Level Blocks",
+     "Room Loading",
+     "Room Marquee",
+     "Room Meteors",
+     "Room Mirror Sections",
+     "Room Mosaic",
+     "Room Packets",
+     "Room Panels",
+     "Room Pointer",
+     "Room Race",
+     "Room Sections",
+     "Room Sequencer",
+     "Room Shards",
+     "Room Shuffle",
+     "Room Solar System",
+     "Room Spectrum Blocks",
+     "Room Staircase",
+     "Room Strobe Zones",
+     "Room Subdivide",
+     "Room Swatches",
+     "Room Tunnel"
+    ],
+    "title": "Groove Effect",
+    "type": "string"
+   },
+   "pause_effect": {
+    "default": "Auto",
+    "description": "What plays when the bass drops out for a breakdown",
+    "enum": [
+     "Auto",
+     "Room Accordion",
+     "Room Ballad",
+     "Room Beacons",
+     "Room Beat Repeat",
+     "Room Bounce",
+     "Room Build Drop",
+     "Room Cascade",
+     "Room Chromatic",
+     "Room Cutouts",
+     "Room Disco",
+     "Room Drop",
+     "Room Duel",
+     "Room Fireflies",
+     "Room Fuse",
+     "Room Glitch",
+     "Room Lasers",
+     "Room Level Blocks",
+     "Room Loading",
+     "Room Marquee",
+     "Room Meteors",
+     "Room Mirror Sections",
+     "Room Mosaic",
+     "Room Packets",
+     "Room Panels",
+     "Room Pointer",
+     "Room Race",
+     "Room Sections",
+     "Room Sequencer",
+     "Room Shards",
+     "Room Shuffle",
+     "Room Solar System",
+     "Room Spectrum Blocks",
+     "Room Staircase",
+     "Room Strobe Zones",
+     "Room Subdivide",
+     "Room Swatches",
+     "Room Tunnel"
+    ],
+    "title": "Pause Effect",
+    "type": "string"
+   },
+   "build_effect": {
+    "default": "Auto",
+    "description": "What plays as the music builds up to a drop",
+    "enum": [
+     "Auto",
+     "Room Accordion",
+     "Room Ballad",
+     "Room Beacons",
+     "Room Beat Repeat",
+     "Room Bounce",
+     "Room Build Drop",
+     "Room Cascade",
+     "Room Chromatic",
+     "Room Cutouts",
+     "Room Disco",
+     "Room Drop",
+     "Room Duel",
+     "Room Fireflies",
+     "Room Fuse",
+     "Room Glitch",
+     "Room Lasers",
+     "Room Level Blocks",
+     "Room Loading",
+     "Room Marquee",
+     "Room Meteors",
+     "Room Mirror Sections",
+     "Room Mosaic",
+     "Room Packets",
+     "Room Panels",
+     "Room Pointer",
+     "Room Race",
+     "Room Sections",
+     "Room Sequencer",
+     "Room Shards",
+     "Room Shuffle",
+     "Room Solar System",
+     "Room Spectrum Blocks",
+     "Room Staircase",
+     "Room Strobe Zones",
+     "Room Subdivide",
+     "Room Swatches",
+     "Room Tunnel"
+    ],
+    "title": "Build Effect",
+    "type": "string"
+   },
+   "drop_effect": {
+    "default": "Auto",
+    "description": "What plays when the bass comes back in a drop",
+    "enum": [
+     "Auto",
+     "Room Accordion",
+     "Room Ballad",
+     "Room Beacons",
+     "Room Beat Repeat",
+     "Room Bounce",
+     "Room Build Drop",
+     "Room Cascade",
+     "Room Chromatic",
+     "Room Cutouts",
+     "Room Disco",
+     "Room Drop",
+     "Room Duel",
+     "Room Fireflies",
+     "Room Fuse",
+     "Room Glitch",
+     "Room Lasers",
+     "Room Level Blocks",
+     "Room Loading",
+     "Room Marquee",
+     "Room Meteors",
+     "Room Mirror Sections",
+     "Room Mosaic",
+     "Room Packets",
+     "Room Panels",
+     "Room Pointer",
+     "Room Race",
+     "Room Sections",
+     "Room Sequencer",
+     "Room Shards",
+     "Room Shuffle",
+     "Room Solar System",
+     "Room Spectrum Blocks",
+     "Room Staircase",
+     "Room Strobe Zones",
+     "Room Subdivide",
+     "Room Swatches",
+     "Room Tunnel"
+    ],
+    "title": "Drop Effect",
+    "type": "string"
+   },
+   "new_gradient": {
+    "default": true,
+    "description": "A new gradient at every change (otherwise the effects keep the gradient set here)",
+    "title": "New Gradient",
+    "type": "boolean"
+   },
+   "new_cut": {
+    "default": true,
+    "description": "A new way of cutting the room (sections, layout, how they move) at every change, for the effects that cut it",
+    "title": "New Cut",
+    "type": "boolean"
+   },
+   "change_every": {
+    "default": 16,
+    "description": "Bars of one phase after which something else plays, as long as the song stays in it (0 to change only when the song does)",
+    "maximum": 128,
+    "minimum": 0,
+    "title": "Change Every",
+    "type": "integer"
+   },
+   "fade": {
+    "default": 0.5,
+    "description": "Seconds an effect takes to give way to the next (the drop cuts in at once)",
+    "maximum": 4.0,
+    "minimum": 0.0,
+    "title": "Fade",
+    "type": "number"
+   },
+   "blackout": {
+    "default": true,
+    "description": "Everything goes dark for the gap of silence before a drop",
+    "title": "Blackout",
+    "type": "boolean"
+   },
+   "sensitivity": {
+    "default": 0.5,
+    "description": "How readily a breakdown, a build-up and a drop are heard (higher hears them on softer music, and more often)",
+    "maximum": 1.0,
+    "minimum": 0.0,
+    "title": "Sensitivity",
+    "type": "number"
+   }
+  },
+  "type": "object"
+ },
+ "ledfx.effects.room_ballad:room_ballad": {
+  "additionalProperties": true,
+  "properties": {
+   "blur": {
+    "default": 0.0,
+    "description": "Amount to blur the effect",
+    "maximum": 10,
+    "minimum": 0.0,
+    "title": "Blur",
+    "type": "number"
+   },
+   "flip": {
+    "default": false,
+    "description": "Flip the effect",
+    "title": "Flip",
+    "type": "boolean"
+   },
+   "mirror": {
+    "default": false,
+    "description": "Mirror the effect",
+    "title": "Mirror",
+    "type": "boolean"
+   },
+   "brightness": {
+    "default": 1.0,
+    "description": "Brightness of strip",
+    "maximum": 1.0,
+    "minimum": 0.0,
+    "title": "Brightness",
+    "type": "number"
+   },
+   "background_color": {
+    "default": "#000000",
+    "description": "Apply a background color",
+    "format": "color",
+    "title": "Background Color",
+    "type": "string"
+   },
+   "background_brightness": {
+    "default": 1.0,
+    "description": "Brightness of the background color",
+    "maximum": 1.0,
+    "minimum": 0.0,
+    "title": "Background Brightness",
+    "type": "number"
+   },
+   "diag": {
+    "default": false,
+    "description": "Enable diagnostic logging",
+    "title": "Diag",
+    "type": "boolean"
+   },
+   "advanced": {
+    "anyOf": [
+     {
+      "type": "boolean"
+     },
+     {
+      "type": "null"
+     }
+    ],
+    "default": null,
+    "title": "Advanced",
+    "x-ledfx-legacy": {
+     "description": false
+    },
+    "x-ledfx-omit-default": true
+   },
+   "gradient": {
+    "default": "linear-gradient(90deg, rgb(255, 0, 0) 0%, rgb(255, 120, 0) 14%, rgb(255, 200, 0) 28%, rgb(0, 255, 0) 42%, rgb(0, 199, 140) 56%, rgb(0, 0, 255) 70%, rgb(128, 0, 128) 84%, rgb(255, 0, 178) 98%)",
+    "description": "Color gradient to display",
+    "format": "gradient",
+    "title": "Gradient",
+    "type": "string"
+   },
+   "gradient_roll": {
+    "default": 0,
+    "description": "Amount to shift the gradient",
+    "maximum": 10,
+    "minimum": 0,
+    "title": "Gradient Roll",
+    "type": "number"
+   },
+   "speed": {
+    "default": 1.0,
+    "description": "How fast the effect runs (1 is its own pace, 2 twice as fast, 0.5 half as fast)",
+    "maximum": 4.0,
+    "minimum": 0.2,
+    "title": "Speed",
+    "type": "number"
+   },
+   "lights": {
+    "default": 16,
+    "description": "How many flames there are",
+    "maximum": 40,
+    "minimum": 4,
+    "title": "Lights",
+    "type": "integer"
+   }
+  },
+  "type": "object"
+ },
+ "ledfx.effects.room_beacons:room_beacons": {
+  "additionalProperties": true,
+  "properties": {
+   "blur": {
+    "default": 0.0,
+    "description": "Amount to blur the effect",
+    "maximum": 10,
+    "minimum": 0.0,
+    "title": "Blur",
+    "type": "number"
+   },
+   "flip": {
+    "default": false,
+    "description": "Flip the effect",
+    "title": "Flip",
+    "type": "boolean"
+   },
+   "mirror": {
+    "default": false,
+    "description": "Mirror the effect",
+    "title": "Mirror",
+    "type": "boolean"
+   },
+   "brightness": {
+    "default": 1.0,
+    "description": "Brightness of strip",
+    "maximum": 1.0,
+    "minimum": 0.0,
+    "title": "Brightness",
+    "type": "number"
+   },
+   "background_color": {
+    "default": "#000000",
+    "description": "Apply a background color",
+    "format": "color",
+    "title": "Background Color",
+    "type": "string"
+   },
+   "background_brightness": {
+    "default": 1.0,
+    "description": "Brightness of the background color",
+    "maximum": 1.0,
+    "minimum": 0.0,
+    "title": "Background Brightness",
+    "type": "number"
+   },
+   "diag": {
+    "default": false,
+    "description": "Enable diagnostic logging",
+    "title": "Diag",
+    "type": "boolean"
+   },
+   "advanced": {
+    "anyOf": [
+     {
+      "type": "boolean"
+     },
+     {
+      "type": "null"
+     }
+    ],
+    "default": null,
+    "title": "Advanced",
+    "x-ledfx-legacy": {
+     "description": false
+    },
+    "x-ledfx-omit-default": true
+   },
+   "gradient": {
+    "default": "linear-gradient(90deg, rgb(255, 0, 0) 0%, rgb(255, 120, 0) 14%, rgb(255, 200, 0) 28%, rgb(0, 255, 0) 42%, rgb(0, 199, 140) 56%, rgb(0, 0, 255) 70%, rgb(128, 0, 128) 84%, rgb(255, 0, 178) 98%)",
+    "description": "Color gradient to display",
+    "format": "gradient",
+    "title": "Gradient",
+    "type": "string"
+   },
+   "gradient_roll": {
+    "default": 0,
+    "description": "Amount to shift the gradient",
+    "maximum": 10,
+    "minimum": 0,
+    "title": "Gradient Roll",
+    "type": "number"
+   },
+   "speed": {
+    "default": 1.0,
+    "description": "How fast the effect runs (1 is its own pace, 2 twice as fast, 0.5 half as fast)",
+    "maximum": 4.0,
+    "minimum": 0.2,
+    "title": "Speed",
+    "type": "number"
+   },
+   "flash_length": {
+    "default": 0.15,
+    "description": "How long each flash stays on, in seconds",
+    "maximum": 0.8,
+    "minimum": 0.03,
+    "title": "Flash Length",
+    "type": "number"
+   },
+   "fade": {
+    "default": 0.0,
+    "description": "0 cuts each flash dead, 1 lets it fade out smoothly",
+    "maximum": 1.0,
+    "minimum": 0.0,
+    "title": "Fade",
+    "type": "number"
+   },
+   "pause": {
+    "default": 0.05,
+    "description": "The dark pause a section keeps after a flash, in seconds",
+    "maximum": 0.4,
+    "minimum": 0.0,
+    "title": "Pause",
+    "type": "number"
+   },
+   "sensitivity": {
+    "default": 0.6,
+    "description": "How easily the music sets off a flash: low waits for a hard hit, high flashes on soft ones",
+    "maximum": 1.0,
+    "minimum": 0.0,
+    "title": "Sensitivity",
+    "type": "number"
+   },
+   "reacts_to": {
+    "default": "All",
+    "description": "Which part of the music sets off the flashes: Bass (the kick and the low notes), Mids, Highs, or All (the bass and the mids, the treble adding quick flashes of its own)",
+    "enum": [
+     "All",
+     "Bass",
+     "Mids",
+     "Highs"
+    ],
+    "title": "Reacts To",
+    "type": "string"
+   },
+   "layout": {
+    "default": "Across",
+    "description": "How the room is cut: Across (slices from the keyboard to the PC, the wall above the PC cut with it), Chain (along the chain of devices, the wall last), Devices (whole devices, never cut) or Mixed (each of these in turn, one every move)",
+    "enum": [
+     "Across",
+     "Chain",
+     "Devices",
+     "Mixed"
+    ],
+    "title": "Layout",
+    "type": "string"
+   },
+   "sections": {
+    "default": 4,
+    "description": "How many sections the room is cut into",
+    "maximum": 12,
+    "minimum": 2,
+    "title": "Sections",
+    "type": "integer"
+   },
+   "move": {
+    "default": "Jump",
+    "description": "How the sections change place: Never, Jump (their edges jump to new places) or Slide (their edges glide there)",
+    "enum": [
+     "Never",
+     "Jump",
+     "Slide"
+    ],
+    "title": "Move",
+    "type": "string"
+   },
+   "move_every": {
+    "default": 2,
+    "description": "Bars of music between two moves of the sections",
+    "maximum": 16,
+    "minimum": 1,
+    "title": "Move Every",
+    "type": "integer"
+   },
+   "blinks": {
+    "default": 2,
+    "description": "How many times each set blinks on a hit",
+    "maximum": 4,
+    "minimum": 1,
+    "title": "Blinks",
+    "type": "integer"
+   }
+  },
+  "type": "object"
+ },
  "ledfx.effects.room_beat_repeat:room_beat_repeat": {
   "additionalProperties": true,
   "properties": {
@@ -26768,6 +27587,320 @@
   },
   "type": "object"
  },
+ "ledfx.effects.room_build_drop:room_build_drop": {
+  "additionalProperties": true,
+  "properties": {
+   "blur": {
+    "default": 0.0,
+    "description": "Amount to blur the effect",
+    "maximum": 10,
+    "minimum": 0.0,
+    "title": "Blur",
+    "type": "number"
+   },
+   "flip": {
+    "default": false,
+    "description": "Flip the effect",
+    "title": "Flip",
+    "type": "boolean"
+   },
+   "mirror": {
+    "default": false,
+    "description": "Mirror the effect",
+    "title": "Mirror",
+    "type": "boolean"
+   },
+   "brightness": {
+    "default": 1.0,
+    "description": "Brightness of strip",
+    "maximum": 1.0,
+    "minimum": 0.0,
+    "title": "Brightness",
+    "type": "number"
+   },
+   "background_color": {
+    "default": "#000000",
+    "description": "Apply a background color",
+    "format": "color",
+    "title": "Background Color",
+    "type": "string"
+   },
+   "background_brightness": {
+    "default": 1.0,
+    "description": "Brightness of the background color",
+    "maximum": 1.0,
+    "minimum": 0.0,
+    "title": "Background Brightness",
+    "type": "number"
+   },
+   "diag": {
+    "default": false,
+    "description": "Enable diagnostic logging",
+    "title": "Diag",
+    "type": "boolean"
+   },
+   "advanced": {
+    "anyOf": [
+     {
+      "type": "boolean"
+     },
+     {
+      "type": "null"
+     }
+    ],
+    "default": null,
+    "title": "Advanced",
+    "x-ledfx-legacy": {
+     "description": false
+    },
+    "x-ledfx-omit-default": true
+   },
+   "gradient": {
+    "default": "linear-gradient(90deg, rgb(255, 0, 0) 0%, rgb(255, 120, 0) 14%, rgb(255, 200, 0) 28%, rgb(0, 255, 0) 42%, rgb(0, 199, 140) 56%, rgb(0, 0, 255) 70%, rgb(128, 0, 128) 84%, rgb(255, 0, 178) 98%)",
+    "description": "Color gradient to display",
+    "format": "gradient",
+    "title": "Gradient",
+    "type": "string"
+   },
+   "gradient_roll": {
+    "default": 0,
+    "description": "Amount to shift the gradient",
+    "maximum": 10,
+    "minimum": 0,
+    "title": "Gradient Roll",
+    "type": "number"
+   },
+   "speed": {
+    "default": 1.0,
+    "description": "How fast the effect runs (1 is its own pace, 2 twice as fast, 0.5 half as fast)",
+    "maximum": 4.0,
+    "minimum": 0.2,
+    "title": "Speed",
+    "type": "number"
+   },
+   "build_seconds": {
+    "default": 8.0,
+    "description": "Seconds of breakdown and build-up for the room to be lit all the way up",
+    "maximum": 30.0,
+    "minimum": 2.0,
+    "title": "Build Seconds",
+    "type": "number"
+   },
+   "sensitivity": {
+    "default": 0.5,
+    "description": "How readily a build-up and a drop are heard (higher hears them on softer music, and more often)",
+    "maximum": 1.0,
+    "minimum": 0.0,
+    "title": "Sensitivity",
+    "type": "number"
+   },
+   "strobe": {
+    "default": true,
+    "description": "Strobe through the last of the build-up",
+    "title": "Strobe",
+    "type": "boolean"
+   }
+  },
+  "type": "object"
+ },
+ "ledfx.effects.room_cascade:room_cascade": {
+  "additionalProperties": true,
+  "properties": {
+   "blur": {
+    "default": 0.0,
+    "description": "Amount to blur the effect",
+    "maximum": 10,
+    "minimum": 0.0,
+    "title": "Blur",
+    "type": "number"
+   },
+   "flip": {
+    "default": false,
+    "description": "Flip the effect",
+    "title": "Flip",
+    "type": "boolean"
+   },
+   "mirror": {
+    "default": false,
+    "description": "Mirror the effect",
+    "title": "Mirror",
+    "type": "boolean"
+   },
+   "brightness": {
+    "default": 1.0,
+    "description": "Brightness of strip",
+    "maximum": 1.0,
+    "minimum": 0.0,
+    "title": "Brightness",
+    "type": "number"
+   },
+   "background_color": {
+    "default": "#000000",
+    "description": "Apply a background color",
+    "format": "color",
+    "title": "Background Color",
+    "type": "string"
+   },
+   "background_brightness": {
+    "default": 1.0,
+    "description": "Brightness of the background color",
+    "maximum": 1.0,
+    "minimum": 0.0,
+    "title": "Background Brightness",
+    "type": "number"
+   },
+   "diag": {
+    "default": false,
+    "description": "Enable diagnostic logging",
+    "title": "Diag",
+    "type": "boolean"
+   },
+   "advanced": {
+    "anyOf": [
+     {
+      "type": "boolean"
+     },
+     {
+      "type": "null"
+     }
+    ],
+    "default": null,
+    "title": "Advanced",
+    "x-ledfx-legacy": {
+     "description": false
+    },
+    "x-ledfx-omit-default": true
+   },
+   "gradient": {
+    "default": "linear-gradient(90deg, rgb(255, 0, 0) 0%, rgb(255, 120, 0) 14%, rgb(255, 200, 0) 28%, rgb(0, 255, 0) 42%, rgb(0, 199, 140) 56%, rgb(0, 0, 255) 70%, rgb(128, 0, 128) 84%, rgb(255, 0, 178) 98%)",
+    "description": "Color gradient to display",
+    "format": "gradient",
+    "title": "Gradient",
+    "type": "string"
+   },
+   "gradient_roll": {
+    "default": 0,
+    "description": "Amount to shift the gradient",
+    "maximum": 10,
+    "minimum": 0,
+    "title": "Gradient Roll",
+    "type": "number"
+   },
+   "speed": {
+    "default": 1.0,
+    "description": "How fast the effect runs (1 is its own pace, 2 twice as fast, 0.5 half as fast)",
+    "maximum": 4.0,
+    "minimum": 0.2,
+    "title": "Speed",
+    "type": "number"
+   },
+   "flash_length": {
+    "default": 0.15,
+    "description": "How long each flash stays on, in seconds",
+    "maximum": 0.8,
+    "minimum": 0.03,
+    "title": "Flash Length",
+    "type": "number"
+   },
+   "fade": {
+    "default": 0.0,
+    "description": "0 cuts each flash dead, 1 lets it fade out smoothly",
+    "maximum": 1.0,
+    "minimum": 0.0,
+    "title": "Fade",
+    "type": "number"
+   },
+   "pause": {
+    "default": 0.05,
+    "description": "The dark pause a section keeps after a flash, in seconds",
+    "maximum": 0.4,
+    "minimum": 0.0,
+    "title": "Pause",
+    "type": "number"
+   },
+   "sensitivity": {
+    "default": 0.6,
+    "description": "How easily the music sets off a flash: low waits for a hard hit, high flashes on soft ones",
+    "maximum": 1.0,
+    "minimum": 0.0,
+    "title": "Sensitivity",
+    "type": "number"
+   },
+   "reacts_to": {
+    "default": "All",
+    "description": "Which part of the music sets off the flashes: Bass (the kick and the low notes), Mids, Highs, or All (the bass and the mids, the treble adding quick flashes of its own)",
+    "enum": [
+     "All",
+     "Bass",
+     "Mids",
+     "Highs"
+    ],
+    "title": "Reacts To",
+    "type": "string"
+   },
+   "layout": {
+    "default": "Across",
+    "description": "How the room is cut: Across (slices from the keyboard to the PC, the wall above the PC cut with it), Chain (along the chain of devices, the wall last), Devices (whole devices, never cut) or Mixed (each of these in turn, one every move)",
+    "enum": [
+     "Across",
+     "Chain",
+     "Devices",
+     "Mixed"
+    ],
+    "title": "Layout",
+    "type": "string"
+   },
+   "sections": {
+    "default": 4,
+    "description": "How many sections the room is cut into",
+    "maximum": 12,
+    "minimum": 2,
+    "title": "Sections",
+    "type": "integer"
+   },
+   "move": {
+    "default": "Jump",
+    "description": "How the sections change place: Never, Jump (their edges jump to new places) or Slide (their edges glide there)",
+    "enum": [
+     "Never",
+     "Jump",
+     "Slide"
+    ],
+    "title": "Move",
+    "type": "string"
+   },
+   "move_every": {
+    "default": 2,
+    "description": "Bars of music between two moves of the sections",
+    "maximum": 16,
+    "minimum": 1,
+    "title": "Move Every",
+    "type": "integer"
+   },
+   "delay": {
+    "default": 0.06,
+    "description": "Seconds between one section and the next in the cascade",
+    "maximum": 0.3,
+    "minimum": 0.01,
+    "title": "Delay",
+    "type": "number"
+   },
+   "way": {
+    "default": "Alternate",
+    "description": "Which way the cascade runs: Forward, Backward, Alternate (one way and the other, hit after hit), Outward (from the middle) or Inward",
+    "enum": [
+     "Alternate",
+     "Forward",
+     "Backward",
+     "Outward",
+     "Inward"
+    ],
+    "title": "Way",
+    "type": "string"
+   }
+  },
+  "type": "object"
+ },
  "ledfx.effects.room_chromatic:room_chromatic": {
   "additionalProperties": true,
   "properties": {
@@ -26865,6 +27998,202 @@
     "maximum": 3.0,
     "minimum": 0.4,
     "title": "Stripes",
+    "type": "number"
+   }
+  },
+  "type": "object"
+ },
+ "ledfx.effects.room_cutouts:room_cutouts": {
+  "additionalProperties": true,
+  "properties": {
+   "blur": {
+    "default": 0.0,
+    "description": "Amount to blur the effect",
+    "maximum": 10,
+    "minimum": 0.0,
+    "title": "Blur",
+    "type": "number"
+   },
+   "flip": {
+    "default": false,
+    "description": "Flip the effect",
+    "title": "Flip",
+    "type": "boolean"
+   },
+   "mirror": {
+    "default": false,
+    "description": "Mirror the effect",
+    "title": "Mirror",
+    "type": "boolean"
+   },
+   "brightness": {
+    "default": 1.0,
+    "description": "Brightness of strip",
+    "maximum": 1.0,
+    "minimum": 0.0,
+    "title": "Brightness",
+    "type": "number"
+   },
+   "background_color": {
+    "default": "#000000",
+    "description": "Apply a background color",
+    "format": "color",
+    "title": "Background Color",
+    "type": "string"
+   },
+   "background_brightness": {
+    "default": 1.0,
+    "description": "Brightness of the background color",
+    "maximum": 1.0,
+    "minimum": 0.0,
+    "title": "Background Brightness",
+    "type": "number"
+   },
+   "diag": {
+    "default": false,
+    "description": "Enable diagnostic logging",
+    "title": "Diag",
+    "type": "boolean"
+   },
+   "advanced": {
+    "anyOf": [
+     {
+      "type": "boolean"
+     },
+     {
+      "type": "null"
+     }
+    ],
+    "default": null,
+    "title": "Advanced",
+    "x-ledfx-legacy": {
+     "description": false
+    },
+    "x-ledfx-omit-default": true
+   },
+   "gradient": {
+    "default": "linear-gradient(90deg, rgb(255, 0, 0) 0%, rgb(255, 120, 0) 14%, rgb(255, 200, 0) 28%, rgb(0, 255, 0) 42%, rgb(0, 199, 140) 56%, rgb(0, 0, 255) 70%, rgb(128, 0, 128) 84%, rgb(255, 0, 178) 98%)",
+    "description": "Color gradient to display",
+    "format": "gradient",
+    "title": "Gradient",
+    "type": "string"
+   },
+   "gradient_roll": {
+    "default": 0,
+    "description": "Amount to shift the gradient",
+    "maximum": 10,
+    "minimum": 0,
+    "title": "Gradient Roll",
+    "type": "number"
+   },
+   "speed": {
+    "default": 1.0,
+    "description": "How fast the effect runs (1 is its own pace, 2 twice as fast, 0.5 half as fast)",
+    "maximum": 4.0,
+    "minimum": 0.2,
+    "title": "Speed",
+    "type": "number"
+   },
+   "flash_length": {
+    "default": 0.15,
+    "description": "How long each flash stays on, in seconds",
+    "maximum": 0.8,
+    "minimum": 0.03,
+    "title": "Flash Length",
+    "type": "number"
+   },
+   "fade": {
+    "default": 0.0,
+    "description": "0 cuts each flash dead, 1 lets it fade out smoothly",
+    "maximum": 1.0,
+    "minimum": 0.0,
+    "title": "Fade",
+    "type": "number"
+   },
+   "pause": {
+    "default": 0.05,
+    "description": "The dark pause a section keeps after a flash, in seconds",
+    "maximum": 0.4,
+    "minimum": 0.0,
+    "title": "Pause",
+    "type": "number"
+   },
+   "sensitivity": {
+    "default": 0.6,
+    "description": "How easily the music sets off a flash: low waits for a hard hit, high flashes on soft ones",
+    "maximum": 1.0,
+    "minimum": 0.0,
+    "title": "Sensitivity",
+    "type": "number"
+   },
+   "reacts_to": {
+    "default": "All",
+    "description": "Which part of the music sets off the flashes: Bass (the kick and the low notes), Mids, Highs, or All (the bass and the mids, the treble adding quick flashes of its own)",
+    "enum": [
+     "All",
+     "Bass",
+     "Mids",
+     "Highs"
+    ],
+    "title": "Reacts To",
+    "type": "string"
+   },
+   "pattern": {
+    "default": "Alternate",
+    "description": "Which sections flash on each hit: Alternate (every other one, then the others), Chase (one after another) or Random",
+    "enum": [
+     "Alternate",
+     "Chase",
+     "Random"
+    ],
+    "title": "Pattern",
+    "type": "string"
+   },
+   "layout": {
+    "default": "Across",
+    "description": "How the room is cut: Across (slices from the keyboard to the PC, the wall above the PC cut with it), Chain (along the chain of devices, the wall last), Devices (whole devices, never cut) or Mixed (each of these in turn, one every move)",
+    "enum": [
+     "Across",
+     "Chain",
+     "Devices",
+     "Mixed"
+    ],
+    "title": "Layout",
+    "type": "string"
+   },
+   "sections": {
+    "default": 4,
+    "description": "How many sections the room is cut into",
+    "maximum": 12,
+    "minimum": 2,
+    "title": "Sections",
+    "type": "integer"
+   },
+   "move": {
+    "default": "Jump",
+    "description": "How the sections change place: Never, Jump (their edges jump to new places) or Slide (their edges glide there)",
+    "enum": [
+     "Never",
+     "Jump",
+     "Slide"
+    ],
+    "title": "Move",
+    "type": "string"
+   },
+   "move_every": {
+    "default": 2,
+    "description": "Bars of music between two moves of the sections",
+    "maximum": 16,
+    "minimum": 1,
+    "title": "Move Every",
+    "type": "integer"
+   },
+   "lit": {
+    "default": 0.7,
+    "description": "How bright the room is, between the cutouts",
+    "maximum": 1.0,
+    "minimum": 0.1,
+    "title": "Lit",
     "type": "number"
    }
   },
@@ -27061,6 +28390,291 @@
     "maximum": 30.0,
     "minimum": 2.0,
     "title": "Build Seconds",
+    "type": "number"
+   }
+  },
+  "type": "object"
+ },
+ "ledfx.effects.room_duel:room_duel": {
+  "additionalProperties": true,
+  "properties": {
+   "blur": {
+    "default": 0.0,
+    "description": "Amount to blur the effect",
+    "maximum": 10,
+    "minimum": 0.0,
+    "title": "Blur",
+    "type": "number"
+   },
+   "flip": {
+    "default": false,
+    "description": "Flip the effect",
+    "title": "Flip",
+    "type": "boolean"
+   },
+   "mirror": {
+    "default": false,
+    "description": "Mirror the effect",
+    "title": "Mirror",
+    "type": "boolean"
+   },
+   "brightness": {
+    "default": 1.0,
+    "description": "Brightness of strip",
+    "maximum": 1.0,
+    "minimum": 0.0,
+    "title": "Brightness",
+    "type": "number"
+   },
+   "background_color": {
+    "default": "#000000",
+    "description": "Apply a background color",
+    "format": "color",
+    "title": "Background Color",
+    "type": "string"
+   },
+   "background_brightness": {
+    "default": 1.0,
+    "description": "Brightness of the background color",
+    "maximum": 1.0,
+    "minimum": 0.0,
+    "title": "Background Brightness",
+    "type": "number"
+   },
+   "diag": {
+    "default": false,
+    "description": "Enable diagnostic logging",
+    "title": "Diag",
+    "type": "boolean"
+   },
+   "advanced": {
+    "anyOf": [
+     {
+      "type": "boolean"
+     },
+     {
+      "type": "null"
+     }
+    ],
+    "default": null,
+    "title": "Advanced",
+    "x-ledfx-legacy": {
+     "description": false
+    },
+    "x-ledfx-omit-default": true
+   },
+   "gradient": {
+    "default": "linear-gradient(90deg, rgb(255, 0, 0) 0%, rgb(255, 120, 0) 14%, rgb(255, 200, 0) 28%, rgb(0, 255, 0) 42%, rgb(0, 199, 140) 56%, rgb(0, 0, 255) 70%, rgb(128, 0, 128) 84%, rgb(255, 0, 178) 98%)",
+    "description": "Color gradient to display",
+    "format": "gradient",
+    "title": "Gradient",
+    "type": "string"
+   },
+   "gradient_roll": {
+    "default": 0,
+    "description": "Amount to shift the gradient",
+    "maximum": 10,
+    "minimum": 0,
+    "title": "Gradient Roll",
+    "type": "number"
+   },
+   "speed": {
+    "default": 1.0,
+    "description": "How fast the effect runs (1 is its own pace, 2 twice as fast, 0.5 half as fast)",
+    "maximum": 4.0,
+    "minimum": 0.2,
+    "title": "Speed",
+    "type": "number"
+   },
+   "flash_length": {
+    "default": 0.15,
+    "description": "How long each flash stays on, in seconds",
+    "maximum": 0.8,
+    "minimum": 0.03,
+    "title": "Flash Length",
+    "type": "number"
+   },
+   "fade": {
+    "default": 0.0,
+    "description": "0 cuts each flash dead, 1 lets it fade out smoothly",
+    "maximum": 1.0,
+    "minimum": 0.0,
+    "title": "Fade",
+    "type": "number"
+   },
+   "pause": {
+    "default": 0.05,
+    "description": "The dark pause a section keeps after a flash, in seconds",
+    "maximum": 0.4,
+    "minimum": 0.0,
+    "title": "Pause",
+    "type": "number"
+   },
+   "sensitivity": {
+    "default": 0.6,
+    "description": "How easily the music sets off a flash: low waits for a hard hit, high flashes on soft ones",
+    "maximum": 1.0,
+    "minimum": 0.0,
+    "title": "Sensitivity",
+    "type": "number"
+   },
+   "layout": {
+    "default": "Across",
+    "description": "How the room is cut: Across (slices from the keyboard to the PC, the wall above the PC cut with it), Chain (along the chain of devices, the wall last), Devices (whole devices, never cut) or Mixed (each of these in turn, one every move)",
+    "enum": [
+     "Across",
+     "Chain",
+     "Devices",
+     "Mixed"
+    ],
+    "title": "Layout",
+    "type": "string"
+   },
+   "sections": {
+    "default": 4,
+    "description": "How many sections the room is cut into",
+    "maximum": 12,
+    "minimum": 2,
+    "title": "Sections",
+    "type": "integer"
+   },
+   "move": {
+    "default": "Jump",
+    "description": "How the sections change place: Never, Jump (their edges jump to new places) or Slide (their edges glide there)",
+    "enum": [
+     "Never",
+     "Jump",
+     "Slide"
+    ],
+    "title": "Move",
+    "type": "string"
+   },
+   "move_every": {
+    "default": 2,
+    "description": "Bars of music between two moves of the sections",
+    "maximum": 16,
+    "minimum": 1,
+    "title": "Move Every",
+    "type": "integer"
+   },
+   "teams": {
+    "default": "Halves",
+    "description": "How the sections are split: Halves (the first half against the second) or Interleaved (every other section for one team)",
+    "enum": [
+     "Halves",
+     "Interleaved"
+    ],
+    "title": "Teams",
+    "type": "string"
+   }
+  },
+  "type": "object"
+ },
+ "ledfx.effects.room_fireflies:room_fireflies": {
+  "additionalProperties": true,
+  "properties": {
+   "blur": {
+    "default": 0.0,
+    "description": "Amount to blur the effect",
+    "maximum": 10,
+    "minimum": 0.0,
+    "title": "Blur",
+    "type": "number"
+   },
+   "flip": {
+    "default": false,
+    "description": "Flip the effect",
+    "title": "Flip",
+    "type": "boolean"
+   },
+   "mirror": {
+    "default": false,
+    "description": "Mirror the effect",
+    "title": "Mirror",
+    "type": "boolean"
+   },
+   "brightness": {
+    "default": 1.0,
+    "description": "Brightness of strip",
+    "maximum": 1.0,
+    "minimum": 0.0,
+    "title": "Brightness",
+    "type": "number"
+   },
+   "background_color": {
+    "default": "#000000",
+    "description": "Apply a background color",
+    "format": "color",
+    "title": "Background Color",
+    "type": "string"
+   },
+   "background_brightness": {
+    "default": 1.0,
+    "description": "Brightness of the background color",
+    "maximum": 1.0,
+    "minimum": 0.0,
+    "title": "Background Brightness",
+    "type": "number"
+   },
+   "diag": {
+    "default": false,
+    "description": "Enable diagnostic logging",
+    "title": "Diag",
+    "type": "boolean"
+   },
+   "advanced": {
+    "anyOf": [
+     {
+      "type": "boolean"
+     },
+     {
+      "type": "null"
+     }
+    ],
+    "default": null,
+    "title": "Advanced",
+    "x-ledfx-legacy": {
+     "description": false
+    },
+    "x-ledfx-omit-default": true
+   },
+   "gradient": {
+    "default": "linear-gradient(90deg, rgb(255, 0, 0) 0%, rgb(255, 120, 0) 14%, rgb(255, 200, 0) 28%, rgb(0, 255, 0) 42%, rgb(0, 199, 140) 56%, rgb(0, 0, 255) 70%, rgb(128, 0, 128) 84%, rgb(255, 0, 178) 98%)",
+    "description": "Color gradient to display",
+    "format": "gradient",
+    "title": "Gradient",
+    "type": "string"
+   },
+   "gradient_roll": {
+    "default": 0,
+    "description": "Amount to shift the gradient",
+    "maximum": 10,
+    "minimum": 0,
+    "title": "Gradient Roll",
+    "type": "number"
+   },
+   "speed": {
+    "default": 1.0,
+    "description": "How fast the effect runs (1 is its own pace, 2 twice as fast, 0.5 half as fast)",
+    "maximum": 4.0,
+    "minimum": 0.2,
+    "title": "Speed",
+    "type": "number"
+   },
+   "fireflies": {
+    "default": 48,
+    "description": "How many fireflies there are (each lights a patch of the room)",
+    "maximum": 200,
+    "minimum": 8,
+    "title": "Fireflies",
+    "type": "integer"
+   },
+   "pull": {
+    "default": 1.0,
+    "description": "How hard the beat pulls them into step (0 leaves them blinking at random)",
+    "maximum": 3.0,
+    "minimum": 0.0,
+    "title": "Pull",
     "type": "number"
    }
   },
@@ -27372,6 +28986,178 @@
   },
   "type": "object"
  },
+ "ledfx.effects.room_level_blocks:room_level_blocks": {
+  "additionalProperties": true,
+  "properties": {
+   "blur": {
+    "default": 0.0,
+    "description": "Amount to blur the effect",
+    "maximum": 10,
+    "minimum": 0.0,
+    "title": "Blur",
+    "type": "number"
+   },
+   "flip": {
+    "default": false,
+    "description": "Flip the effect",
+    "title": "Flip",
+    "type": "boolean"
+   },
+   "mirror": {
+    "default": false,
+    "description": "Mirror the effect",
+    "title": "Mirror",
+    "type": "boolean"
+   },
+   "brightness": {
+    "default": 1.0,
+    "description": "Brightness of strip",
+    "maximum": 1.0,
+    "minimum": 0.0,
+    "title": "Brightness",
+    "type": "number"
+   },
+   "background_color": {
+    "default": "#000000",
+    "description": "Apply a background color",
+    "format": "color",
+    "title": "Background Color",
+    "type": "string"
+   },
+   "background_brightness": {
+    "default": 1.0,
+    "description": "Brightness of the background color",
+    "maximum": 1.0,
+    "minimum": 0.0,
+    "title": "Background Brightness",
+    "type": "number"
+   },
+   "diag": {
+    "default": false,
+    "description": "Enable diagnostic logging",
+    "title": "Diag",
+    "type": "boolean"
+   },
+   "advanced": {
+    "anyOf": [
+     {
+      "type": "boolean"
+     },
+     {
+      "type": "null"
+     }
+    ],
+    "default": null,
+    "title": "Advanced",
+    "x-ledfx-legacy": {
+     "description": false
+    },
+    "x-ledfx-omit-default": true
+   },
+   "gradient": {
+    "default": "linear-gradient(90deg, rgb(255, 0, 0) 0%, rgb(255, 120, 0) 14%, rgb(255, 200, 0) 28%, rgb(0, 255, 0) 42%, rgb(0, 199, 140) 56%, rgb(0, 0, 255) 70%, rgb(128, 0, 128) 84%, rgb(255, 0, 178) 98%)",
+    "description": "Color gradient to display",
+    "format": "gradient",
+    "title": "Gradient",
+    "type": "string"
+   },
+   "gradient_roll": {
+    "default": 0,
+    "description": "Amount to shift the gradient",
+    "maximum": 10,
+    "minimum": 0,
+    "title": "Gradient Roll",
+    "type": "number"
+   },
+   "speed": {
+    "default": 1.0,
+    "description": "How fast the effect runs (1 is its own pace, 2 twice as fast, 0.5 half as fast)",
+    "maximum": 4.0,
+    "minimum": 0.2,
+    "title": "Speed",
+    "type": "number"
+   },
+   "sensitivity": {
+    "default": 0.6,
+    "description": "How easily the music sets off a flash: low waits for a hard hit, high flashes on soft ones",
+    "maximum": 1.0,
+    "minimum": 0.0,
+    "title": "Sensitivity",
+    "type": "number"
+   },
+   "reacts_to": {
+    "default": "All",
+    "description": "Which part of the music sets off the flashes: Bass (the kick and the low notes), Mids, Highs, or All (the bass and the mids, the treble adding quick flashes of its own)",
+    "enum": [
+     "All",
+     "Bass",
+     "Mids",
+     "Highs"
+    ],
+    "title": "Reacts To",
+    "type": "string"
+   },
+   "layout": {
+    "default": "Across",
+    "description": "How the room is cut: Across (slices from the keyboard to the PC, the wall above the PC cut with it), Chain (along the chain of devices, the wall last), Devices (whole devices, never cut) or Mixed (each of these in turn, one every move)",
+    "enum": [
+     "Across",
+     "Chain",
+     "Devices",
+     "Mixed"
+    ],
+    "title": "Layout",
+    "type": "string"
+   },
+   "move": {
+    "default": "Jump",
+    "description": "How the sections change place: Never, Jump (their edges jump to new places) or Slide (their edges glide there)",
+    "enum": [
+     "Never",
+     "Jump",
+     "Slide"
+    ],
+    "title": "Move",
+    "type": "string"
+   },
+   "move_every": {
+    "default": 2,
+    "description": "Bars of music between two moves of the sections",
+    "maximum": 16,
+    "minimum": 1,
+    "title": "Move Every",
+    "type": "integer"
+   },
+   "sections": {
+    "default": 8,
+    "description": "How many sections the room is cut into",
+    "maximum": 12,
+    "minimum": 2,
+    "title": "Sections",
+    "type": "integer"
+   },
+   "grow": {
+    "default": "Start",
+    "description": "Where the meter grows from: Start (the first section), Center (the middle) or End (the last section)",
+    "enum": [
+     "Start",
+     "Center",
+     "End"
+    ],
+    "title": "Grow",
+    "type": "string"
+   },
+   "fall": {
+    "default": 0.12,
+    "description": "Seconds between one step down and the next, as it gets quieter",
+    "maximum": 0.5,
+    "minimum": 0.03,
+    "title": "Fall",
+    "type": "number"
+   }
+  },
+  "type": "object"
+ },
  "ledfx.effects.room_loading:room_loading": {
   "additionalProperties": true,
   "properties": {
@@ -27662,6 +29448,194 @@
   },
   "type": "object"
  },
+ "ledfx.effects.room_mirror_sections:room_mirror_sections": {
+  "additionalProperties": true,
+  "properties": {
+   "blur": {
+    "default": 0.0,
+    "description": "Amount to blur the effect",
+    "maximum": 10,
+    "minimum": 0.0,
+    "title": "Blur",
+    "type": "number"
+   },
+   "flip": {
+    "default": false,
+    "description": "Flip the effect",
+    "title": "Flip",
+    "type": "boolean"
+   },
+   "mirror": {
+    "default": false,
+    "description": "Mirror the effect",
+    "title": "Mirror",
+    "type": "boolean"
+   },
+   "brightness": {
+    "default": 1.0,
+    "description": "Brightness of strip",
+    "maximum": 1.0,
+    "minimum": 0.0,
+    "title": "Brightness",
+    "type": "number"
+   },
+   "background_color": {
+    "default": "#000000",
+    "description": "Apply a background color",
+    "format": "color",
+    "title": "Background Color",
+    "type": "string"
+   },
+   "background_brightness": {
+    "default": 1.0,
+    "description": "Brightness of the background color",
+    "maximum": 1.0,
+    "minimum": 0.0,
+    "title": "Background Brightness",
+    "type": "number"
+   },
+   "diag": {
+    "default": false,
+    "description": "Enable diagnostic logging",
+    "title": "Diag",
+    "type": "boolean"
+   },
+   "advanced": {
+    "anyOf": [
+     {
+      "type": "boolean"
+     },
+     {
+      "type": "null"
+     }
+    ],
+    "default": null,
+    "title": "Advanced",
+    "x-ledfx-legacy": {
+     "description": false
+    },
+    "x-ledfx-omit-default": true
+   },
+   "gradient": {
+    "default": "linear-gradient(90deg, rgb(255, 0, 0) 0%, rgb(255, 120, 0) 14%, rgb(255, 200, 0) 28%, rgb(0, 255, 0) 42%, rgb(0, 199, 140) 56%, rgb(0, 0, 255) 70%, rgb(128, 0, 128) 84%, rgb(255, 0, 178) 98%)",
+    "description": "Color gradient to display",
+    "format": "gradient",
+    "title": "Gradient",
+    "type": "string"
+   },
+   "gradient_roll": {
+    "default": 0,
+    "description": "Amount to shift the gradient",
+    "maximum": 10,
+    "minimum": 0,
+    "title": "Gradient Roll",
+    "type": "number"
+   },
+   "speed": {
+    "default": 1.0,
+    "description": "How fast the effect runs (1 is its own pace, 2 twice as fast, 0.5 half as fast)",
+    "maximum": 4.0,
+    "minimum": 0.2,
+    "title": "Speed",
+    "type": "number"
+   },
+   "flash_length": {
+    "default": 0.15,
+    "description": "How long each flash stays on, in seconds",
+    "maximum": 0.8,
+    "minimum": 0.03,
+    "title": "Flash Length",
+    "type": "number"
+   },
+   "fade": {
+    "default": 0.0,
+    "description": "0 cuts each flash dead, 1 lets it fade out smoothly",
+    "maximum": 1.0,
+    "minimum": 0.0,
+    "title": "Fade",
+    "type": "number"
+   },
+   "pause": {
+    "default": 0.05,
+    "description": "The dark pause a section keeps after a flash, in seconds",
+    "maximum": 0.4,
+    "minimum": 0.0,
+    "title": "Pause",
+    "type": "number"
+   },
+   "sensitivity": {
+    "default": 0.6,
+    "description": "How easily the music sets off a flash: low waits for a hard hit, high flashes on soft ones",
+    "maximum": 1.0,
+    "minimum": 0.0,
+    "title": "Sensitivity",
+    "type": "number"
+   },
+   "reacts_to": {
+    "default": "All",
+    "description": "Which part of the music sets off the flashes: Bass (the kick and the low notes), Mids, Highs, or All (the bass and the mids, the treble adding quick flashes of its own)",
+    "enum": [
+     "All",
+     "Bass",
+     "Mids",
+     "Highs"
+    ],
+    "title": "Reacts To",
+    "type": "string"
+   },
+   "layout": {
+    "default": "Across",
+    "description": "How the room is cut: Across (slices from the keyboard to the PC, the wall above the PC cut with it), Chain (along the chain of devices, the wall last), Devices (whole devices, never cut) or Mixed (each of these in turn, one every move)",
+    "enum": [
+     "Across",
+     "Chain",
+     "Devices",
+     "Mixed"
+    ],
+    "title": "Layout",
+    "type": "string"
+   },
+   "move": {
+    "default": "Jump",
+    "description": "How the sections change place: Never, Jump (their edges jump to new places) or Slide (their edges glide there)",
+    "enum": [
+     "Never",
+     "Jump",
+     "Slide"
+    ],
+    "title": "Move",
+    "type": "string"
+   },
+   "move_every": {
+    "default": 2,
+    "description": "Bars of music between two moves of the sections",
+    "maximum": 16,
+    "minimum": 1,
+    "title": "Move Every",
+    "type": "integer"
+   },
+   "sections": {
+    "default": 6,
+    "description": "How many sections the room is cut into",
+    "maximum": 12,
+    "minimum": 2,
+    "title": "Sections",
+    "type": "integer"
+   },
+   "way": {
+    "default": "Out",
+    "description": "Which pairs flash on each hit: Out (from the middle outwards), In (from the edges in) or Pairs (every other pair, then the others)",
+    "enum": [
+     "Out",
+     "In",
+     "Pairs"
+    ],
+    "title": "Way",
+    "type": "string"
+   }
+  },
+  "type": "object"
+ },
  "ledfx.effects.room_mosaic:room_mosaic": {
   "additionalProperties": true,
   "properties": {
@@ -27764,6 +29738,568 @@
   },
   "type": "object"
  },
+ "ledfx.effects.room_packets:room_packets": {
+  "additionalProperties": true,
+  "properties": {
+   "blur": {
+    "default": 0.0,
+    "description": "Amount to blur the effect",
+    "maximum": 10,
+    "minimum": 0.0,
+    "title": "Blur",
+    "type": "number"
+   },
+   "flip": {
+    "default": false,
+    "description": "Flip the effect",
+    "title": "Flip",
+    "type": "boolean"
+   },
+   "mirror": {
+    "default": false,
+    "description": "Mirror the effect",
+    "title": "Mirror",
+    "type": "boolean"
+   },
+   "brightness": {
+    "default": 1.0,
+    "description": "Brightness of strip",
+    "maximum": 1.0,
+    "minimum": 0.0,
+    "title": "Brightness",
+    "type": "number"
+   },
+   "background_color": {
+    "default": "#000000",
+    "description": "Apply a background color",
+    "format": "color",
+    "title": "Background Color",
+    "type": "string"
+   },
+   "background_brightness": {
+    "default": 1.0,
+    "description": "Brightness of the background color",
+    "maximum": 1.0,
+    "minimum": 0.0,
+    "title": "Background Brightness",
+    "type": "number"
+   },
+   "diag": {
+    "default": false,
+    "description": "Enable diagnostic logging",
+    "title": "Diag",
+    "type": "boolean"
+   },
+   "advanced": {
+    "anyOf": [
+     {
+      "type": "boolean"
+     },
+     {
+      "type": "null"
+     }
+    ],
+    "default": null,
+    "title": "Advanced",
+    "x-ledfx-legacy": {
+     "description": false
+    },
+    "x-ledfx-omit-default": true
+   },
+   "gradient": {
+    "default": "linear-gradient(90deg, rgb(255, 0, 0) 0%, rgb(255, 120, 0) 14%, rgb(255, 200, 0) 28%, rgb(0, 255, 0) 42%, rgb(0, 199, 140) 56%, rgb(0, 0, 255) 70%, rgb(128, 0, 128) 84%, rgb(255, 0, 178) 98%)",
+    "description": "Color gradient to display",
+    "format": "gradient",
+    "title": "Gradient",
+    "type": "string"
+   },
+   "gradient_roll": {
+    "default": 0,
+    "description": "Amount to shift the gradient",
+    "maximum": 10,
+    "minimum": 0,
+    "title": "Gradient Roll",
+    "type": "number"
+   },
+   "speed": {
+    "default": 1.0,
+    "description": "How fast the effect runs (1 is its own pace, 2 twice as fast, 0.5 half as fast)",
+    "maximum": 4.0,
+    "minimum": 0.2,
+    "title": "Speed",
+    "type": "number"
+   },
+   "length": {
+    "default": 0.1,
+    "description": "How long a packet is, as a share of the whole chain",
+    "maximum": 0.3,
+    "minimum": 0.03,
+    "title": "Length",
+    "type": "number"
+   },
+   "packets": {
+    "default": 20,
+    "description": "How many packets can be on their way at once",
+    "maximum": 64,
+    "minimum": 4,
+    "title": "Packets",
+    "type": "integer"
+   }
+  },
+  "type": "object"
+ },
+ "ledfx.effects.room_panels:room_panels": {
+  "additionalProperties": true,
+  "properties": {
+   "blur": {
+    "default": 0.0,
+    "description": "Amount to blur the effect",
+    "maximum": 10,
+    "minimum": 0.0,
+    "title": "Blur",
+    "type": "number"
+   },
+   "flip": {
+    "default": false,
+    "description": "Flip the effect",
+    "title": "Flip",
+    "type": "boolean"
+   },
+   "mirror": {
+    "default": false,
+    "description": "Mirror the effect",
+    "title": "Mirror",
+    "type": "boolean"
+   },
+   "brightness": {
+    "default": 1.0,
+    "description": "Brightness of strip",
+    "maximum": 1.0,
+    "minimum": 0.0,
+    "title": "Brightness",
+    "type": "number"
+   },
+   "background_color": {
+    "default": "#000000",
+    "description": "Apply a background color",
+    "format": "color",
+    "title": "Background Color",
+    "type": "string"
+   },
+   "background_brightness": {
+    "default": 1.0,
+    "description": "Brightness of the background color",
+    "maximum": 1.0,
+    "minimum": 0.0,
+    "title": "Background Brightness",
+    "type": "number"
+   },
+   "diag": {
+    "default": false,
+    "description": "Enable diagnostic logging",
+    "title": "Diag",
+    "type": "boolean"
+   },
+   "advanced": {
+    "anyOf": [
+     {
+      "type": "boolean"
+     },
+     {
+      "type": "null"
+     }
+    ],
+    "default": null,
+    "title": "Advanced",
+    "x-ledfx-legacy": {
+     "description": false
+    },
+    "x-ledfx-omit-default": true
+   },
+   "gradient": {
+    "default": "linear-gradient(90deg, rgb(255, 0, 0) 0%, rgb(255, 120, 0) 14%, rgb(255, 200, 0) 28%, rgb(0, 255, 0) 42%, rgb(0, 199, 140) 56%, rgb(0, 0, 255) 70%, rgb(128, 0, 128) 84%, rgb(255, 0, 178) 98%)",
+    "description": "Color gradient to display",
+    "format": "gradient",
+    "title": "Gradient",
+    "type": "string"
+   },
+   "gradient_roll": {
+    "default": 0,
+    "description": "Amount to shift the gradient",
+    "maximum": 10,
+    "minimum": 0,
+    "title": "Gradient Roll",
+    "type": "number"
+   },
+   "speed": {
+    "default": 1.0,
+    "description": "How fast the effect runs (1 is its own pace, 2 twice as fast, 0.5 half as fast)",
+    "maximum": 4.0,
+    "minimum": 0.2,
+    "title": "Speed",
+    "type": "number"
+   },
+   "flash_length": {
+    "default": 0.15,
+    "description": "How long each flash stays on, in seconds",
+    "maximum": 0.8,
+    "minimum": 0.03,
+    "title": "Flash Length",
+    "type": "number"
+   },
+   "fade": {
+    "default": 0.0,
+    "description": "0 cuts each flash dead, 1 lets it fade out smoothly",
+    "maximum": 1.0,
+    "minimum": 0.0,
+    "title": "Fade",
+    "type": "number"
+   },
+   "pause": {
+    "default": 0.05,
+    "description": "The dark pause a section keeps after a flash, in seconds",
+    "maximum": 0.4,
+    "minimum": 0.0,
+    "title": "Pause",
+    "type": "number"
+   },
+   "sensitivity": {
+    "default": 0.6,
+    "description": "How easily the music sets off a flash: low waits for a hard hit, high flashes on soft ones",
+    "maximum": 1.0,
+    "minimum": 0.0,
+    "title": "Sensitivity",
+    "type": "number"
+   },
+   "reacts_to": {
+    "default": "All",
+    "description": "Which part of the music sets off the flashes: Bass (the kick and the low notes), Mids, Highs, or All (the bass and the mids, the treble adding quick flashes of its own)",
+    "enum": [
+     "All",
+     "Bass",
+     "Mids",
+     "Highs"
+    ],
+    "title": "Reacts To",
+    "type": "string"
+   },
+   "layout": {
+    "default": "Across",
+    "description": "How the room is cut: Across (slices from the keyboard to the PC, the wall above the PC cut with it), Chain (along the chain of devices, the wall last), Devices (whole devices, never cut) or Mixed (each of these in turn, one every move)",
+    "enum": [
+     "Across",
+     "Chain",
+     "Devices",
+     "Mixed"
+    ],
+    "title": "Layout",
+    "type": "string"
+   },
+   "sections": {
+    "default": 4,
+    "description": "How many sections the room is cut into",
+    "maximum": 12,
+    "minimum": 2,
+    "title": "Sections",
+    "type": "integer"
+   },
+   "move": {
+    "default": "Jump",
+    "description": "How the sections change place: Never, Jump (their edges jump to new places) or Slide (their edges glide there)",
+    "enum": [
+     "Never",
+     "Jump",
+     "Slide"
+    ],
+    "title": "Move",
+    "type": "string"
+   },
+   "move_every": {
+    "default": 2,
+    "description": "Bars of music between two moves of the sections",
+    "maximum": 16,
+    "minimum": 1,
+    "title": "Move Every",
+    "type": "integer"
+   },
+   "rows": {
+    "default": 3,
+    "description": "How many rows the room is cut into, from the desk up to the wall",
+    "maximum": 4,
+    "minimum": 1,
+    "title": "Rows",
+    "type": "integer"
+   },
+   "density": {
+    "default": 0.4,
+    "description": "The share of the panels that flash on each hit",
+    "maximum": 1.0,
+    "minimum": 0.1,
+    "title": "Density",
+    "type": "number"
+   }
+  },
+  "type": "object"
+ },
+ "ledfx.effects.room_pointer:room_pointer": {
+  "additionalProperties": true,
+  "properties": {
+   "blur": {
+    "default": 0.0,
+    "description": "Amount to blur the effect",
+    "maximum": 10,
+    "minimum": 0.0,
+    "title": "Blur",
+    "type": "number"
+   },
+   "flip": {
+    "default": false,
+    "description": "Flip the effect",
+    "title": "Flip",
+    "type": "boolean"
+   },
+   "mirror": {
+    "default": false,
+    "description": "Mirror the effect",
+    "title": "Mirror",
+    "type": "boolean"
+   },
+   "brightness": {
+    "default": 1.0,
+    "description": "Brightness of strip",
+    "maximum": 1.0,
+    "minimum": 0.0,
+    "title": "Brightness",
+    "type": "number"
+   },
+   "background_color": {
+    "default": "#000000",
+    "description": "Apply a background color",
+    "format": "color",
+    "title": "Background Color",
+    "type": "string"
+   },
+   "background_brightness": {
+    "default": 1.0,
+    "description": "Brightness of the background color",
+    "maximum": 1.0,
+    "minimum": 0.0,
+    "title": "Background Brightness",
+    "type": "number"
+   },
+   "diag": {
+    "default": false,
+    "description": "Enable diagnostic logging",
+    "title": "Diag",
+    "type": "boolean"
+   },
+   "advanced": {
+    "anyOf": [
+     {
+      "type": "boolean"
+     },
+     {
+      "type": "null"
+     }
+    ],
+    "default": null,
+    "title": "Advanced",
+    "x-ledfx-legacy": {
+     "description": false
+    },
+    "x-ledfx-omit-default": true
+   },
+   "gradient": {
+    "default": "linear-gradient(90deg, rgb(255, 0, 0) 0%, rgb(255, 120, 0) 14%, rgb(255, 200, 0) 28%, rgb(0, 255, 0) 42%, rgb(0, 199, 140) 56%, rgb(0, 0, 255) 70%, rgb(128, 0, 128) 84%, rgb(255, 0, 178) 98%)",
+    "description": "Color gradient to display",
+    "format": "gradient",
+    "title": "Gradient",
+    "type": "string"
+   },
+   "gradient_roll": {
+    "default": 0,
+    "description": "Amount to shift the gradient",
+    "maximum": 10,
+    "minimum": 0,
+    "title": "Gradient Roll",
+    "type": "number"
+   },
+   "speed": {
+    "default": 1.0,
+    "description": "How fast the effect runs (1 is its own pace, 2 twice as fast, 0.5 half as fast)",
+    "maximum": 4.0,
+    "minimum": 0.2,
+    "title": "Speed",
+    "type": "number"
+   },
+   "sensitivity": {
+    "default": 0.6,
+    "description": "How easily the music sets off a flash: low waits for a hard hit, high flashes on soft ones",
+    "maximum": 1.0,
+    "minimum": 0.0,
+    "title": "Sensitivity",
+    "type": "number"
+   },
+   "layout": {
+    "default": "Across",
+    "description": "How the room is cut: Across (slices from the keyboard to the PC, the wall above the PC cut with it), Chain (along the chain of devices, the wall last), Devices (whole devices, never cut) or Mixed (each of these in turn, one every move)",
+    "enum": [
+     "Across",
+     "Chain",
+     "Devices",
+     "Mixed"
+    ],
+    "title": "Layout",
+    "type": "string"
+   },
+   "move": {
+    "default": "Jump",
+    "description": "How the sections change place: Never, Jump (their edges jump to new places) or Slide (their edges glide there)",
+    "enum": [
+     "Never",
+     "Jump",
+     "Slide"
+    ],
+    "title": "Move",
+    "type": "string"
+   },
+   "move_every": {
+    "default": 2,
+    "description": "Bars of music between two moves of the sections",
+    "maximum": 16,
+    "minimum": 1,
+    "title": "Move Every",
+    "type": "integer"
+   },
+   "sections": {
+    "default": 8,
+    "description": "How many sections the room is cut into",
+    "maximum": 12,
+    "minimum": 2,
+    "title": "Sections",
+    "type": "integer"
+   },
+   "spread": {
+    "default": 1,
+    "description": "How many neighbouring sections the pointer lights",
+    "maximum": 4,
+    "minimum": 1,
+    "title": "Spread",
+    "type": "integer"
+   },
+   "hold": {
+    "default": 0.1,
+    "description": "Seconds the pointer stays on a section before it may jump again",
+    "maximum": 0.5,
+    "minimum": 0.0,
+    "title": "Hold",
+    "type": "number"
+   }
+  },
+  "type": "object"
+ },
+ "ledfx.effects.room_race:room_race": {
+  "additionalProperties": true,
+  "properties": {
+   "blur": {
+    "default": 0.0,
+    "description": "Amount to blur the effect",
+    "maximum": 10,
+    "minimum": 0.0,
+    "title": "Blur",
+    "type": "number"
+   },
+   "flip": {
+    "default": false,
+    "description": "Flip the effect",
+    "title": "Flip",
+    "type": "boolean"
+   },
+   "mirror": {
+    "default": false,
+    "description": "Mirror the effect",
+    "title": "Mirror",
+    "type": "boolean"
+   },
+   "brightness": {
+    "default": 1.0,
+    "description": "Brightness of strip",
+    "maximum": 1.0,
+    "minimum": 0.0,
+    "title": "Brightness",
+    "type": "number"
+   },
+   "background_color": {
+    "default": "#000000",
+    "description": "Apply a background color",
+    "format": "color",
+    "title": "Background Color",
+    "type": "string"
+   },
+   "background_brightness": {
+    "default": 1.0,
+    "description": "Brightness of the background color",
+    "maximum": 1.0,
+    "minimum": 0.0,
+    "title": "Background Brightness",
+    "type": "number"
+   },
+   "diag": {
+    "default": false,
+    "description": "Enable diagnostic logging",
+    "title": "Diag",
+    "type": "boolean"
+   },
+   "advanced": {
+    "anyOf": [
+     {
+      "type": "boolean"
+     },
+     {
+      "type": "null"
+     }
+    ],
+    "default": null,
+    "title": "Advanced",
+    "x-ledfx-legacy": {
+     "description": false
+    },
+    "x-ledfx-omit-default": true
+   },
+   "gradient": {
+    "default": "linear-gradient(90deg, rgb(255, 0, 0) 0%, rgb(255, 120, 0) 14%, rgb(255, 200, 0) 28%, rgb(0, 255, 0) 42%, rgb(0, 199, 140) 56%, rgb(0, 0, 255) 70%, rgb(128, 0, 128) 84%, rgb(255, 0, 178) 98%)",
+    "description": "Color gradient to display",
+    "format": "gradient",
+    "title": "Gradient",
+    "type": "string"
+   },
+   "gradient_roll": {
+    "default": 0,
+    "description": "Amount to shift the gradient",
+    "maximum": 10,
+    "minimum": 0,
+    "title": "Gradient Roll",
+    "type": "number"
+   },
+   "speed": {
+    "default": 1.0,
+    "description": "How fast the effect runs (1 is its own pace, 2 twice as fast, 0.5 half as fast)",
+    "maximum": 4.0,
+    "minimum": 0.2,
+    "title": "Speed",
+    "type": "number"
+   },
+   "tail": {
+    "default": 0.12,
+    "description": "How long the tail of a racer is, as a share of the room",
+    "maximum": 0.4,
+    "minimum": 0.03,
+    "title": "Tail",
+    "type": "number"
+   }
+  },
+  "type": "object"
+ },
  "ledfx.effects.room_sections:room_sections": {
   "additionalProperties": true,
   "properties": {
@@ -27855,44 +30391,6 @@
     "title": "Speed",
     "type": "number"
    },
-   "sections": {
-    "default": 4,
-    "description": "How many sections the room is cut into",
-    "maximum": 12,
-    "minimum": 2,
-    "title": "Sections",
-    "type": "integer"
-   },
-   "layout": {
-    "default": "Across",
-    "description": "How the room is cut: Across (slices from the keyboard to the PC, the wall above the PC cut with it), Chain (along the chain of devices, the wall last) or Devices (whole devices, never cut)",
-    "enum": [
-     "Across",
-     "Chain",
-     "Devices"
-    ],
-    "title": "Layout",
-    "type": "string"
-   },
-   "pattern": {
-    "default": "Alternate",
-    "description": "Which sections flash on each hit: Alternate (every other one, then the others), Chase (one after another) or Random",
-    "enum": [
-     "Alternate",
-     "Chase",
-     "Random"
-    ],
-    "title": "Pattern",
-    "type": "string"
-   },
-   "sensitivity": {
-    "default": 0.6,
-    "description": "How easily the music sets off a flash: low waits for a hard hit, high flashes on soft ones",
-    "maximum": 1.0,
-    "minimum": 0.0,
-    "title": "Sensitivity",
-    "type": "number"
-   },
    "flash_length": {
     "default": 0.15,
     "description": "How long each flash stays on, in seconds",
@@ -27917,16 +30415,86 @@
     "title": "Pause",
     "type": "number"
    },
+   "sensitivity": {
+    "default": 0.6,
+    "description": "How easily the music sets off a flash: low waits for a hard hit, high flashes on soft ones",
+    "maximum": 1.0,
+    "minimum": 0.0,
+    "title": "Sensitivity",
+    "type": "number"
+   },
+   "reacts_to": {
+    "default": "All",
+    "description": "Which part of the music sets off the flashes: Bass (the kick and the low notes), Mids, Highs, or All (the bass and the mids, the treble adding quick flashes of its own)",
+    "enum": [
+     "All",
+     "Bass",
+     "Mids",
+     "Highs"
+    ],
+    "title": "Reacts To",
+    "type": "string"
+   },
+   "pattern": {
+    "default": "Alternate",
+    "description": "Which sections flash on each hit: Alternate (every other one, then the others), Chase (one after another) or Random",
+    "enum": [
+     "Alternate",
+     "Chase",
+     "Random"
+    ],
+    "title": "Pattern",
+    "type": "string"
+   },
+   "layout": {
+    "default": "Across",
+    "description": "How the room is cut: Across (slices from the keyboard to the PC, the wall above the PC cut with it), Chain (along the chain of devices, the wall last), Devices (whole devices, never cut) or Mixed (each of these in turn, one every move)",
+    "enum": [
+     "Across",
+     "Chain",
+     "Devices",
+     "Mixed"
+    ],
+    "title": "Layout",
+    "type": "string"
+   },
+   "sections": {
+    "default": 4,
+    "description": "How many sections the room is cut into",
+    "maximum": 12,
+    "minimum": 2,
+    "title": "Sections",
+    "type": "integer"
+   },
+   "move": {
+    "default": "Jump",
+    "description": "How the sections change place: Never, Jump (their edges jump to new places) or Slide (their edges glide there)",
+    "enum": [
+     "Never",
+     "Jump",
+     "Slide"
+    ],
+    "title": "Move",
+    "type": "string"
+   },
+   "move_every": {
+    "default": 2,
+    "description": "Bars of music between two moves of the sections",
+    "maximum": 16,
+    "minimum": 1,
+    "title": "Move Every",
+    "type": "integer"
+   },
    "flow": {
-    "default": 0.2,
-    "description": "How much of a smooth flowing gradient shows behind the flashes",
+    "default": 0.0,
+    "description": "How much of a smooth flowing gradient shows behind the flashes (0 leaves the room dark between them)",
     "maximum": 1.0,
     "minimum": 0.0,
     "title": "Flow",
     "type": "number"
    },
    "fluid_every": {
-    "default": 8,
+    "default": 0,
     "description": "Every this many bars the flashes make way for a flowing gradient for a bar (0 for never)",
     "maximum": 32,
     "minimum": 0,
@@ -28038,6 +30606,171 @@
   },
   "type": "object"
  },
+ "ledfx.effects.room_shards:room_shards": {
+  "additionalProperties": true,
+  "properties": {
+   "blur": {
+    "default": 0.0,
+    "description": "Amount to blur the effect",
+    "maximum": 10,
+    "minimum": 0.0,
+    "title": "Blur",
+    "type": "number"
+   },
+   "flip": {
+    "default": false,
+    "description": "Flip the effect",
+    "title": "Flip",
+    "type": "boolean"
+   },
+   "mirror": {
+    "default": false,
+    "description": "Mirror the effect",
+    "title": "Mirror",
+    "type": "boolean"
+   },
+   "brightness": {
+    "default": 1.0,
+    "description": "Brightness of strip",
+    "maximum": 1.0,
+    "minimum": 0.0,
+    "title": "Brightness",
+    "type": "number"
+   },
+   "background_color": {
+    "default": "#000000",
+    "description": "Apply a background color",
+    "format": "color",
+    "title": "Background Color",
+    "type": "string"
+   },
+   "background_brightness": {
+    "default": 1.0,
+    "description": "Brightness of the background color",
+    "maximum": 1.0,
+    "minimum": 0.0,
+    "title": "Background Brightness",
+    "type": "number"
+   },
+   "diag": {
+    "default": false,
+    "description": "Enable diagnostic logging",
+    "title": "Diag",
+    "type": "boolean"
+   },
+   "advanced": {
+    "anyOf": [
+     {
+      "type": "boolean"
+     },
+     {
+      "type": "null"
+     }
+    ],
+    "default": null,
+    "title": "Advanced",
+    "x-ledfx-legacy": {
+     "description": false
+    },
+    "x-ledfx-omit-default": true
+   },
+   "gradient": {
+    "default": "linear-gradient(90deg, rgb(255, 0, 0) 0%, rgb(255, 120, 0) 14%, rgb(255, 200, 0) 28%, rgb(0, 255, 0) 42%, rgb(0, 199, 140) 56%, rgb(0, 0, 255) 70%, rgb(128, 0, 128) 84%, rgb(255, 0, 178) 98%)",
+    "description": "Color gradient to display",
+    "format": "gradient",
+    "title": "Gradient",
+    "type": "string"
+   },
+   "gradient_roll": {
+    "default": 0,
+    "description": "Amount to shift the gradient",
+    "maximum": 10,
+    "minimum": 0,
+    "title": "Gradient Roll",
+    "type": "number"
+   },
+   "speed": {
+    "default": 1.0,
+    "description": "How fast the effect runs (1 is its own pace, 2 twice as fast, 0.5 half as fast)",
+    "maximum": 4.0,
+    "minimum": 0.2,
+    "title": "Speed",
+    "type": "number"
+   },
+   "flash_length": {
+    "default": 0.15,
+    "description": "How long each flash stays on, in seconds",
+    "maximum": 0.8,
+    "minimum": 0.03,
+    "title": "Flash Length",
+    "type": "number"
+   },
+   "fade": {
+    "default": 0.0,
+    "description": "0 cuts each flash dead, 1 lets it fade out smoothly",
+    "maximum": 1.0,
+    "minimum": 0.0,
+    "title": "Fade",
+    "type": "number"
+   },
+   "pause": {
+    "default": 0.05,
+    "description": "The dark pause a section keeps after a flash, in seconds",
+    "maximum": 0.4,
+    "minimum": 0.0,
+    "title": "Pause",
+    "type": "number"
+   },
+   "sensitivity": {
+    "default": 0.6,
+    "description": "How easily the music sets off a flash: low waits for a hard hit, high flashes on soft ones",
+    "maximum": 1.0,
+    "minimum": 0.0,
+    "title": "Sensitivity",
+    "type": "number"
+   },
+   "reacts_to": {
+    "default": "All",
+    "description": "Which part of the music sets off the flashes: Bass (the kick and the low notes), Mids, Highs, or All (the bass and the mids, the treble adding quick flashes of its own)",
+    "enum": [
+     "All",
+     "Bass",
+     "Mids",
+     "Highs"
+    ],
+    "title": "Reacts To",
+    "type": "string"
+   },
+   "shards": {
+    "default": 5,
+    "description": "How many shards flash on each hit",
+    "maximum": 12,
+    "minimum": 1,
+    "title": "Shards",
+    "type": "integer"
+   },
+   "width": {
+    "default": 0.1,
+    "description": "How wide a shard is, as a share of the room",
+    "maximum": 0.4,
+    "minimum": 0.02,
+    "title": "Width",
+    "type": "number"
+   },
+   "axis": {
+    "default": "Across",
+    "description": "Where the shards are laid: Across (from the keyboard to the PC), Chain (along the chain of devices) or Up (from the desk to the wall)",
+    "enum": [
+     "Across",
+     "Chain",
+     "Up"
+    ],
+    "title": "Axis",
+    "type": "string"
+   }
+  },
+  "type": "object"
+ },
  "ledfx.effects.room_shuffle:room_shuffle": {
   "additionalProperties": true,
   "properties": {
@@ -28136,6 +30869,923 @@
     "minimum": 1,
     "title": "Bars",
     "type": "integer"
+   }
+  },
+  "type": "object"
+ },
+ "ledfx.effects.room_solar_system:room_solar_system": {
+  "additionalProperties": true,
+  "properties": {
+   "blur": {
+    "default": 0.0,
+    "description": "Amount to blur the effect",
+    "maximum": 10,
+    "minimum": 0.0,
+    "title": "Blur",
+    "type": "number"
+   },
+   "flip": {
+    "default": false,
+    "description": "Flip the effect",
+    "title": "Flip",
+    "type": "boolean"
+   },
+   "mirror": {
+    "default": false,
+    "description": "Mirror the effect",
+    "title": "Mirror",
+    "type": "boolean"
+   },
+   "brightness": {
+    "default": 1.0,
+    "description": "Brightness of strip",
+    "maximum": 1.0,
+    "minimum": 0.0,
+    "title": "Brightness",
+    "type": "number"
+   },
+   "background_color": {
+    "default": "#000000",
+    "description": "Apply a background color",
+    "format": "color",
+    "title": "Background Color",
+    "type": "string"
+   },
+   "background_brightness": {
+    "default": 1.0,
+    "description": "Brightness of the background color",
+    "maximum": 1.0,
+    "minimum": 0.0,
+    "title": "Background Brightness",
+    "type": "number"
+   },
+   "diag": {
+    "default": false,
+    "description": "Enable diagnostic logging",
+    "title": "Diag",
+    "type": "boolean"
+   },
+   "advanced": {
+    "anyOf": [
+     {
+      "type": "boolean"
+     },
+     {
+      "type": "null"
+     }
+    ],
+    "default": null,
+    "title": "Advanced",
+    "x-ledfx-legacy": {
+     "description": false
+    },
+    "x-ledfx-omit-default": true
+   },
+   "gradient": {
+    "default": "linear-gradient(90deg, rgb(255, 0, 0) 0%, rgb(255, 120, 0) 14%, rgb(255, 200, 0) 28%, rgb(0, 255, 0) 42%, rgb(0, 199, 140) 56%, rgb(0, 0, 255) 70%, rgb(128, 0, 128) 84%, rgb(255, 0, 178) 98%)",
+    "description": "Color gradient to display",
+    "format": "gradient",
+    "title": "Gradient",
+    "type": "string"
+   },
+   "gradient_roll": {
+    "default": 0,
+    "description": "Amount to shift the gradient",
+    "maximum": 10,
+    "minimum": 0,
+    "title": "Gradient Roll",
+    "type": "number"
+   },
+   "speed": {
+    "default": 1.0,
+    "description": "How fast the effect runs (1 is its own pace, 2 twice as fast, 0.5 half as fast)",
+    "maximum": 4.0,
+    "minimum": 0.2,
+    "title": "Speed",
+    "type": "number"
+   },
+   "planets": {
+    "default": 4,
+    "description": "How many planets go round the PC",
+    "maximum": 6,
+    "minimum": 2,
+    "title": "Planets",
+    "type": "integer"
+   }
+  },
+  "type": "object"
+ },
+ "ledfx.effects.room_spectrum_blocks:room_spectrum_blocks": {
+  "additionalProperties": true,
+  "properties": {
+   "blur": {
+    "default": 0.0,
+    "description": "Amount to blur the effect",
+    "maximum": 10,
+    "minimum": 0.0,
+    "title": "Blur",
+    "type": "number"
+   },
+   "flip": {
+    "default": false,
+    "description": "Flip the effect",
+    "title": "Flip",
+    "type": "boolean"
+   },
+   "mirror": {
+    "default": false,
+    "description": "Mirror the effect",
+    "title": "Mirror",
+    "type": "boolean"
+   },
+   "brightness": {
+    "default": 1.0,
+    "description": "Brightness of strip",
+    "maximum": 1.0,
+    "minimum": 0.0,
+    "title": "Brightness",
+    "type": "number"
+   },
+   "background_color": {
+    "default": "#000000",
+    "description": "Apply a background color",
+    "format": "color",
+    "title": "Background Color",
+    "type": "string"
+   },
+   "background_brightness": {
+    "default": 1.0,
+    "description": "Brightness of the background color",
+    "maximum": 1.0,
+    "minimum": 0.0,
+    "title": "Background Brightness",
+    "type": "number"
+   },
+   "diag": {
+    "default": false,
+    "description": "Enable diagnostic logging",
+    "title": "Diag",
+    "type": "boolean"
+   },
+   "advanced": {
+    "anyOf": [
+     {
+      "type": "boolean"
+     },
+     {
+      "type": "null"
+     }
+    ],
+    "default": null,
+    "title": "Advanced",
+    "x-ledfx-legacy": {
+     "description": false
+    },
+    "x-ledfx-omit-default": true
+   },
+   "gradient": {
+    "default": "linear-gradient(90deg, rgb(255, 0, 0) 0%, rgb(255, 120, 0) 14%, rgb(255, 200, 0) 28%, rgb(0, 255, 0) 42%, rgb(0, 199, 140) 56%, rgb(0, 0, 255) 70%, rgb(128, 0, 128) 84%, rgb(255, 0, 178) 98%)",
+    "description": "Color gradient to display",
+    "format": "gradient",
+    "title": "Gradient",
+    "type": "string"
+   },
+   "gradient_roll": {
+    "default": 0,
+    "description": "Amount to shift the gradient",
+    "maximum": 10,
+    "minimum": 0,
+    "title": "Gradient Roll",
+    "type": "number"
+   },
+   "speed": {
+    "default": 1.0,
+    "description": "How fast the effect runs (1 is its own pace, 2 twice as fast, 0.5 half as fast)",
+    "maximum": 4.0,
+    "minimum": 0.2,
+    "title": "Speed",
+    "type": "number"
+   },
+   "layout": {
+    "default": "Across",
+    "description": "How the room is cut: Across (slices from the keyboard to the PC, the wall above the PC cut with it), Chain (along the chain of devices, the wall last), Devices (whole devices, never cut) or Mixed (each of these in turn, one every move)",
+    "enum": [
+     "Across",
+     "Chain",
+     "Devices",
+     "Mixed"
+    ],
+    "title": "Layout",
+    "type": "string"
+   },
+   "move": {
+    "default": "Jump",
+    "description": "How the sections change place: Never, Jump (their edges jump to new places) or Slide (their edges glide there)",
+    "enum": [
+     "Never",
+     "Jump",
+     "Slide"
+    ],
+    "title": "Move",
+    "type": "string"
+   },
+   "move_every": {
+    "default": 2,
+    "description": "Bars of music between two moves of the sections",
+    "maximum": 16,
+    "minimum": 1,
+    "title": "Move Every",
+    "type": "integer"
+   },
+   "sections": {
+    "default": 8,
+    "description": "How many sections the room is cut into",
+    "maximum": 12,
+    "minimum": 2,
+    "title": "Sections",
+    "type": "integer"
+   },
+   "threshold": {
+    "default": 0.5,
+    "description": "How loud a part of the spectrum must be for its section to light",
+    "maximum": 0.9,
+    "minimum": 0.1,
+    "title": "Threshold",
+    "type": "number"
+   },
+   "hold": {
+    "default": 0.08,
+    "description": "Seconds a section stays lit after its part of the spectrum falls",
+    "maximum": 0.4,
+    "minimum": 0.0,
+    "title": "Hold",
+    "type": "number"
+   }
+  },
+  "type": "object"
+ },
+ "ledfx.effects.room_staircase:room_staircase": {
+  "additionalProperties": true,
+  "properties": {
+   "blur": {
+    "default": 0.0,
+    "description": "Amount to blur the effect",
+    "maximum": 10,
+    "minimum": 0.0,
+    "title": "Blur",
+    "type": "number"
+   },
+   "flip": {
+    "default": false,
+    "description": "Flip the effect",
+    "title": "Flip",
+    "type": "boolean"
+   },
+   "mirror": {
+    "default": false,
+    "description": "Mirror the effect",
+    "title": "Mirror",
+    "type": "boolean"
+   },
+   "brightness": {
+    "default": 1.0,
+    "description": "Brightness of strip",
+    "maximum": 1.0,
+    "minimum": 0.0,
+    "title": "Brightness",
+    "type": "number"
+   },
+   "background_color": {
+    "default": "#000000",
+    "description": "Apply a background color",
+    "format": "color",
+    "title": "Background Color",
+    "type": "string"
+   },
+   "background_brightness": {
+    "default": 1.0,
+    "description": "Brightness of the background color",
+    "maximum": 1.0,
+    "minimum": 0.0,
+    "title": "Background Brightness",
+    "type": "number"
+   },
+   "diag": {
+    "default": false,
+    "description": "Enable diagnostic logging",
+    "title": "Diag",
+    "type": "boolean"
+   },
+   "advanced": {
+    "anyOf": [
+     {
+      "type": "boolean"
+     },
+     {
+      "type": "null"
+     }
+    ],
+    "default": null,
+    "title": "Advanced",
+    "x-ledfx-legacy": {
+     "description": false
+    },
+    "x-ledfx-omit-default": true
+   },
+   "gradient": {
+    "default": "linear-gradient(90deg, rgb(255, 0, 0) 0%, rgb(255, 120, 0) 14%, rgb(255, 200, 0) 28%, rgb(0, 255, 0) 42%, rgb(0, 199, 140) 56%, rgb(0, 0, 255) 70%, rgb(128, 0, 128) 84%, rgb(255, 0, 178) 98%)",
+    "description": "Color gradient to display",
+    "format": "gradient",
+    "title": "Gradient",
+    "type": "string"
+   },
+   "gradient_roll": {
+    "default": 0,
+    "description": "Amount to shift the gradient",
+    "maximum": 10,
+    "minimum": 0,
+    "title": "Gradient Roll",
+    "type": "number"
+   },
+   "speed": {
+    "default": 1.0,
+    "description": "How fast the effect runs (1 is its own pace, 2 twice as fast, 0.5 half as fast)",
+    "maximum": 4.0,
+    "minimum": 0.2,
+    "title": "Speed",
+    "type": "number"
+   },
+   "layout": {
+    "default": "Across",
+    "description": "How the room is cut: Across (slices from the keyboard to the PC, the wall above the PC cut with it), Chain (along the chain of devices, the wall last), Devices (whole devices, never cut) or Mixed (each of these in turn, one every move)",
+    "enum": [
+     "Across",
+     "Chain",
+     "Devices",
+     "Mixed"
+    ],
+    "title": "Layout",
+    "type": "string"
+   },
+   "sections": {
+    "default": 4,
+    "description": "How many sections the room is cut into",
+    "maximum": 12,
+    "minimum": 2,
+    "title": "Sections",
+    "type": "integer"
+   },
+   "move": {
+    "default": "Jump",
+    "description": "How the sections change place: Never, Jump (their edges jump to new places) or Slide (their edges glide there)",
+    "enum": [
+     "Never",
+     "Jump",
+     "Slide"
+    ],
+    "title": "Move",
+    "type": "string"
+   },
+   "move_every": {
+    "default": 2,
+    "description": "Bars of music between two moves of the sections",
+    "maximum": 16,
+    "minimum": 1,
+    "title": "Move Every",
+    "type": "integer"
+   },
+   "climb": {
+    "default": "Up",
+    "description": "Which end the staircase climbs from: Up (the first section), Down (the last) or Alternate (one and the other, bar after bar)",
+    "enum": [
+     "Up",
+     "Down",
+     "Alternate"
+    ],
+    "title": "Climb",
+    "type": "string"
+   }
+  },
+  "type": "object"
+ },
+ "ledfx.effects.room_strobe_zones:room_strobe_zones": {
+  "additionalProperties": true,
+  "properties": {
+   "blur": {
+    "default": 0.0,
+    "description": "Amount to blur the effect",
+    "maximum": 10,
+    "minimum": 0.0,
+    "title": "Blur",
+    "type": "number"
+   },
+   "flip": {
+    "default": false,
+    "description": "Flip the effect",
+    "title": "Flip",
+    "type": "boolean"
+   },
+   "mirror": {
+    "default": false,
+    "description": "Mirror the effect",
+    "title": "Mirror",
+    "type": "boolean"
+   },
+   "brightness": {
+    "default": 1.0,
+    "description": "Brightness of strip",
+    "maximum": 1.0,
+    "minimum": 0.0,
+    "title": "Brightness",
+    "type": "number"
+   },
+   "background_color": {
+    "default": "#000000",
+    "description": "Apply a background color",
+    "format": "color",
+    "title": "Background Color",
+    "type": "string"
+   },
+   "background_brightness": {
+    "default": 1.0,
+    "description": "Brightness of the background color",
+    "maximum": 1.0,
+    "minimum": 0.0,
+    "title": "Background Brightness",
+    "type": "number"
+   },
+   "diag": {
+    "default": false,
+    "description": "Enable diagnostic logging",
+    "title": "Diag",
+    "type": "boolean"
+   },
+   "advanced": {
+    "anyOf": [
+     {
+      "type": "boolean"
+     },
+     {
+      "type": "null"
+     }
+    ],
+    "default": null,
+    "title": "Advanced",
+    "x-ledfx-legacy": {
+     "description": false
+    },
+    "x-ledfx-omit-default": true
+   },
+   "gradient": {
+    "default": "linear-gradient(90deg, rgb(255, 0, 0) 0%, rgb(255, 120, 0) 14%, rgb(255, 200, 0) 28%, rgb(0, 255, 0) 42%, rgb(0, 199, 140) 56%, rgb(0, 0, 255) 70%, rgb(128, 0, 128) 84%, rgb(255, 0, 178) 98%)",
+    "description": "Color gradient to display",
+    "format": "gradient",
+    "title": "Gradient",
+    "type": "string"
+   },
+   "gradient_roll": {
+    "default": 0,
+    "description": "Amount to shift the gradient",
+    "maximum": 10,
+    "minimum": 0,
+    "title": "Gradient Roll",
+    "type": "number"
+   },
+   "speed": {
+    "default": 1.0,
+    "description": "How fast the effect runs (1 is its own pace, 2 twice as fast, 0.5 half as fast)",
+    "maximum": 4.0,
+    "minimum": 0.2,
+    "title": "Speed",
+    "type": "number"
+   },
+   "sensitivity": {
+    "default": 0.6,
+    "description": "How easily the music sets off a flash: low waits for a hard hit, high flashes on soft ones",
+    "maximum": 1.0,
+    "minimum": 0.0,
+    "title": "Sensitivity",
+    "type": "number"
+   },
+   "reacts_to": {
+    "default": "All",
+    "description": "Which part of the music sets off the flashes: Bass (the kick and the low notes), Mids, Highs, or All (the bass and the mids, the treble adding quick flashes of its own)",
+    "enum": [
+     "All",
+     "Bass",
+     "Mids",
+     "Highs"
+    ],
+    "title": "Reacts To",
+    "type": "string"
+   },
+   "layout": {
+    "default": "Across",
+    "description": "How the room is cut: Across (slices from the keyboard to the PC, the wall above the PC cut with it), Chain (along the chain of devices, the wall last), Devices (whole devices, never cut) or Mixed (each of these in turn, one every move)",
+    "enum": [
+     "Across",
+     "Chain",
+     "Devices",
+     "Mixed"
+    ],
+    "title": "Layout",
+    "type": "string"
+   },
+   "sections": {
+    "default": 4,
+    "description": "How many sections the room is cut into",
+    "maximum": 12,
+    "minimum": 2,
+    "title": "Sections",
+    "type": "integer"
+   },
+   "move": {
+    "default": "Jump",
+    "description": "How the sections change place: Never, Jump (their edges jump to new places) or Slide (their edges glide there)",
+    "enum": [
+     "Never",
+     "Jump",
+     "Slide"
+    ],
+    "title": "Move",
+    "type": "string"
+   },
+   "move_every": {
+    "default": 2,
+    "description": "Bars of music between two moves of the sections",
+    "maximum": 16,
+    "minimum": 1,
+    "title": "Move Every",
+    "type": "integer"
+   },
+   "rate": {
+    "default": 12.0,
+    "description": "How many times a second the zones strobe",
+    "maximum": 30.0,
+    "minimum": 3.0,
+    "title": "Rate",
+    "type": "number"
+   },
+   "duty": {
+    "default": 0.4,
+    "description": "The share of each strobe a zone is lit",
+    "maximum": 0.8,
+    "minimum": 0.15,
+    "title": "Duty",
+    "type": "number"
+   },
+   "hold": {
+    "default": 0.3,
+    "description": "Seconds the strobing goes on after a hit",
+    "maximum": 1.0,
+    "minimum": 0.05,
+    "title": "Hold",
+    "type": "number"
+   },
+   "groups": {
+    "default": "Alternate",
+    "description": "Alternate (every other zone is lit while the others are dark, then the other way round) or Together (all at once)",
+    "enum": [
+     "Alternate",
+     "Together"
+    ],
+    "title": "Groups",
+    "type": "string"
+   }
+  },
+  "type": "object"
+ },
+ "ledfx.effects.room_subdivide:room_subdivide": {
+  "additionalProperties": true,
+  "properties": {
+   "blur": {
+    "default": 0.0,
+    "description": "Amount to blur the effect",
+    "maximum": 10,
+    "minimum": 0.0,
+    "title": "Blur",
+    "type": "number"
+   },
+   "flip": {
+    "default": false,
+    "description": "Flip the effect",
+    "title": "Flip",
+    "type": "boolean"
+   },
+   "mirror": {
+    "default": false,
+    "description": "Mirror the effect",
+    "title": "Mirror",
+    "type": "boolean"
+   },
+   "brightness": {
+    "default": 1.0,
+    "description": "Brightness of strip",
+    "maximum": 1.0,
+    "minimum": 0.0,
+    "title": "Brightness",
+    "type": "number"
+   },
+   "background_color": {
+    "default": "#000000",
+    "description": "Apply a background color",
+    "format": "color",
+    "title": "Background Color",
+    "type": "string"
+   },
+   "background_brightness": {
+    "default": 1.0,
+    "description": "Brightness of the background color",
+    "maximum": 1.0,
+    "minimum": 0.0,
+    "title": "Background Brightness",
+    "type": "number"
+   },
+   "diag": {
+    "default": false,
+    "description": "Enable diagnostic logging",
+    "title": "Diag",
+    "type": "boolean"
+   },
+   "advanced": {
+    "anyOf": [
+     {
+      "type": "boolean"
+     },
+     {
+      "type": "null"
+     }
+    ],
+    "default": null,
+    "title": "Advanced",
+    "x-ledfx-legacy": {
+     "description": false
+    },
+    "x-ledfx-omit-default": true
+   },
+   "gradient": {
+    "default": "linear-gradient(90deg, rgb(255, 0, 0) 0%, rgb(255, 120, 0) 14%, rgb(255, 200, 0) 28%, rgb(0, 255, 0) 42%, rgb(0, 199, 140) 56%, rgb(0, 0, 255) 70%, rgb(128, 0, 128) 84%, rgb(255, 0, 178) 98%)",
+    "description": "Color gradient to display",
+    "format": "gradient",
+    "title": "Gradient",
+    "type": "string"
+   },
+   "gradient_roll": {
+    "default": 0,
+    "description": "Amount to shift the gradient",
+    "maximum": 10,
+    "minimum": 0,
+    "title": "Gradient Roll",
+    "type": "number"
+   },
+   "speed": {
+    "default": 1.0,
+    "description": "How fast the effect runs (1 is its own pace, 2 twice as fast, 0.5 half as fast)",
+    "maximum": 4.0,
+    "minimum": 0.2,
+    "title": "Speed",
+    "type": "number"
+   },
+   "flash_length": {
+    "default": 0.15,
+    "description": "How long each flash stays on, in seconds",
+    "maximum": 0.8,
+    "minimum": 0.03,
+    "title": "Flash Length",
+    "type": "number"
+   },
+   "fade": {
+    "default": 0.0,
+    "description": "0 cuts each flash dead, 1 lets it fade out smoothly",
+    "maximum": 1.0,
+    "minimum": 0.0,
+    "title": "Fade",
+    "type": "number"
+   },
+   "pause": {
+    "default": 0.05,
+    "description": "The dark pause a section keeps after a flash, in seconds",
+    "maximum": 0.4,
+    "minimum": 0.0,
+    "title": "Pause",
+    "type": "number"
+   },
+   "sensitivity": {
+    "default": 0.6,
+    "description": "How easily the music sets off a flash: low waits for a hard hit, high flashes on soft ones",
+    "maximum": 1.0,
+    "minimum": 0.0,
+    "title": "Sensitivity",
+    "type": "number"
+   },
+   "reacts_to": {
+    "default": "All",
+    "description": "Which part of the music sets off the flashes: Bass (the kick and the low notes), Mids, Highs, or All (the bass and the mids, the treble adding quick flashes of its own)",
+    "enum": [
+     "All",
+     "Bass",
+     "Mids",
+     "Highs"
+    ],
+    "title": "Reacts To",
+    "type": "string"
+   },
+   "layout": {
+    "default": "Across",
+    "description": "How the room is cut: Across (slices from the keyboard to the PC, the wall above the PC cut with it), Chain (along the chain of devices, the wall last), Devices (whole devices, never cut) or Mixed (each of these in turn, one every move)",
+    "enum": [
+     "Across",
+     "Chain",
+     "Devices",
+     "Mixed"
+    ],
+    "title": "Layout",
+    "type": "string"
+   },
+   "levels": {
+    "default": 4,
+    "description": "How many bars it takes to cut the room finer and finer before it starts again (1, 2, 4, 8... sections, a bar each)",
+    "maximum": 5,
+    "minimum": 2,
+    "title": "Levels",
+    "type": "integer"
+   }
+  },
+  "type": "object"
+ },
+ "ledfx.effects.room_swatches:room_swatches": {
+  "additionalProperties": true,
+  "properties": {
+   "blur": {
+    "default": 0.0,
+    "description": "Amount to blur the effect",
+    "maximum": 10,
+    "minimum": 0.0,
+    "title": "Blur",
+    "type": "number"
+   },
+   "flip": {
+    "default": false,
+    "description": "Flip the effect",
+    "title": "Flip",
+    "type": "boolean"
+   },
+   "mirror": {
+    "default": false,
+    "description": "Mirror the effect",
+    "title": "Mirror",
+    "type": "boolean"
+   },
+   "brightness": {
+    "default": 1.0,
+    "description": "Brightness of strip",
+    "maximum": 1.0,
+    "minimum": 0.0,
+    "title": "Brightness",
+    "type": "number"
+   },
+   "background_color": {
+    "default": "#000000",
+    "description": "Apply a background color",
+    "format": "color",
+    "title": "Background Color",
+    "type": "string"
+   },
+   "background_brightness": {
+    "default": 1.0,
+    "description": "Brightness of the background color",
+    "maximum": 1.0,
+    "minimum": 0.0,
+    "title": "Background Brightness",
+    "type": "number"
+   },
+   "diag": {
+    "default": false,
+    "description": "Enable diagnostic logging",
+    "title": "Diag",
+    "type": "boolean"
+   },
+   "advanced": {
+    "anyOf": [
+     {
+      "type": "boolean"
+     },
+     {
+      "type": "null"
+     }
+    ],
+    "default": null,
+    "title": "Advanced",
+    "x-ledfx-legacy": {
+     "description": false
+    },
+    "x-ledfx-omit-default": true
+   },
+   "gradient": {
+    "default": "linear-gradient(90deg, rgb(255, 0, 0) 0%, rgb(255, 120, 0) 14%, rgb(255, 200, 0) 28%, rgb(0, 255, 0) 42%, rgb(0, 199, 140) 56%, rgb(0, 0, 255) 70%, rgb(128, 0, 128) 84%, rgb(255, 0, 178) 98%)",
+    "description": "Color gradient to display",
+    "format": "gradient",
+    "title": "Gradient",
+    "type": "string"
+   },
+   "gradient_roll": {
+    "default": 0,
+    "description": "Amount to shift the gradient",
+    "maximum": 10,
+    "minimum": 0,
+    "title": "Gradient Roll",
+    "type": "number"
+   },
+   "speed": {
+    "default": 1.0,
+    "description": "How fast the effect runs (1 is its own pace, 2 twice as fast, 0.5 half as fast)",
+    "maximum": 4.0,
+    "minimum": 0.2,
+    "title": "Speed",
+    "type": "number"
+   },
+   "sensitivity": {
+    "default": 0.6,
+    "description": "How easily the music sets off a flash: low waits for a hard hit, high flashes on soft ones",
+    "maximum": 1.0,
+    "minimum": 0.0,
+    "title": "Sensitivity",
+    "type": "number"
+   },
+   "reacts_to": {
+    "default": "All",
+    "description": "Which part of the music sets off the flashes: Bass (the kick and the low notes), Mids, Highs, or All (the bass and the mids, the treble adding quick flashes of its own)",
+    "enum": [
+     "All",
+     "Bass",
+     "Mids",
+     "Highs"
+    ],
+    "title": "Reacts To",
+    "type": "string"
+   },
+   "layout": {
+    "default": "Across",
+    "description": "How the room is cut: Across (slices from the keyboard to the PC, the wall above the PC cut with it), Chain (along the chain of devices, the wall last), Devices (whole devices, never cut) or Mixed (each of these in turn, one every move)",
+    "enum": [
+     "Across",
+     "Chain",
+     "Devices",
+     "Mixed"
+    ],
+    "title": "Layout",
+    "type": "string"
+   },
+   "sections": {
+    "default": 4,
+    "description": "How many sections the room is cut into",
+    "maximum": 12,
+    "minimum": 2,
+    "title": "Sections",
+    "type": "integer"
+   },
+   "move": {
+    "default": "Jump",
+    "description": "How the sections change place: Never, Jump (their edges jump to new places) or Slide (their edges glide there)",
+    "enum": [
+     "Never",
+     "Jump",
+     "Slide"
+    ],
+    "title": "Move",
+    "type": "string"
+   },
+   "move_every": {
+    "default": 2,
+    "description": "Bars of music between two moves of the sections",
+    "maximum": 16,
+    "minimum": 1,
+    "title": "Move Every",
+    "type": "integer"
+   },
+   "gap": {
+    "default": 0.12,
+    "description": "The dark line between neighbouring swatches, as a share of a swatch",
+    "maximum": 0.5,
+    "minimum": 0.0,
+    "title": "Gap",
+    "type": "number"
+   },
+   "swap": {
+    "default": 0.5,
+    "description": "The share of the swatches that change color on each hit",
+    "maximum": 1.0,
+    "minimum": 0.1,
+    "title": "Swap",
+    "type": "number"
+   },
+   "blink": {
+    "default": 0.06,
+    "description": "Seconds a swatch stays dark before it comes back in its new color",
+    "maximum": 0.3,
+    "minimum": 0.0,
+    "title": "Blink",
+    "type": "number"
    }
   },
   "type": "object"

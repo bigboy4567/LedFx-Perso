@@ -25,6 +25,13 @@ popd
 exit /b
 :after_admin
 
+rem Interface web : elle ne s'ouvre PAS toute seule au demarrage (http://localhost:%PORT% a
+rem ouvrir soi-meme). OPEN_BROWSER=1 pour qu'elle s'ouvre dans le navigateur a chaque lancement.
+rem (Lancer le script quand LedFx tourne deja ouvre l'interface : c'est ce qu'on lui demande.)
+set "OPEN_BROWSER=0"
+set "BROWSER_ARG=--no-browser"
+if "%OPEN_BROWSER%"=="1" set "BROWSER_ARG="
+
 rem Config de dev separee : ne touche jamais a %APPDATA%\.ledfx (LedFx 2.1.9)
 set "CONFIG_DIR=%~dp0dev_config"
 rem Les ports sont au-dessus de 15000 expres : la plage dynamique de Windows va de 1024
@@ -76,12 +83,13 @@ if defined LAN_IP echo   Phone  : https://%LAN_IP%:%PORT_S%/phone
 echo   Ctrl+C pour arreter
 echo(
 
-rem Sans argument : ouvre l'interface web. Avec arguments : ils vont a LedFx et ne l'ouvrent pas
+rem Avec OPEN_BROWSER=1 et sans argument : ouvre l'interface web. Avec arguments : ils vont a LedFx
+rem et il ne l'ouvre pas
 rem   ex. lancer_ledfx.bat -v          (logs detailles)
 rem       lancer_ledfx.bat --pause-all (demarre sans effets actifs)
 rem Le lanceur (tools\lancer.py) demarre la passerelle et LedFx dans cette fenetre,
 rem avec --offline : pas de rapports Sentry vers LedFx ni de verification de mise a jour
-".venv\Scripts\python.exe" tools\lancer.py --config "%CONFIG_DIR%" --port %PORT% --port-secure %PORT_S% %BRIDGE_ARGS% %*
+".venv\Scripts\python.exe" tools\lancer.py --config "%CONFIG_DIR%" --port %PORT% --port-secure %PORT_S% %BROWSER_ARG% %BRIDGE_ARGS% %*
 set "CODE=%ERRORLEVEL%"
 
 popd

@@ -2,26 +2,50 @@
 
 from __future__ import annotations
 
+import itertools
+
 import numpy as np
 import pytest
 from numpy.typing import NDArray
 
 from ledfx.effects import Effect
+from ledfx.effects.room_accordion import RoomAccordion
+from ledfx.effects.room_autopilot import RoomAutopilot
+from ledfx.effects.room_ballad import RoomBallad
+from ledfx.effects.room_beacons import RoomBeacons
 from ledfx.effects.room_beat_repeat import RoomBeatRepeat
 from ledfx.effects.room_bounce import RoomBounce
+from ledfx.effects.room_build_drop import RoomBuildDrop
+from ledfx.effects.room_cascade import RoomCascade
 from ledfx.effects.room_chromatic import RoomChromatic
+from ledfx.effects.room_cutouts import RoomCutouts
 from ledfx.effects.room_disco import RoomDisco
 from ledfx.effects.room_drop import BREAK, DROP, DROP_TIME, GROOVE, RoomDrop
+from ledfx.effects.room_duel import RoomDuel
+from ledfx.effects.room_fireflies import RoomFireflies
 from ledfx.effects.room_fuse import RoomFuse
 from ledfx.effects.room_glitch import RoomGlitch
 from ledfx.effects.room_lasers import RoomLasers
+from ledfx.effects.room_level_blocks import RoomLevelBlocks
 from ledfx.effects.room_loading import RoomLoading
 from ledfx.effects.room_marquee import RoomMarquee
 from ledfx.effects.room_meteors import RoomMeteors
+from ledfx.effects.room_mirror_sections import RoomMirrorSections
 from ledfx.effects.room_mosaic import RoomMosaic
+from ledfx.effects.room_packets import RoomPackets
+from ledfx.effects.room_panels import RoomPanels
+from ledfx.effects.room_pointer import RoomPointer
+from ledfx.effects.room_race import RoomRace
 from ledfx.effects.room_sections import RoomSections
 from ledfx.effects.room_sequencer import RoomSequencer
+from ledfx.effects.room_shards import RoomShards
 from ledfx.effects.room_shuffle import RoomShuffle
+from ledfx.effects.room_solar_system import RoomSolarSystem
+from ledfx.effects.room_spectrum_blocks import RoomSpectrumBlocks
+from ledfx.effects.room_staircase import RoomStaircase
+from ledfx.effects.room_strobe_zones import RoomStrobeZones
+from ledfx.effects.room_subdivide import RoomSubdivide
+from ledfx.effects.room_swatches import RoomSwatches
 from ledfx.effects.room_tunnel import RoomTunnel
 from ledfx.effects.utils.corsair import WALL_LEDS, desk_layout, room_layout
 from ledfx.effects.utils.room import ROOM_CATEGORY, RoomEffect
@@ -57,11 +81,55 @@ ROOM_EFFECTS: list[type[RoomEffect]] = [
     RoomMeteors,
     RoomSequencer,
     RoomSections,
+    RoomStrobeZones,
+    RoomPanels,
+    RoomCascade,
+    RoomMirrorSections,
+    RoomSpectrumBlocks,
+    RoomSwatches,
+    RoomDuel,
+    RoomAccordion,
+    RoomStaircase,
+    RoomShards,
+    RoomCutouts,
+    RoomLevelBlocks,
+    RoomSubdivide,
+    RoomBeacons,
+    RoomPointer,
     RoomTunnel,
     RoomDisco,
     RoomBounce,
     RoomGlitch,
+    RoomBuildDrop,
+    RoomAutopilot,
+    RoomFireflies,
+    RoomRace,
+    RoomPackets,
+    RoomSolarSystem,
+    RoomBallad,
 ]
+
+# Sharp flashes in a dark room: dark and still between them, and a still picture while one holds
+FLASHES = {
+    RoomSections,
+    RoomStrobeZones,
+    RoomPanels,
+    RoomCascade,
+    RoomMirrorSections,
+    RoomSpectrumBlocks,
+    RoomDuel,
+    RoomAccordion,
+    RoomShards,
+    RoomSubdivide,
+    RoomBeacons,
+    RoomPointer,
+    RoomLevelBlocks,
+    RoomCutouts,
+}
+# A meter that goes up and down in steps with the music
+STEPS = {RoomLevelBlocks}
+# What takes a whole bar of music to light up
+BARS = {RoomStaircase}
 
 BASS = FakeAudio(lows=1.0, mids=0.0, highs=0.0)
 TREBLE = FakeAudio(lows=0.0, mids=0.0, highs=1.0)
@@ -260,8 +328,8 @@ def test_the_room_effects_have_their_own_category() -> None:
         for cls in Effect.registry().values()
         if getattr(cls, "CATEGORY", None) == ROOM_CATEGORY
     } == set(ROOM_EFFECTS)
-    assert len(ROOM_EFFECTS) == 16
-    assert len({cls.NAME for cls in ROOM_EFFECTS}) == 16
+    assert len(ROOM_EFFECTS) == 38
+    assert len({cls.NAME for cls in ROOM_EFFECTS}) == 38
     for cls in ROOM_EFFECTS:
         assert cls.NAME.startswith("Room "), cls.NAME
         assert is_room_effect(cls), cls.NAME
@@ -274,7 +342,7 @@ def test_renders_valid_frames_with_every_option(
 ) -> None:
     configs: list[dict[str, str]] = [{}]
     configs += [{name: value} for name, value in literal_options(cls)]
-    frames = 90 if count < 1000 else 20
+    frames = 150 if cls in BARS else 90 if count < 1000 else 20
     for config in configs:
         effect = make(cls, count, **config)
         lit = False
@@ -309,10 +377,14 @@ def test_every_room_effect_is_lit_animated_and_follows_the_music(
     assert 4 < played.mean() < 200
     motion = np.abs(np.diff(played, axis=0)).mean(axis=(1, 2))
     assert motion.mean() > 0.3, "hardly moves"
-    assert (motion > 0.05).mean() > 0.6, "stands still too often"
+    # (what is dark between its flashes, and holds each one, stands still much of the time)
+    still = 0.01 if cls in STEPS else 0.15 if cls in FLASHES else 0.6
+    assert (motion > 0.05).mean() > still, "stands still too often"
     # The music changes what it shows
     _, quiet = play(cls, 4.0, SILENCE)
-    assert np.abs(played[-1] - quiet[-1]).mean() > 1, "ignores the music"
+    # (a room that is dark between flashes may be dark in the very last frame: look at all)
+    last = slice(None) if cls in FLASHES else -1
+    assert np.abs(played[last] - quiet[last]).mean() > 1, "ignores the music"
     # And the same music always gives the same show
     _, again = play(cls, 4.0)
     assert np.array_equal(played, again)
@@ -431,7 +503,8 @@ def test_the_beat_clock_keeps_the_pace_of_the_kicks_whatever_tempo_is_estimated(
 
 # Room Sections
 
-SECTIONS_QUIET = {"fluid_every": 0, "flow": 0.0}
+# The sections where they begin, and nothing flowing behind them
+SECTIONS_QUIET = {"move": "Never", "fluid_every": 0, "flow": 0.0}
 
 
 def lit_sections(pixels: np.ndarray, effect: RoomSections) -> list[float]:
@@ -451,7 +524,7 @@ def sections_effect(**config: object) -> RoomSections:
 
 @pytest.mark.parametrize("layout", ["Across", "Chain", "Devices"])
 def test_the_room_is_cut_into_sections_the_way_it_is_asked(layout: str) -> None:
-    effect = make(RoomSections, COUNT, sections=5, layout=layout)
+    effect = make(RoomSections, COUNT, sections=5, layout=layout, move="Never")
     frame(effect, SILENCE)
     section = effect._section
     assert 0 <= section.min() and section.max() <= 4
@@ -548,7 +621,8 @@ def test_the_treble_sets_off_a_short_flash_of_a_contrasting_color() -> None:
     effect = make(RoomSections, COUNT, **SECTIONS_QUIET)
     strike(effect, HIGH)
     flashing = effect._age < 0.02
-    assert flashing.sum() == 1
+    # One section, whole
+    assert flashing.any() and len(np.unique(effect._section[flashing])) == 1
     # Short, and the main flashes (the bass) are not: they have the whole length
     assert effect._length[flashing][0] == pytest.approx(0.15 * 0.45)
     assert effect._turn == 0
@@ -558,9 +632,68 @@ def test_the_treble_sets_off_a_short_flash_of_a_contrasting_color() -> None:
     assert bass._turn == 1
 
 
+def flash_starts(reacts_to: str, audio: FakeAudio, between: FakeAudio = SILENCE) -> int:
+    """How many frames a flash is just beginning in, over music struck four times a second
+    with `between` going on in the gaps."""
+    effect = make(RoomSections, COUNT, reacts_to=reacts_to, **SECTIONS_QUIET)
+    # The music has been going for a moment: what is steady is not a hit
+    for _ in range(60):
+        frame(effect, between)
+    starts = 0
+    for index in range(4 * FPS):
+        frame(effect, audio if index % 15 < 6 else between)
+        starts += bool(effect._age.min() < 1.2 / FPS)
+    return starts
+
+
+@pytest.mark.parametrize("reacts_to", ["Bass", "Mids", "Highs"])
+def test_the_flashes_react_only_to_the_part_of_the_music_asked_for(
+    reacts_to: str,
+) -> None:
+    asked = ["Bass", "Mids", "Highs"].index(reacts_to)
+    for heard in (LOW, MID, HIGH):
+        starts = flash_starts(reacts_to, band_only(heard))
+        if heard == asked:
+            assert starts >= 6, f"{reacts_to} does not react to {BAND_NAMES[heard]}"
+        else:
+            assert starts == 0, f"{reacts_to} reacts to {BAND_NAMES[heard]}"
+
+
+def test_all_reacts_to_the_bass_the_mids_and_the_treble() -> None:
+    for heard in (LOW, MID, HIGH):
+        assert flash_starts("All", band_only(heard)) >= 6, BAND_NAMES[heard]
+
+
+def test_a_kick_sets_off_the_bass_and_all_but_not_the_mids_or_the_highs() -> None:
+    # Mids and treble go on steadily, loud enough to count, and only the kick strikes
+    steady = FakeAudio(lows=0.3, mids=0.5, highs=0.5)
+    kick = FakeAudio(beat=True, lows=1.0, mids=0.5, highs=0.5)
+    assert flash_starts("Bass", kick, steady) >= 6
+    assert flash_starts("All", kick, steady) >= 6
+    assert flash_starts("Mids", kick, steady) == 0
+    assert flash_starts("Highs", kick, steady) == 0
+
+
+@pytest.mark.parametrize("reacts_to", ["Bass", "Mids", "Highs"])
+def test_one_band_flashes_whole_sections_and_never_the_quick_sparks_of_all(
+    reacts_to: str,
+) -> None:
+    def lengths(reacts_to: str) -> set[float]:
+        effect = make(RoomSections, COUNT, reacts_to=reacts_to, **SECTIONS_QUIET)
+        for _ in range(20):
+            frame(effect, SILENCE)
+        # Every band is struck at once
+        frame(effect, FakeAudio(beat=True, lows=1.0, mids=1.0, highs=1.0))
+        return {round(float(v), 4) for v in effect._length[effect._age < 0.02]}
+
+    assert lengths(reacts_to) == {0.15}
+    # All flashes the same whole sections
+    assert 0.15 in lengths("All")
+
+
 def test_a_flowing_phase_takes_the_flashes_place_every_few_bars() -> None:
     def fluid(every: int, beats: int) -> tuple[float, int]:
-        effect = make(RoomSections, COUNT, fluid_every=every, flow=0.0)
+        effect = make(RoomSections, COUNT, fluid_every=every, flow=0.0, move="Never")
         for _ in range(60):
             frame(effect, PLAYING)
         for index in range(beats * 30):
@@ -615,10 +748,471 @@ def test_devices_flash_whole_but_across_cuts_through_them() -> None:
     assert spread("Across") > 100
 
 
+def test_nothing_is_lit_between_the_flashes() -> None:
+    # By default: no ghost of the sections, no gradient flowing behind them
+    config = RoomSections.config_model().model_validate({})
+    assert config.flow == 0.0 and config.fluid_every == 0
+    effect = unglowed(make(RoomSections, COUNT))
+    run(effect, 1.0, PLAYING)
+    frame(effect, BEAT)
+    # Once the flashes are over the room is dark, not dim
+    pixels = run(effect, 0.6, PLAYING)
+    assert pixels.max() == 0
+    # And while one section flashes the others are as dark
+    flash = frame(effect, BEAT)
+    assert (flash.max(axis=1) == 0).sum() > 0.3 * COUNT
+
+
+def edges_over(effect: RoomSections, bars: int, move_every: int) -> list[np.ndarray]:
+    """The section of each LED at the end of each bar, the music going with a kick a beat."""
+    frame(effect, SILENCE)
+    seen = []
+    for beat in range(bars * 4):
+        for index in range(30):
+            frame(effect, BEAT if index == 0 else PLAYING)
+        if beat % 4 == 3:
+            seen.append(effect._section.copy())
+    return seen
+
+
+def test_the_sections_keep_their_places_when_told_not_to_move() -> None:
+    effect = make(RoomSections, COUNT, move="Never", move_every=1)
+    seen = edges_over(effect, 6, 1)
+    assert all(np.array_equal(seen[0], other) for other in seen)
+
+
+def test_the_sections_jump_to_new_places_every_few_bars() -> None:
+    effect = make(RoomSections, COUNT, move="Jump", move_every=2)
+    seen = edges_over(effect, 8, 2)
+    # They stay put for the bars between two moves and change at each move
+    assert np.array_equal(seen[0], seen[1])
+    assert np.array_equal(seen[2], seen[3])
+    assert not np.array_equal(seen[1], seen[2])
+    assert not np.array_equal(seen[3], seen[4])
+    # Every move cuts the room into the same number of sections, of different widths
+    for section in seen:
+        assert section.min() >= 0 and section.max() <= 3
+    widths = {tuple(np.bincount(section, minlength=4)) for section in seen}
+    assert len(widths) > 1
+
+
+def test_the_sections_slide_to_their_new_places_instead_of_jumping() -> None:
+    effect = make(RoomSections, COUNT, move="Slide", move_every=2)
+    frame(effect, SILENCE)
+    sections = [frame_sections(effect, index) for index in range(16 * 30)]
+    steps = [int((a != b).sum()) for a, b in itertools.pairwise(sections)]
+    # Never more than a small share of the LEDs change section in a frame ...
+    assert max(steps) < 0.15 * COUNT
+    # ... and over the time the sections have moved
+    assert not np.array_equal(sections[0], sections[-1])
+    assert sum(steps) > 0.05 * COUNT
+
+
+def frame_sections(effect: RoomSections, index: int) -> np.ndarray:
+    frame(effect, BEAT if index % 30 == 0 else PLAYING)
+    return effect._section.copy()
+
+
+def test_a_flash_stays_where_it_began_when_the_sections_move() -> None:
+    effect = sections_effect(move="Jump", move_every=1, flash_length=0.8)
+    first = frame(effect, BEAT)
+    lit = first.max(axis=1) > 150
+    assert 0 < lit.sum() < COUNT
+    placed = effect._section.copy()
+    # A bar goes by: the sections jump to new places while the flash holds
+    effect.cycle += 4.0
+    for _ in range(12):
+        pixels = frame(effect, PLAYING)
+        # The LEDs it lit stay lit, and no others take over
+        assert (pixels.max(axis=1)[lit] > 150).all()
+        assert (pixels.max(axis=1)[~lit] == 0).all()
+    assert not np.array_equal(effect._section, placed)
+
+
+def test_the_mixed_layout_changes_the_direction_of_the_cut_at_each_move() -> None:
+    effect = make(
+        RoomSections, COUNT, layout="Mixed", move="Never", move_every=1, sections=4
+    )
+    seen = edges_over(effect, 3, 1)
+    across = np.argsort(effect.x, kind="stable")
+    along = np.argsort(effect.path, kind="stable")
+    # The first cut is across the room, the next along the chain of devices
+    assert (np.diff(seen[0][across]) >= 0).all()
+    assert (np.diff(seen[1][along]) >= 0).all()
+    assert not (np.diff(seen[1][across]) >= 0).all()
+    # Then by devices: each is whole
+    for device in range(6):
+        assert len(np.unique(seen[2][STAGE == device])) == 1
+
+
+# The variants of Room Sections
+
+
+def fixed(cls: type[RoomEffect], **config: object) -> RoomEffect:
+    """The effect on plain white with its sections where they begin, the music going."""
+    if "move" in cls.config_model().model_fields:
+        config = {"move": "Never", **config}
+    effect = unglowed(plain(make(cls, COUNT, **config)))
+    run(effect, 2.0, PLAYING)
+    return effect
+
+
+def per_section(effect: RoomEffect, pixels: np.ndarray) -> list[float]:
+    return [
+        float(pixels[effect._section == s].max(axis=1).mean())
+        for s in range(effect._count)
+    ]
+
+
+def test_the_strobe_zones_blink_in_opposite_phase_while_the_music_is_struck() -> None:
+    effect = fixed(RoomStrobeZones, sections=4, groups="Alternate", hold=0.4)
+    frames = [
+        per_section(effect, frame(effect, BEAT if i == 0 else PLAYING))
+        for i in range(20)
+    ]
+    even = np.array([f[0] + f[2] for f in frames])
+    odd = np.array([f[1] + f[3] for f in frames])
+    # Every other zone is lit while the others are dark, and then the other way round
+    assert not ((even > 150) & (odd > 150)).any()
+    assert (even > 150).any() and (odd > 150).any()
+    # All the zones at once when they are told to blink together
+    together = fixed(RoomStrobeZones, sections=4, groups="Together", hold=0.4)
+    rows = [
+        per_section(together, frame(together, BEAT if i == 0 else PLAYING))
+        for i in range(20)
+    ]
+    assert all(np.ptp(row) < 1 for row in rows)
+    # The strobing stops a moment after the last hit
+    for _ in range(40):
+        last = frame(effect, PLAYING)
+    assert last.max() == 0
+
+
+def test_the_panels_are_cells_of_the_sections_and_the_rows_of_the_room() -> None:
+    effect = fixed(RoomPanels, sections=4, rows=3, density=1.0)
+    everything = frame(effect, BEAT)
+    assert (everything.max(axis=1) > 150).all()
+    # A share of the panels flash, and each is lit whole
+    effect = fixed(RoomPanels, sections=4, rows=3, density=0.4)
+    pixels = frame(effect, BEAT)
+    lit = pixels.max(axis=1) > 150
+    assert 0 < lit.sum() < COUNT
+    row = np.minimum((effect._places["Up"] * 3).astype(int), 2)
+    cell = effect._section * 3 + row
+    for panel in np.unique(cell):
+        assert len(np.unique(lit[cell == panel])) == 1, panel
+
+
+@pytest.mark.parametrize(
+    ("way", "order"),
+    [("Forward", [0, 1, 2, 3]), ("Backward", [3, 2, 1, 0]), ("Outward", [1, 2, 0, 3])],
+)
+def test_the_cascade_runs_through_the_sections_one_after_another(
+    way: str, order: list[int]
+) -> None:
+    effect = fixed(RoomCascade, sections=4, way=way, delay=0.1, flash_length=0.8)
+    first = {}
+    for index in range(40):
+        for s, level in enumerate(
+            per_section(effect, frame(effect, BEAT if index == 0 else PLAYING))
+        ):
+            if level > 150:
+                first.setdefault(s, index)
+    ranked = sorted(first, key=lambda s: (first[s], s))
+    assert ranked == order
+    # A tenth of a second between the steps
+    steps = sorted(set(first.values()))
+    assert 5 <= steps[1] - steps[0] <= 7
+
+
+def test_the_cascade_alternates_its_direction_hit_after_hit() -> None:
+    effect = fixed(
+        RoomCascade, sections=4, way="Alternate", delay=0.1, flash_length=0.3
+    )
+
+    def starts() -> dict[int, int]:
+        first = {}
+        run(effect, 0.8, PLAYING)
+        for index in range(30):
+            for s, level in enumerate(
+                per_section(effect, frame(effect, BEAT if index == 0 else PLAYING))
+            ):
+                if level > 150:
+                    first.setdefault(s, index)
+        return first
+
+    one, other = starts(), starts()
+    assert (one[0] < one[3]) != (other[0] < other[3])
+
+
+def test_the_mirror_flashes_pairs_of_sections_the_same_distance_from_the_middle() -> (
+    None
+):
+    effect = fixed(RoomMirrorSections, sections=6, way="Out", move="Never")
+    effect = unglowed(
+        make(RoomMirrorSections, COUNT, sections=6, way="Out", move="Never")
+    )
+    run(effect, 2.0, PLAYING)
+    seen = []
+    for _ in range(4):
+        pixels = frame(effect, BEAT)
+        lit = [s for s, level in enumerate(per_section(effect, pixels)) if level > 100]
+        colors = [pixels[effect._section == s].mean(axis=0) for s in lit]
+        seen.append((lit, colors))
+        run(effect, 0.5, PLAYING)
+    # From the middle outwards, over and over, each pair together and in one color
+    cycle = [[2, 3], [1, 4], [0, 5]]
+    first = cycle.index(seen[0][0])
+    assert [lit for lit, _ in seen] == [cycle[(first + k) % 3] for k in range(4)]
+    for _, colors in seen:
+        assert np.allclose(colors[0], colors[1])
+
+
+@pytest.mark.parametrize(("band", "lit_side"), [(0, "first"), (2, "last")])
+def test_the_spectrum_blocks_light_where_their_part_of_the_spectrum_is(
+    band: int, lit_side: str
+) -> None:
+    effect = unglowed(plain(make(RoomSpectrumBlocks, COUNT, sections=8, move="Never")))
+    pixels = run(effect, 1.0, band_only(band))
+    levels = per_section(effect, pixels)
+    low, high = np.mean(levels[:2]), np.mean(levels[-2:])
+    if lit_side == "first":
+        assert low > 150 and high < 20
+    else:
+        assert high > 150 and low < 20
+
+
+def test_the_spectrum_threshold_decides_how_loud_a_part_must_be() -> None:
+    def lit(threshold: float) -> int:
+        effect = unglowed(
+            plain(
+                make(
+                    RoomSpectrumBlocks,
+                    COUNT,
+                    sections=8,
+                    move="Never",
+                    threshold=threshold,
+                )
+            )
+        )
+        # Every band has been at its loudest, then the bass stays there and the others fall
+        run(effect, 1.0, FakeAudio(lows=1.0, mids=1.0, highs=1.0))
+        pixels = run(effect, 0.5, FakeAudio(lows=1.0, mids=0.6, highs=0.2))
+        return sum(level > 100 for level in per_section(effect, pixels))
+
+    assert lit(0.2) > lit(0.5) > lit(0.8)
+
+
+def test_the_swatches_show_the_dark_lines_between_them_and_change_color_on_a_hit() -> (
+    None
+):
+    def dark(gap: float) -> int:
+        effect = unglowed(make(RoomSwatches, COUNT, sections=4, move="Never", gap=gap))
+        pixels = run(effect, 1.0, PLAYING)
+        return int((pixels.max(axis=1) == 0).sum())
+
+    assert dark(0.0) == 0
+    assert dark(0.4) > 0.03 * COUNT
+    effect = unglowed(
+        make(
+            RoomSwatches, COUNT, sections=4, move="Never", gap=0.0, blink=0.1, swap=1.0
+        )
+    )
+    run(effect, 1.0, PLAYING)
+    before = [effect._shown[s].copy() for s in range(4)]
+    dark_now = frame(effect, BEAT)
+    # Every swatch goes dark for an instant ...
+    assert dark_now.max() == 0
+    run(effect, 0.3, PLAYING)
+    # ... and comes back in a new color
+    assert all(not np.allclose(before[s], effect._shown[s]) for s in range(4))
+
+
+def test_the_duel_sets_the_bass_against_the_mids_and_the_treble() -> None:
+    effect = unglowed(
+        plain(make(RoomDuel, COUNT, sections=4, teams="Halves", move="Never"))
+    )
+    run(effect, 1.0, PLAYING)
+    bass = per_section(
+        effect, frame(effect, FakeAudio(beat=True, lows=1.0, mids=0.5, highs=0.5))
+    )
+    assert bass[0] > 150 and bass[1] > 150 and bass[2] < 20 and bass[3] < 20
+    # Then the music goes quiet and the treble strikes alone
+    run(effect, 0.5, SILENCE)
+    treble = per_section(
+        effect, frame(effect, FakeAudio(lows=0.0, mids=0.5, highs=1.0))
+    )
+    assert treble[2] > 150 and treble[3] > 150 and treble[0] < 20 and treble[1] < 20
+    # Every other section for a team when they are interleaved
+    woven = unglowed(
+        plain(make(RoomDuel, COUNT, sections=4, teams="Interleaved", move="Never"))
+    )
+    run(woven, 1.0, PLAYING)
+    levels = per_section(
+        woven, frame(woven, FakeAudio(beat=True, lows=1.0, mids=0.5, highs=0.5))
+    )
+    assert [level > 150 for level in levels] == [True, False, True, False]
+
+
+def test_the_accordion_swings_its_edges_and_flashes_the_wide_sections() -> None:
+    effect = unglowed(plain(make(RoomAccordion, COUNT, sections=4, swing=0.8)))
+    run(effect, 2.0, PLAYING)
+
+    def widths(cycle: float) -> np.ndarray:
+        effect.cycle = cycle
+        edges = effect.edges_now(4, 0)
+        return np.diff(np.concatenate(([0.0], edges, [1.0])))
+
+    # The edges swing every beat: the even sections wide, then the odd ones
+    one, next_beat = widths(8.0), widths(9.0)
+    assert one[0] > one[1] and one[2] > one[3]
+    assert next_beat[1] > next_beat[0] and next_beat[3] > next_beat[2]
+    # The wide ones flash on a hit
+    effect.cycle = 8.0
+    levels = per_section(effect, frame(effect, BEAT))
+    assert levels[0] > 150 and levels[2] > 150 and levels[1] < 20 and levels[3] < 20
+
+
+def test_the_staircase_climbs_a_step_a_beat_and_starts_again_each_bar() -> None:
+    effect = fixed(RoomStaircase, sections=4)
+    counts = []
+    for beat in range(8):
+        effect.cycle = beat + 0.5
+        counts.append(
+            sum(level > 100 for level in per_section(effect, frame(effect, PLAYING)))
+        )
+    assert counts == [1, 2, 3, 4, 1, 2, 3, 4]
+    # From the other end when it is told to climb down
+    down = fixed(RoomStaircase, sections=4, climb="Down")
+    down.cycle = 0.5
+    levels = per_section(down, frame(down, PLAYING))
+    assert [level > 100 for level in levels] == [False, False, False, True]
+
+
+def test_the_shards_are_narrow_slivers_at_places_of_their_own() -> None:
+    def lit(**config: object) -> np.ndarray:
+        effect = fixed(RoomShards, **config)
+        return frame(effect, BEAT).max(axis=1) > 150
+
+    narrow, wide = lit(shards=3, width=0.04), lit(shards=3, width=0.3)
+    assert 0 < narrow.sum() < 0.3 * COUNT
+    assert wide.sum() > narrow.sum()
+    # More shards light more of the room
+    assert lit(shards=10, width=0.1).sum() > lit(shards=1, width=0.1).sum()
+    # And not the same places every time
+    effect = fixed(RoomShards, shards=2, width=0.05)
+    first = frame(effect, BEAT).max(axis=1) > 150
+    run(effect, 0.5, PLAYING)
+    assert not np.array_equal(first, frame(effect, BEAT).max(axis=1) > 150)
+
+
+def test_the_cutouts_are_dark_blocks_in_a_lit_room() -> None:
+    effect = unglowed(
+        plain(make(RoomCutouts, COUNT, sections=4, move="Never", lit=0.8))
+    )
+    quiet = run(effect, 1.0, PLAYING)
+    assert (quiet.max(axis=1) > 100).all()
+    cut = frame(effect, BEAT)
+    levels = per_section(effect, cut)
+    # Every other section is cut out, black against the lit rest
+    assert sorted(level < 5 for level in levels) == [False, False, True, True]
+    run(effect, 0.5, PLAYING)
+    assert (frame(effect, PLAYING).max(axis=1) > 100).all()
+    # The room is as bright as it is told to be
+    dim = unglowed(plain(make(RoomCutouts, COUNT, sections=4, move="Never", lit=0.3)))
+    assert run(dim, 1.0, PLAYING).mean() < 0.6 * quiet.mean()
+
+
+def test_the_level_blocks_grow_with_the_volume_and_fall_a_step_at_a_time() -> None:
+    effect = unglowed(
+        plain(make(RoomLevelBlocks, COUNT, sections=8, move="Never", fall=0.2))
+    )
+    loud = run(effect, 1.0, band_only(LOW, 1.0))
+    full = sum(level > 100 for level in per_section(effect, loud))
+    # Quieter: it comes down one step every fall, not at once
+    steps = []
+    for _ in range(40):
+        pixels = frame(effect, band_only(LOW, 0.05))
+        steps.append(sum(level > 100 for level in per_section(effect, pixels)))
+    assert full >= 7 and steps[-1] < full
+    drops = np.diff(steps)
+    assert (drops <= 0).all() and (drops >= -1).all() and (drops == -1).sum() >= 2
+    # ... a step every 0.2 s: twelve frames apart
+    assert (np.diff(np.flatnonzero(drops == -1)) >= 11).all()
+    # It grows from the middle when it is told to: the middle ones are the last to go
+    middle = unglowed(
+        plain(
+            make(
+                RoomLevelBlocks,
+                COUNT,
+                sections=8,
+                move="Never",
+                grow="Center",
+                fall=0.03,
+            )
+        )
+    )
+    run(middle, 1.0, band_only(LOW, 1.0))
+    levels = per_section(middle, run(middle, 0.5, band_only(LOW, 0.4)))
+    lit = [level > 100 for level in levels]
+    assert 0 < sum(lit) < 8 and lit[3] and lit[4] and not lit[0] and not lit[7]
+
+
+def test_the_subdivide_halves_the_sections_every_bar() -> None:
+    effect = unglowed(plain(make(RoomSubdivide, COUNT, levels=4)))
+    run(effect, 1.0, PLAYING)
+    counts, lit_shares = [], []
+    for bar in range(5):
+        effect.cycle = bar * 4 + 0.5
+        pixels = frame(effect, BEAT)
+        counts.append(effect._count)
+        lit_shares.append(float((pixels.max(axis=1) > 150).mean()))
+        run(effect, 0.5, PLAYING)
+    assert counts == [1, 2, 4, 8, 1]
+    # Whole at the start, then cut finer and finer
+    assert lit_shares[0] == 1.0 and 0.3 < lit_shares[1] < 0.7
+
+
+def test_the_beacons_blink_one_set_a_few_times_and_then_the_other() -> None:
+    effect = fixed(RoomBeacons, sections=4, blinks=2, flash_length=0.15, pause=0.05)
+    first, second = [], []
+    for index in range(70):
+        levels = per_section(effect, frame(effect, BEAT if index == 0 else PLAYING))
+        first.append(levels[0] > 100 or levels[2] > 100)
+        second.append(levels[1] > 100 or levels[3] > 100)
+    first, second = np.array(first), np.array(second)
+    blinks_a = int((np.diff(first.astype(int)) == 1).sum() + first[0])
+    blinks_b = int((np.diff(second.astype(int)) == 1).sum() + second[0])
+    assert (blinks_a, blinks_b) == (2, 2)
+    # The first set is done before the second begins
+    assert np.flatnonzero(first).max() < np.flatnonzero(second).min()
+
+
+def test_the_pointer_sits_where_the_weight_of_the_music_is() -> None:
+    def where(effect: RoomEffect, audio: FakeAudio) -> list[int]:
+        pixels = run(effect, 2.0, audio)
+        return [s for s, level in enumerate(per_section(effect, pixels)) if level > 100]
+
+    effect = fixed(RoomPointer, sections=8)
+    # Every band has been at its loudest; then the bass alone, or the treble alone
+    assert where(effect, band_only(LOW)) == [0]
+    assert where(effect, band_only(HIGH)) == [7]
+    # It lights as many neighbours as it is told to
+    wide = fixed(RoomPointer, sections=8, spread=3)
+    assert len(where(wide, band_only(HIGH))) == 3
+
+
 # The speed setting
 
 # What moves with the music more than with time: the picture changes on the hits
-AUDIO_DRIVEN = {RoomDrop, RoomMosaic, RoomMeteors, RoomGlitch}
+AUDIO_DRIVEN = {RoomDrop, RoomMosaic, RoomMeteors, RoomGlitch, RoomSpectrumBlocks}
+# ... and one whose strobe is already faster than the frames at a high speed
+AUDIO_DRIVEN |= {RoomStrobeZones}
+# ... and one whose motion is mostly the changes between the effects it plays, which come with
+# the song (it hands its speed to each of them: see its own tests)
+AUDIO_DRIVEN |= {RoomAutopilot}
+# ... and one that moves with the phases of the song, a drop, a build-up (see its own tests)
+AUDIO_DRIVEN |= {RoomBuildDrop}
 
 
 @pytest.mark.parametrize("cls", ROOM_EFFECTS, ids=lambda cls: cls.__name__)

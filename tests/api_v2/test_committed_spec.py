@@ -51,8 +51,9 @@ def test_committed_spec_is_current() -> None:
 # with the 23 Room effects (3.79 MB measured), then to 4.6 MB with 20 more (4.02 MB
 # measured), and back to 3.7 MB once 48 Room effects were removed (3.69 MB measured),
 # then to 4.1 MB with the three gradient settings added to the 100 effects with no
-# gradient of their own, and the speed of the Room effects (4.01 MB measured).
-SPEC_BUDGET_BYTES = 4_100_000
+# gradient of their own, and the speed of the Room effects (4.01 MB measured), then to
+# 4.6 MB with the 15 variants of Room Sections (4.33 MB measured).
+SPEC_BUDGET_BYTES = 4_600_000
 
 
 def test_committed_spec_size_within_budget() -> None:
