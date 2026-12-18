@@ -42,7 +42,6 @@ After moving logic into a manager, regenerate it:
 
 import ast
 import functools
-import json
 from collections import Counter
 from collections.abc import Callable
 from pathlib import Path
@@ -53,7 +52,6 @@ ROOT = Path(__file__).resolve().parents[1]
 SRC_DIR = ROOT / "ledfx"
 API_PREFIX = "ledfx/api/"
 ALLOWLIST = Path(__file__).with_name("config_boundary_allowlist.txt")
-PYREFLY_BASELINE = ROOT / "tools" / "pyrefly_errors.json"
 V2_PREFIX = "ledfx/api/v2/"
 CORE_NAMES = frozenset({"ledfx", "_ledfx", "core", "_core"})
 MUTATORS = frozenset(
@@ -414,12 +412,6 @@ def test_allowlist_is_not_stale() -> None:
 
 def test_v2_is_never_allowlisted() -> None:
     assert [k for k in load_allowlist() if k.startswith(V2_PREFIX)] == []
-
-
-def test_v2_has_no_pyrefly_baseline_entries() -> None:
-    """Code under ledfx/api/v2/ is strict-clean, never baselined."""
-    errors = json.loads(PYREFLY_BASELINE.read_text("utf-8"))["errors"]
-    assert [e["path"] for e in errors if e["path"].startswith(V2_PREFIX)] == []
 
 
 if __name__ == "__main__":

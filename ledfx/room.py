@@ -1,4 +1,5 @@
-"""The room: the desk's Corsair gear and the led du mur, run together by the Room effects.
+"""The room: the desk's Corsair gear, the led du mur and the strip under the bed, run together
+by the Room effects.
 
 A Room effect lights every device at once, so choosing one on any virtual made of room
 devices runs it on the room virtual instead (see Virtuals.set_effect), the one virtual
@@ -20,9 +21,14 @@ ROOM_ICON = "mdi:led-strip-variant"
 # keyboard, the mat and mouse, the fans, the pump, the RAM, then the led du mur above
 # the PC (see ledfx.effects.utils.corsair.RIGS)
 ROOM_DEVICES = ("clavier", "tapis-souris", "ventilos", "aio", "ram", "led-du-mur")
+# The strip under the bed ("Sous le lit") goes after them: it is part of the room when the
+# device exists, and the room is just the devices above when it does not
+ROOM_EXTRA_DEVICES = ("ruban",)
+# Every device that can be part of the room
+ROOM_MEMBERS = ROOM_DEVICES + ROOM_EXTRA_DEVICES
 
-# The Room effects this fork removed on 2026-11-26 (the last, ambilight, because it took too
-# much of the PC to watch the screen). A config that still names one has it
+# The Room effects this fork removed (on 2026-11-26, the last of them ambilight, because it
+# took too much of the PC to watch the screen; on 2026-12-06 the 27 the user did not want). A config that still names one has it
 # forgotten at start-up (see Virtuals.drop_retired_effects) instead of warning about it at
 # every start. An effect put back must come off this list, or it is forgotten again.
 RETIRED_ROOM_EFFECTS = frozenset(
@@ -33,7 +39,9 @@ RETIRED_ROOM_EFFECTS = frozenset(
         "neon_sign ocean orchestra pacman pendulum piano_roll pixelate plasma radar rain "
         "ripples roulette scanner scope shake slots snake sorting spectrogram "
         "spectrum_bars stack storm strobe_cascade strobe_lab target thermal triband wipes "
-        "ambilight"
+        "ambilight beacons ballad beat_repeat build_drop cascade chromatic cutouts disco drop "
+        "fuse glitch lasers level_blocks loading marquee meteors packets race sequencer shuffle "
+        "solar_system spectrum_blocks staircase strobe_zones swatches tunnel autopilot"
     ).split()
 )
 

@@ -1,6 +1,5 @@
 """Config directory and file locations, logging setup and core constants."""
 
-import datetime
 import logging
 import os
 import sys
@@ -58,20 +57,6 @@ def get_default_config_directory() -> str:
 
     base_dir = os.getenv("APPDATA") if os.name == "nt" else os.path.expanduser("~")
     return os.path.join(base_dir, CONFIG_DIRECTORY)
-
-
-def get_profile_dump_location(config_dir: str) -> str:
-    """
-    Returns the location for dumping the profile.
-
-    Args:
-        config_dir (str): The directory where the profile dump will be stored.
-
-    Returns:
-        str: The complete path for dumping the profile.
-    """
-    date_time = datetime.datetime.now().astimezone().strftime("%d-%m-%y_%H-%M-%S")
-    return os.path.join(config_dir, f"LedFx_{date_time}.profile")
 
 
 def get_log_file_location(config_dir: str) -> str:

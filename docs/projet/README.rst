@@ -70,8 +70,17 @@ Ajouts par rapport à l'original :
   autant que le bureau entier : ce cas n'est pas reconnu. Tout autre ruban est traité comme
   un mur seul par les effets Room.
 
+  Le **ruban sous le lit** (122 LED, appareil ``ruban`` en DDP, « Sous le lit »,
+  ``BED_LEDS``) fait aussi partie de la pièce : c'est le dernier appareil de la chaîne
+  (virtuel de **534 LED**, ``ROOM_EXTRA_DEVICES`` dans ``ledfx/room.py``), placé à
+  gauche du PC, plus bas que tout le reste (``DESK_SPANS["bed"]``, ``BED_HEIGHT``), et il suit
+  les basses comme le mur. Il est facultatif : sans l'appareil ``ruban``, la pièce reste
+  celle de 412 LED. Au démarrage, le virtuel de la pièce créé avant lui le prend en
+  charge sans changer de nom, d'effet ni de réglages. Sa place se règle dans le simulateur
+  comme celle des autres appareils (« Sous le lit »).
+
   **Les effets Room s'appliquent à toute la pièce** : en choisir un sur n'importe quel
-  virtuel fait des appareils de la pièce (``ROOM_DEVICES`` dans ``ledfx/room.py``) le lance
+  virtuel fait des appareils de la pièce (``ROOM_MEMBERS`` dans ``ledfx/room.py``) le lance
   sur le virtuel « Bureau + led du mur », qui les contient tous (il est créé au démarrage
   s'il n'existe pas). Les virtuels qui comptent un autre appareil gardent l'effet là où il
   est choisi, comme les effets qui ne sont pas des effets Room.
@@ -84,69 +93,16 @@ Ajouts par rapport à l'original :
   tant que l'appareil n'a pas d'effet à lui, au lieu de répondre « Virtual … has no active
   effect ». Les réglages enregistrés de l'effet sont ceux de la pièce.
 
-- **Catégorie « Room »** (38 effets) pour toute la pièce d'un coup, le bureau et la **led
+- **Catégorie « Room »** (11 effets) pour toute la pièce d'un coup, le bureau et la **led
   du mur** ensemble. L'interface les range dans un **troisième menu, « Effets Room »**,
   sous les deux autres. Chacun place les LED à leur vraie position (``Room`` dans
   ``ledfx/effects/utils/corsair.py``, ``RoomEffect`` dans ``ledfx/effects/utils/room.py``) :
 
-  - Room Drop : quand les basses disparaissent le clavier scintille, la RAM bat de plus en
-    plus vite et le mur se referme par les deux bouts ; quand elles reviennent tout blanchit
-    et une onde part du PC vers le clavier et le mur ;
-  - Room Build Drop : **montée, coupure, drop**. Quand les basses disparaissent et que le
-    reste de la musique monte, la lumière **monte du bureau jusqu'au mur** (de plus en plus
-    vive, de plus en plus loin dans le dégradé) et **strobe de plus en plus vite** à la fin
-    (``strobe``) ; dans le **trou de silence juste avant le drop**, tout se coupe net, noir
-    complet ; quand les basses reviennent la pièce **explose** en blanc et une onde part du PC.
-    Le groove, la pause et les passages calmes restent doux entre les deux. Réglages :
-    ``build_seconds`` (la durée d'une pause pour que la lumière arrive jusqu'au mur),
-    ``sensitivity`` (entend les montées et les drops plus tôt) ; la **détection** est faite
-    par ``Structure`` (``ledfx/effects/utils/structure.py``, voir « Pilote automatique ») ;
-  - Room Autopilot : le **pilote automatique**. Il écoute ce que fait le morceau (**calme**,
-    **groove**, **pause** quand les basses sortent, **montée** quand le reste de la musique
-    monte, **coupure** dans le silence avant le drop, **drop**) et **change seul ce que la
-    pièce montre, à la fin de la mesure**, à chaque changement du morceau : un effet par phase,
-    un **nouveau dégradé** et un **nouveau découpage** (sections, sens, déplacement) à chaque
-    changement (``new_gradient``, ``new_cut``), et un changement de temps en temps dans un long
-    groove (``change_every`` mesures, 0 pour jamais). Le drop arrive **tout de suite**, avec
-    un flash blanc, et le trou avant lui est noir (``blackout``). **Pour chaque phase on peut
-    choisir un effet précis** (``calm_effect``, ``groove_effect``, ``pause_effect``,
-    ``build_effect``, ``drop_effect`` : le nom d'un autre effet Room) **ou laisser « Auto »**,
-    qui joue des effets adaptés tour à tour : de la douceur pour le calme (Chromatic,
-    Swatches, Pointer, Beat Repeat, Spectrum Blocks), des vumètres pour la pause, des montées
-    pour la montée (Build Drop en premier, Fuse, Loading, Staircase), des flashs nets pour le
-    drop (Strobe Zones, Shards, Lasers, Glitch, Sections, Beacons) et tout le show pour le
-    groove ; jamais deux fois le même d'affilée. ``fade`` : secondes pour passer d'un effet au
-    suivant. ``sensitivity`` : à quel point il entend une pause, une montée, un drop. Les
-    effets qu'il lance reprennent ce qu'il a déjà appris de la musique (``RoomEffect.adopt`` :
-    battue, tempo, niveaux), donc ils sont tout de suite calés. ``speed`` et le dégradé sont
-    transmis à l'effet joué. Tests : ``tests/test_room_autopilot.py``, ``tests/test_structure.py`` ;
   - Room Fireflies : des **lucioles** clignotent dans toute la pièce, chacune éclairant une zone
     (``fireflies``), chacune à son rythme et au hasard ; chaque temps entendu les remet un peu
     plus en phase (``pull``) jusqu'à ce que la pièce entière clignote ensemble sur le temps, et
     quand les temps s'arrêtent elles se désynchronisent. Plus la musique est forte, plus les
     flashs sont vifs ;
-  - Room Race : une **course** sur toute la pièce, du clavier au bout du mur, avec trois coureurs,
-    un par bande (basses, médiums, aigus) : plus leur partie de la musique est forte, plus ils
-    vont vite, et chaque coup de leur bande leur donne un coup de fouet. Le premier arrivé inonde
-    la pièce de sa couleur, puis tous repartent (``tail`` : longueur de la traînée) ;
-  - Room Packets : des **paquets de données** voyagent le long de la chaîne d'appareils, du
-    clavier jusqu'au mur : une grosse basse envoie un gros paquet lent, un coup des médiums un
-    paquet moyen, un coup des aigus un petit paquet rapide, chacun de sa couleur ; chaque appareil
-    flashe quand un paquet l'atteint et les câbles brillent faiblement (``length``, ``packets``) ;
-  - Room Solar System : le PC est un **soleil** et des planètes (``planets``) tournent autour
-    sur toute la pièce, chacune avec sa lune, plus lentes à mesure qu'elles s'éloignent ; chaque
-    planète répond à une bande de la musique et enfle à chacun de ses coups, le soleil enfle avec
-    chaque grosse caisse ;
-  - Room Ballad : pour les **morceaux lents**, des flammes comme des briquets levés à un concert
-    (``lights``), réparties sur toute la pièce, qui se balancent au rythme de la musique,
-    vacillent, montent un peu à chaque grosse caisse et brûlent plus fort quand la musique est
-    forte, sur une pièce qui luit faiblement en couleur chaude ;
-  - Room Meteors : des météores traversent la pièce et s'écrasent sur le bureau, sous un
-    ciel d'étoiles ;
-  - Room Sequencer : un VJ automatique, un motif par mesure, calé sur le tempo tant que la
-    musique joue, même quand les beats ne sont plus entendus (il ne reste jamais bloqué sur
-    un motif), avec **un accent par bande** : anneau depuis le PC pour les basses, barre qui
-    balaie la pièce pour les médiums, éclats pour les aigus ;
   - Room Sections : la pièce est découpée en sections qui **flashent vif et net** avec la
     musique, **dans une pièce noire** : à chaque coup, certaines sections s'allument d'un coup
     dans une couleur du dégradé, tiennent un instant puis sont coupées net, avec une courte
@@ -178,80 +134,35 @@ Ajouts par rapport à l'original :
   tous ont le dégradé, la vitesse, le découpage (``layout``) et, sauf mention, ``sections`` et
   le déplacement des sections (``move``, ``move_every``) :
 
-  - Room Strobe Zones : tant que la musique est frappée, les zones **strobent** (``rate`` Hz,
-    ``duty``), une zone sur deux allumée pendant que les autres sont éteintes (``groups``),
-    couleur changée à chaque coup ; le strobe s'arrête ``hold`` secondes après le dernier coup ;
   - Room Panels : la pièce est un **mur de panneaux** (sections × ``rows`` rangées du bureau
     au mur) dont une part (``density``) flashe à chaque coup, chacun de sa couleur ;
-  - Room Cascade : à chaque coup une **vague de flashs** parcourt les sections l'une après
-    l'autre (``delay``), dans le sens ``way`` (*Forward*, *Backward*, *Alternate*, *Outward*,
-    *Inward*) ;
   - Room Mirror Sections : sections **en miroir** : deux sections à la même distance du milieu
     flashent ensemble, de la même couleur (``way`` : *Out* du milieu vers les bords, *In*,
     *Pairs*) ;
-  - Room Spectrum Blocks : les sections sont le **spectre** de la musique, graves à un bout,
-    aigus à l'autre ; chacune s'allume net quand sa partie passe le ``threshold`` et reste
-    ``hold`` secondes ;
-  - Room Swatches : des **nuanciers** : chaque section est une couleur du dégradé, avec une
-    ligne sombre entre voisines (``gap``) ; à chaque coup une part (``swap``) s'éteint un
-    instant (``blink``) et revient d'une autre couleur ;
   - Room Duel : deux **équipes** de sections (*Halves* ou *Interleaved*) : les basses frappent
     l'une, les médiums et les aigus l'autre, chacune de sa couleur ;
   - Room Accordion : les limites des sections **balancent à chaque temps** (``swing``) : une
     section sur deux s'élargit pendant que ses voisines rétrécissent, et les larges flashent ;
-  - Room Staircase : un **escalier** d'une mesure : une marche de plus à chaque temps, avec un
-    éclair blanc, jusqu'à la pièce entière au dernier temps, puis tout est coupé (``climb`` :
-    *Up*, *Down*, *Alternate*) ;
   - Room Shards : des **éclats** : à chaque coup quelques tranches étroites (``shards``,
     ``width``) à des places au hasard (``axis``), de couleurs différentes ;
-  - Room Cutouts : le **négatif** : la pièce est éclairée (``lit``) et à chaque coup des
-    sections sont **découpées en noir** dedans, ce qui dessine leurs limites ;
-  - Room Level Blocks : un **vumètre** en sections : plus c'est fort, plus il y en a d'allumées
-    (``grow`` : *Start*, *Center*, *End*), qui s'éteignent d'un cran à la fois (``fall``) ;
   - Room Subdivide : la pièce est **coupée de plus en plus fin**, une mesure par niveau : entière,
     en deux, quatre, huit (``levels``), les moitiés flashant à tour de rôle ;
-  - Room Beacons : des **gyrophares** : deux jeux de sections de deux couleurs contrastées, l'un
-    clignote ``blinks`` fois puis l'autre ;
   - Room Pointer : un **pointeur** sur l'équilibre de la musique : la section où se trouve son
     poids (graves à un bout, aigus à l'autre, sur la plage entendue récemment) s'allume
     (``spread`` voisines) et saute quand l'équilibre bouge.
-  - Room Tunnel : un tunnel néon dont la bouche est le PC ;
-  - Room Disco : quatre projecteurs et une boule à facettes ;
   - Room Bounce : des balles tombent du mur, rebondissent sur le bureau et laissent une
     traînée ;
-  - Room Glitch : une grille cyber que la musique brise **différemment selon la bande** :
-    les basses gèlent ou inondent un appareil entier (et déchirent la pièce), les médiums
-    décalent les couleurs de stretches moyens, les aigus bruitent quelques LED isolées ;
 
-  Et ceux du même style, calés sur le beat (une horloge de la base ``RoomEffect`` reste
-  accrochée au tempo tant que la musique joue) qui jouent avec les appareils comme des
-  blocs :
-
-  - Room Marquee : des guirlandes d'ampoules de théâtre, les appareils voisins courant en sens
-    inverse, tout s'inversant à chaque mesure ;
-  - Room Loading : une barre de chargement du clavier au bout du mur en huit temps, puis des
-    flashs arc-en-ciel ;
-  - Room Lasers : un spectacle de lasers, trois éventails de faisceaux qui s'ouvrent, tournent
-    et se croisent, coupés en rythme ;
-
-  Enfin cinq effets du même style qui font **autre chose pour chaque fréquence**. La base
+  Et un effet du même style qui fait **autre chose pour chaque fréquence** : la base
   ``RoomEffect`` détecte les frappes de chaque bande (``hits``, ``pulse``) et sait de quelle
-  bande est chaque LED (``zone`` : les ventilos, la pompe et le mur sont les basses, la RAM
-  les médiums, le clavier et le tapis les aigus). Dans chacun, les trois bandes jouent un rôle
-  différent :
+  bande est chaque LED (``zone`` : les ventilos, la pompe, le mur et le ruban sous le lit sont les
+  basses, la RAM les médiums, le clavier et le tapis les aigus) ;
 
   - Room Mosaic : trois couches de tuiles de tailles différentes, une par bande ;
-  - Room Chromatic : aberration chromatique, les basses décalent le rouge, les médiums le vert
-    et les aigus le bleu ;
-  - Room Shuffle : les basses échangent deux appareils, les médiums font tourner les couleurs
-    dans l'un, les aigus échangent des LED ;
-  - Room Fuse : une mèche qui brûle sur toute la pièce puis explose, les basses font battre
-    l'étincelle, les médiums font crépiter les braises, les aigus projettent des étincelles ;
-  - Room Beat Repeat : une boucle qui répète les dernières images, longue pour les basses,
-    bégayante pour les aigus.
 
-  Les 48 autres effets Room (Orchestra, Storm, Aurora, Plasma, Heartbeat...) ont été
-  **retirés le 2026-11-26**, ainsi que **Room Ambilight** (la pièce qui suivait les couleurs de
+  Les autres effets Room (Orchestra, Storm, Aurora, Plasma, Heartbeat...) ont été
+  **retirés le 2026-11-26**, et 27 de plus le 2026-12-06 (Drop, Build Drop, Autopilot, Tunnel,
+  Glitch, Sequencer, Race, Packets...), ainsi que **Room Ambilight** (la pièce qui suivait les couleurs de
   l'écran) le jour même : il pesait trop sur le PC. Une config qui les nomme encore (effet actif, réglages
   enregistrés, dernier effet) les oublie au démarrage (``RETIRED_ROOM_EFFECTS`` dans
   ``ledfx/room.py``, ``Virtuals.drop_retired_effects``) au lieu d'avertir à chaque lancement.
@@ -297,6 +208,21 @@ Ajouts par rapport à l'original :
   (``RoomEffect.sync_layout`` et ``layout_version``), et les effets Desk suivent aussi. En
   corrigeant cela : les effets en sections (``Up``) supposaient qu'aucun appareil n'est sous le
   bureau. Tests : ``tests/test_room_layout_editing.py``.
+- **Remettre les effets qu'un effet Room a coupés** : un effet Room allume toute la pièce, donc les
+  autres virtuels des mêmes appareils (l'effet du clavier, des ventilos, du mur…) sont **mis en
+  pause**, chacun gardant son effet et ses réglages (et la config les dit toujours « en marche »,
+  car seul un arrêt voulu l'écrit). Un virtuel d'un appareil de la pièce est donc « coupé » quand
+  il tient un effet, est enregistré comme en marche, et ne joue pas ; on laisse de côté celui qui
+  partage des pixels avec un autre virtuel qui joue (hors la pièce) : il a les appareils exprès
+  (``Virtuals.silenced_in_room``). Aucune mémoire à part : cela marche aussi pour un effet Room
+  lancé avant un redémarrage. Un bouton **« ↩ Remettre mes effets (N) »** apparaît en bas à droite
+  (à gauche des boutons FR/EN et simulateur) tant que des virtuels sont coupés ; son infobulle
+  dit lesquels. Un clic arrête l'effet Room (la pièce n'en garde pas) et relance chacun avec son
+  effet et ses réglages ; un virtuel qui ne peut pas jouer est ignoré et compté. Un virtuel qui a
+  déjà son propre effet reste tel quel. ``GET /api/room/restore`` dit lesquels sont coupés,
+  ``POST /api/room/restore`` les relance (``Virtuals.restore_room_virtuals`` et
+  ``ledfx/api/room_restore.py``, le bouton dans ``static/js/room-restore.v2.js``). Tests :
+  ``tests/test_room_restore.py`` et ``tests/test_room_restore_page.py``.
 - **Interface en français** : ``ledfx_frontend/i18n.json`` (le fichier des textes : ``exact`` pour
   un texte entier, ``patterns`` pour ceux qui portent un nombre) et ``static/js/i18n.v1.js``, qui le
   lit et remplace l'anglais par le français dans les textes, les infobulles et les champs de la page,
@@ -383,8 +309,8 @@ La racine ne garde que ``lancer_ledfx.bat`` (le lanceur) et ce qu'exigent les ou
 
 - ``ledfx/``, ``ledfx_frontend/``, ``ledfx_assets/``, ``loopback/`` : l'application ;
 - ``icue_bridge/`` : la passerelle iCUE ; ``dev_config/`` : la config locale (jamais publiée) ;
-- ``tests/`` : les tests ; ``tools/`` : les outils (certificat du téléphone, analyse de
-  performance, référence de typage ``pyrefly_errors.json``…) ; ``openapi/`` : la spec de l'API ;
+- ``tests/`` : les tests ; ``tools/`` : les outils (lanceur, certificat du téléphone,
+  mise à jour de Scalar) ; ``openapi/`` : la spec de l'API ;
 - ``docs/`` : la documentation d'LedFx ; ``docs/projet/`` : ce README, la licence et les auteurs.
 
 What is LedFx?

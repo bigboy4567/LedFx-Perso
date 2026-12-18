@@ -168,17 +168,15 @@ $ LEDFX_CANONICAL_SPEC=1 uv run pytest tests/api_v2/test_committed_spec.py
 ```
 
 Changes within v2 must be additive: new routes, new optional request fields,
-new response fields. CI runs `oasdiff breaking` against the base branch's copy,
-and only a PR labelled `api-break` skips that check.
+new response fields.
 
 Request schemas are closed (unknown fields are a 422). Response schemas are
 open, and the spec says so: clients must ignore unknown response fields, which
 is what makes a new response field additive.
 
 New branches in a response union (for example a new effect or device type) are
-additive: `.oasdiff.yaml` and `openapi/oasdiff-levels.txt` lower those four
-oasdiff checks to INFO. Clients must handle plugin types they do not know; every
-response union has an `UnknownPlugin` branch for them.
+additive. Clients must handle plugin types they do not know; every response
+union has an `UnknownPlugin` branch for them.
 
 `info.version` is the contract version, `API_VERSION` in
 `ledfx/api/v2/core/app.py`, not the LedFx release. Bump it by hand when the

@@ -41,6 +41,7 @@ DEVICE_NAMES = {
     "aio": "AIO",
     "ram": "RAM",
     "wall": "Mur",
+    "bed": "Sous le lit",
     "strip": "Bande",
 }
 PLACES = 4

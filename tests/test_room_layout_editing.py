@@ -14,11 +14,9 @@ from aiohttp import web
 from aiohttp.test_utils import TestClient, TestServer
 
 from ledfx.api.room import RoomEndpoint
-from ledfx.effects.room_autopilot import RoomAutopilot
-from ledfx.effects.room_build_drop import RoomBuildDrop
-from ledfx.effects.room_drop import RoomDrop
+from ledfx.effects.room_mosaic import RoomMosaic
+from ledfx.effects.room_pointer import RoomPointer
 from ledfx.effects.room_sections import RoomSections
-from ledfx.effects.room_tunnel import RoomTunnel
 from ledfx.effects.utils.corsair import (
     KEYBOARD_LEDS,
     MOVABLE,
@@ -30,7 +28,6 @@ from ledfx.effects.utils.corsair import (
     room_layout,
     set_device_offsets,
 )
-from ledfx.effects.utils.structure import Structure
 from ledfx.room import ROOM_LAYOUT_FILE, load_room_layout, save_room_layout
 from tests.test_custom_effects import FPS, frame
 from tests.test_room_effects import COUNT, ROOM_EFFECTS, STAGE, WALL, make, song
@@ -58,10 +55,11 @@ def devices_in_place() -> Iterator[None]:
 
 def test_nothing_is_moved_to_begin_with() -> None:
     assert device_offsets() == {}
-    assert set(MOVABLE) == set(SLICES)
+    # The strip under the bed is only in the bigger room (see tests/test_room_bed.py)
+    assert set(MOVABLE) == set(SLICES) | {"bed"}
 
 
-@pytest.mark.parametrize("kind", MOVABLE)
+@pytest.mark.parametrize("kind", SLICES)
 def test_a_moved_device_goes_along_with_its_leds_and_nothing_else_does(
     kind: str,
 ) -> None:
@@ -162,23 +160,23 @@ def test_every_room_effect_draws_valid_frames_with_the_devices_moved_anywhere(
         assert np.isfinite(pixels).all()
 
 
-@pytest.mark.parametrize("cls", [RoomTunnel, RoomSections, RoomDrop, RoomBuildDrop])
+@pytest.mark.parametrize("cls", [RoomMosaic, RoomSections, RoomPointer])
 def test_a_running_effect_works_its_places_out_again_when_a_device_is_moved(
     cls: type,
 ) -> None:
     effect = make(cls, COUNT)
     for index in range(2 * FPS):
         frame(effect, song(index))
-    before = effect.x.copy() if cls is not RoomDrop else effect._room.x.copy()
+    before = effect.x.copy()
     set_device_offsets({"keyboard": (0.2, 0.0)})
     frame(effect, song(2 * FPS))
-    after = effect.x if cls is not RoomDrop else effect._room.x
+    after = effect.x
     assert np.allclose((after - before)[STAGE == 0], 0.2)
     assert np.array_equal(after[STAGE != 0], before[STAGE != 0])
 
 
 def test_it_goes_on_with_the_music_it_was_playing_and_not_from_the_start() -> None:
-    effect = make(RoomTunnel, COUNT)
+    effect = make(RoomMosaic, COUNT)
     for index in range(4 * FPS):
         frame(effect, song(index))
     cycle, mood, alive = effect.cycle, effect.mood.copy(), effect.alive
@@ -218,40 +216,13 @@ def test_an_effect_started_after_the_move_has_the_new_places_from_its_first_fram
     None
 ):
     set_device_offsets({"wall": (-0.3, 0.1)})
-    effect = make(RoomTunnel, COUNT)
+    effect = make(RoomMosaic, COUNT)
     base = room_layout(COUNT)
     assert np.allclose((effect.x - base.x)[WALL], 0.0)
     set_device_offsets({})
     assert np.allclose(room_layout(COUNT).x[WALL] - effect.x[WALL], 0.3)
     frame(effect, song(0))
     assert np.allclose(effect.x[WALL], room_layout(COUNT).x[WALL])
-
-
-def test_what_the_autopilot_plays_follows_the_move_too() -> None:
-    effect = make(
-        RoomAutopilot, COUNT, calm_effect="Room Tunnel", groove_effect="Room Tunnel"
-    )
-    for index in range(2 * FPS):
-        frame(effect, song(index))
-    first = effect._child
-    assert first is not None
-    set_device_offsets({"keyboard": (0.25, 0.0)})
-    for index in range(10):
-        frame(effect, song(2 * FPS + index))
-    child = effect._child
-    assert child is not None
-    assert np.allclose(child.x[STAGE == 0] - room_layout(COUNT).x[STAGE == 0], 0.0)
-
-
-def test_a_structure_lent_to_an_effect_is_still_lent_after_the_move() -> None:
-    effect = make(RoomBuildDrop, COUNT)
-    lent = Structure()
-    effect.borrow(lent)
-    frame(effect, song(0))
-    set_device_offsets({"fans": (0.1, 0.1)})
-    frame(effect, song(1))
-    assert effect.structure is lent
-    assert effect._borrowed
 
 
 # ---- what is kept ------------------------------------------------------------------------

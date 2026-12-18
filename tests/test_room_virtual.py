@@ -76,8 +76,8 @@ ROOM_TYPES = sorted(
 
 
 def test_the_room_effect_types_are_all_there() -> None:
-    assert len(ROOM_TYPES) == len(ROOM_EFFECTS) == 38
-    assert {"room_drop", "room_glitch", "room_sequencer", "room_tunnel"} <= set(
+    assert len(ROOM_TYPES) == len(ROOM_EFFECTS) == 11
+    assert {"room_mosaic", "room_bounce", "room_pointer", "room_sections"} <= set(
         ROOM_TYPES
     )
 
@@ -96,7 +96,7 @@ def test_the_room_devices_are_the_gear_then_the_wall() -> None:
 
 def test_only_the_room_effects_are_for_the_whole_room(core: MagicMock) -> None:
     effects = core.effects
-    for room in ("room_sequencer", "room_drop", "room_glitch"):
+    for room in ("room_pointer", "room_mosaic", "room_bounce"):
         assert is_room_effect(effects.get_class(room)), room
     for other in ("desk_sweep", "rig_wave", "rainbow", "fan_liquid"):
         assert not is_room_effect(effects.get_class(other)), other
@@ -145,14 +145,14 @@ def test_a_room_effect_chosen_on_one_device_runs_on_the_whole_room(
 ) -> None:
     room = core.virtuals.ensure_room()
     alone = add_virtual(core, device, device, [[device, 0, GEAR[device] - 1, False]])
-    chosen = core.virtuals.set_effect(VirtualIdStr(device), "room_drop", None)
+    chosen = core.virtuals.set_effect(VirtualIdStr(device), "room_mosaic", None)
     assert chosen is room
-    assert running(room) == "room_drop"
+    assert running(room) == "room_mosaic"
     assert room.active
     assert running(alone) is None
     assert room.entry is not None
     assert room.entry.effect is not None
-    assert room.entry.effect.type == "room_drop"
+    assert room.entry.effect.type == "room_mosaic"
 
 
 def test_a_room_effect_chosen_on_a_group_of_room_devices_runs_on_the_room(
@@ -165,27 +165,25 @@ def test_a_room_effect_chosen_on_a_group_of_room_devices_runs_on_the_room(
         "PC",
         [["ventilos", 0, 47, False], ["aio", 0, 23, False], ["ram", 0, 39, False]],
     )
-    assert core.virtuals.set_effect(VirtualIdStr("pc"), "room_glitch", None) is room
-    assert running(room) == "room_glitch"
+    assert core.virtuals.set_effect(VirtualIdStr("pc"), "room_bounce", None) is room
+    assert running(room) == "room_bounce"
 
 
 def test_the_effect_settings_go_with_it(core: MagicMock) -> None:
     room = core.virtuals.ensure_room()
     add_virtual(core, "clavier", "clavier", [["clavier", 0, 133, False]])
     core.virtuals.set_effect(
-        VirtualIdStr("clavier"), "room_drop", cfg({"build_seconds": 5.0})
+        VirtualIdStr("clavier"), "room_mosaic", cfg({"speed": 3.0})
     )
     assert room is not None
-    assert room.active_effect.config.build_seconds == 5.0
+    assert room.active_effect.config.speed == 3.0
 
 
 def test_a_room_effect_chosen_on_the_room_stays_there(core: MagicMock) -> None:
     room = core.virtuals.ensure_room()
     assert room is not None
-    assert (
-        core.virtuals.set_effect(VirtualIdStr(room.id), "room_sequencer", None) is room
-    )
-    assert running(room) == "room_sequencer"
+    assert core.virtuals.set_effect(VirtualIdStr(room.id), "room_pointer", None) is room
+    assert running(room) == "room_pointer"
 
 
 def test_the_other_effects_stay_on_the_virtual_they_are_chosen_on(
@@ -213,9 +211,10 @@ def test_a_virtual_with_a_device_outside_the_room_keeps_its_room_effect(
         [["clavier", 0, 133, False], ["sous-le-lit", 0, 121, False]],
     )
     assert (
-        core.virtuals.set_effect(VirtualIdStr("sous-le-lit"), "room_drop", None) is bed
+        core.virtuals.set_effect(VirtualIdStr("sous-le-lit"), "room_mosaic", None)
+        is bed
     )
-    assert core.virtuals.set_effect(VirtualIdStr("mixed"), "room_drop", None) is mixed
+    assert core.virtuals.set_effect(VirtualIdStr("mixed"), "room_mosaic", None) is mixed
     assert running(room) is None
 
 
@@ -226,41 +225,18 @@ def test_a_room_effect_stays_where_it_is_chosen_without_a_room(
     ledfx = build_core(monkeypatch, **gear)
     alone = add_virtual(ledfx, "clavier", "clavier", [["clavier", 0, 133, False]])
     assert (
-        ledfx.virtuals.set_effect(VirtualIdStr("clavier"), "room_drop", None) is alone
+        ledfx.virtuals.set_effect(VirtualIdStr("clavier"), "room_mosaic", None) is alone
     )
-    assert running(alone) == "room_drop"
+    assert running(alone) == "room_mosaic"
     stop_virtuals(ledfx)
 
 
 # The Room effects that were removed
 
 KEPT = {
-    "room_drop", "room_mosaic", "room_chromatic", "room_shuffle", "room_fuse",
-    "room_beat_repeat", "room_marquee", "room_loading", "room_lasers", "room_meteors",
-    "room_sequencer", "room_tunnel", "room_disco", "room_bounce", "room_glitch",
-    "room_sections",
-    "room_strobe_zones",
-    "room_panels",
-    "room_cascade",
-    "room_mirror_sections",
-    "room_spectrum_blocks",
-    "room_swatches",
-    "room_duel",
-    "room_accordion",
-    "room_staircase",
-    "room_shards",
-    "room_cutouts",
-    "room_level_blocks",
-    "room_subdivide",
-    "room_beacons",
-    "room_pointer",
-    "room_build_drop",
-    "room_autopilot",
+    "room_mosaic", "room_sections", "room_panels", "room_mirror_sections", "room_duel",
+    "room_accordion", "room_shards", "room_subdivide", "room_pointer", "room_bounce",
     "room_fireflies",
-    "room_race",
-    "room_packets",
-    "room_solar_system",
-    "room_ballad",
 }  # fmt: skip
 
 
@@ -279,7 +255,7 @@ def stored(*types: str, active: str | None, last: str | None = None) -> VirtualE
 
 
 def test_the_removed_effects_are_gone_and_the_others_are_all_there() -> None:
-    assert len(RETIRED_ROOM_EFFECTS) == 49
+    assert len(RETIRED_ROOM_EFFECTS) == 76
     assert RETIRED_ROOM_EFFECTS.isdisjoint(Effect.registry())
     assert set(ROOM_TYPES) == KEPT
     assert RETIRED_ROOM_EFFECTS.isdisjoint(KEPT)
@@ -287,27 +263,27 @@ def test_the_removed_effects_are_gone_and_the_others_are_all_there() -> None:
 
 def test_a_config_loses_the_removed_effects_and_keeps_the_rest(core: MagicMock) -> None:
     entry = stored(
-        "room_orchestra", "room_storm", "room_drop", "rig_wave", "rainbow",
+        "room_orchestra", "room_storm", "room_mosaic", "rig_wave", "rainbow",
         active="room_orchestra", last="room_orchestra",
     )  # fmt: skip
-    other = stored("room_sequencer", active="room_sequencer", last="room_sequencer")
+    other = stored("room_pointer", active="room_pointer", last="room_pointer")
     clean = stored("room_wipes", active=None, last="room_wipes")
     assert core.virtuals.drop_retired_effects([entry, other, clean]) == 4 + 0 + 2
     # The effect it ran, its saved settings and its last effect are gone ...
     assert entry.effect is None
-    assert set(entry.effects) == {"room_drop", "rig_wave", "rainbow"}
+    assert set(entry.effects) == {"room_mosaic", "rig_wave", "rainbow"}
     assert entry.last_effect is None
     assert (clean.effect, clean.effects, clean.last_effect) == (None, {}, None)
     # ... and what is still there is left alone
     assert other.effect is not None
-    assert other.effect.type == "room_sequencer"
-    assert set(other.effects) == {"room_sequencer"}
-    assert other.last_effect == "room_sequencer"
+    assert other.effect.type == "room_pointer"
+    assert set(other.effects) == {"room_pointer"}
+    assert other.last_effect == "room_pointer"
     assert core.config_store.request_save.called
 
 
 def test_nothing_is_saved_when_there_is_nothing_to_forget(core: MagicMock) -> None:
-    entry = stored("room_drop", "rig_wave", active="rig_wave", last="rig_wave")
+    entry = stored("room_mosaic", "rig_wave", active="rig_wave", last="rig_wave")
     assert core.virtuals.drop_retired_effects([entry]) == 0
     assert not core.config_store.request_save.called
 
@@ -351,9 +327,9 @@ def test_the_room_hosts_the_room_effect_chosen_on_a_device(core: MagicMock) -> N
     keyboard = alone(core)
     # Nothing runs yet: each virtual is its own host
     assert core.virtuals.effect_host(keyboard) is keyboard
-    assert core.virtuals.effect_host(keyboard, "room_drop") is room
+    assert core.virtuals.effect_host(keyboard, "room_mosaic") is room
     assert core.virtuals.effect_host(keyboard, "rig_wave") is keyboard
-    core.virtuals.set_effect(VirtualIdStr("clavier"), "room_drop", None)
+    core.virtuals.set_effect(VirtualIdStr("clavier"), "room_mosaic", None)
     assert core.virtuals.effect_host(keyboard) is room
     # The room is its own host, and a virtual with an effect of its own keeps it
     assert core.virtuals.effect_host(room) is room
@@ -365,7 +341,7 @@ def test_the_room_hosts_the_room_effect_chosen_on_a_device(core: MagicMock) -> N
 def test_a_virtual_outside_the_room_is_never_hosted_by_it(core: MagicMock) -> None:
     core.virtuals.ensure_room()
     core.virtuals.set_effect(
-        VirtualIdStr(core.virtuals.room_virtual().id), "room_drop", None
+        VirtualIdStr(core.virtuals.room_virtual().id), "room_mosaic", None
     )
     bed = add_virtual(
         core, "sous-le-lit", "Sous le lit", [["sous-le-lit", 0, 121, False]]
@@ -402,13 +378,15 @@ async def test_a_room_effect_chosen_on_a_device_answers_where_it_runs(
     alone(core)
     endpoint = EffectsEndpoint(core)
     status, body = await _call(
-        endpoint, "POST", {"type": "room_drop"}, virtual_id="clavier"
+        endpoint, "POST", {"type": "room_mosaic"}, virtual_id="clavier"
     )
     assert (status, body["status"]) == (200, "success")
     assert body["virtual_id"] == room.id
-    assert running(room) == "room_drop"
+    assert running(room) == "room_mosaic"
     # On the room itself, or for another effect, nothing is said: it runs where it was asked
-    _, again = await _call(endpoint, "POST", {"type": "room_drop"}, virtual_id=room.id)
+    _, again = await _call(
+        endpoint, "POST", {"type": "room_mosaic"}, virtual_id=room.id
+    )
     assert "virtual_id" not in again
     _, wave = await _call(endpoint, "POST", {"type": "rig_wave"}, virtual_id="clavier")
     assert "virtual_id" not in wave
@@ -421,13 +399,11 @@ async def test_the_settings_of_a_room_effect_chosen_on_a_device_are_the_rooms(
     room = core.virtuals.ensure_room()
     alone(core)
     endpoint = EffectsEndpoint(core)
-    core.virtuals.set_effect(
-        VirtualIdStr(room.id), "room_drop", cfg({"build_seconds": 7.0})
-    )
-    core.virtuals.set_effect(VirtualIdStr(room.id), "room_glitch", None)
+    core.virtuals.set_effect(VirtualIdStr(room.id), "room_mosaic", cfg({"speed": 3.5}))
+    core.virtuals.set_effect(VirtualIdStr(room.id), "room_bounce", None)
     # Coming back to it from a device finds the settings it was left with on the room
-    await _call(endpoint, "POST", {"type": "room_drop"}, virtual_id="clavier")
-    assert room_effect_config(core)["build_seconds"] == 7.0
+    await _call(endpoint, "POST", {"type": "room_mosaic"}, virtual_id="clavier")
+    assert room_effect_config(core)["speed"] == 3.5
 
 
 async def test_the_page_of_a_device_changes_the_settings_of_the_room_effect(
@@ -436,19 +412,19 @@ async def test_the_page_of_a_device_changes_the_settings_of_the_room_effect(
     room = core.virtuals.ensure_room()
     alone(core)
     endpoint = EffectsEndpoint(core)
-    await _call(endpoint, "POST", {"type": "room_drop"}, virtual_id="clavier")
+    await _call(endpoint, "POST", {"type": "room_mosaic"}, virtual_id="clavier")
     # What a slider on that page sends used to answer "has no active effect"
     status, body = await _call(
         endpoint,
         "PUT",
-        {"type": "room_drop", "config": {"build_seconds": 4.0}, "active": False},
+        {"type": "room_mosaic", "config": {"speed": 2.0}, "active": False},
         virtual_id="clavier",
     )
     assert (status, body["status"]) == (200, "success")
-    assert room_effect_config(core)["build_seconds"] == 4.0
-    assert running(room) == "room_drop"
+    assert room_effect_config(core)["speed"] == 2.0
+    assert running(room) == "room_mosaic"
     _, shown = await _call(endpoint, "GET", virtual_id="clavier")
-    assert shown["effect"]["type"] == "room_drop"
+    assert shown["effect"]["type"] == "room_mosaic"
 
 
 async def test_the_presets_of_a_device_are_those_of_the_room_effect(
@@ -457,14 +433,14 @@ async def test_the_presets_of_a_device_are_those_of_the_room_effect(
     room = core.virtuals.ensure_room()
     alone(core)
     await _call(
-        EffectsEndpoint(core), "POST", {"type": "room_drop"}, virtual_id="clavier"
+        EffectsEndpoint(core), "POST", {"type": "room_mosaic"}, virtual_id="clavier"
     )
     status, body = await _call(
         VirtualPresetsEndpoint(core), "GET", virtual_id="clavier"
     )
     assert (status, body["status"]) == (200, "success")
     assert body["virtual"] == room.id
-    assert body["effect"] == "room_drop"
+    assert body["effect"] == "room_mosaic"
 
 
 async def test_stopping_the_effect_on_a_device_stops_the_room(
@@ -473,8 +449,8 @@ async def test_stopping_the_effect_on_a_device_stops_the_room(
     room = core.virtuals.ensure_room()
     alone(core)
     endpoint = EffectsEndpoint(core)
-    await _call(endpoint, "POST", {"type": "room_drop"}, virtual_id="clavier")
-    assert running(room) == "room_drop"
+    await _call(endpoint, "POST", {"type": "room_mosaic"}, virtual_id="clavier")
+    assert running(room) == "room_mosaic"
     status, body = await _call(endpoint, "DELETE", {}, virtual_id="clavier")
     assert (status, body["status"]) == (200, "success"), body
     assert running(room) is None

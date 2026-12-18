@@ -67,8 +67,8 @@ def test_the_effects_with_no_gradient_get_the_settings_and_the_others_do_not(
     assert config.recolor is False  # type: ignore[attr-defined]
     assert config.recolor_by == "Brightness"  # type: ignore[attr-defined]
     # One that has a gradient keeps it, and has no second one to recolor with
-    assert "gradient" in fields["room_drop"]
-    assert "recolor" not in fields["room_drop"]
+    assert "gradient" in fields["room_mosaic"]
+    assert "recolor" not in fields["room_mosaic"]
     # Every effect has a gradient now, but the ones for looking at the hardware
     for name, cls in registry.items():
         if getattr(cls, "CATEGORY", None) in NOT_RECOLORED:

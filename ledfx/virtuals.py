@@ -36,7 +36,13 @@ from ledfx.effects.melbank import (
     FrequencyRange,
 )
 from ledfx.effects.oneshots.oneshot import Flash, Oneshot
-from ledfx.errors import Conflict, Invalid, NotFound, ensure_writable
+from ledfx.errors import (
+    Conflict,
+    Invalid,
+    LedFxError,
+    NotFound,
+    ensure_writable,
+)
 from ledfx.events import (
     EffectClearedEvent,
     EffectSetEvent,
@@ -49,7 +55,9 @@ from ledfx.events import (
 from ledfx.room import (
     RETIRED_ROOM_EFFECTS,
     ROOM_DEVICES,
+    ROOM_EXTRA_DEVICES,
     ROOM_ICON,
+    ROOM_MEMBERS,
     ROOM_NAME,
     is_room_effect,
 )
@@ -109,6 +117,28 @@ def _invalid_config(err: ValidationError) -> Invalid:
     """The first problem of a config that failed its type's model, as Invalid."""
     first = err.errors()[0]
     return Invalid(first["msg"], loc=("body", "config", *first["loc"]))
+
+
+@dataclass(frozen=True)
+class RestoredEffects:
+    """How Virtuals.restore_room_virtuals went: the virtuals that play again, and those that
+    could not, with why."""
+
+    restored: list[str]
+    skipped: dict[str, str]
+
+
+def _share_pixels(first: "Virtual", second: "Virtual") -> bool:
+    """Whether two virtuals have a pixel of the same device in common."""
+    for device_id, start, end, *_ in first.segments:
+        for other_id, other_start, other_end, *_ in second.segments:
+            if (
+                device_id == other_id
+                and min(start, end) <= max(other_start, other_end)
+                and min(other_start, other_end) <= max(start, end)
+            ):
+                return True
+    return False
 
 
 @dataclass(frozen=True)
@@ -2076,13 +2106,71 @@ class Virtuals:
 
     # ---- the room ----------------------------------------------------------
 
-    def _room_segments(self) -> list[Segment] | None:
-        """Every pixel of each device of the room, in order; None if one is missing."""
+    def silenced_in_room(self) -> list[Virtual]:
+        """The virtuals of the room's devices that something else silenced, and that the user
+        did not stop: they still hold their effect and are stored as playing, yet do not play.
+
+        A Room effect, which lights every device at once, is what does it: the virtuals it
+        covers are paused, effect and all. A virtual that overlaps another virtual that plays
+        (other than the room) is left out: that one has the devices by design."""
+        room = self.room_virtual()
+        devices = set(ROOM_MEMBERS)
+        playing = [v for v in self._virtuals.values() if v.active and v is not room]
+        silenced = []
+        for virtual in self._virtuals.values():
+            effect = virtual.active_effect
+            if (
+                virtual is room
+                or virtual.active
+                or effect is None
+                or isinstance(effect, DummyEffect)
+                or virtual.entry is None
+                or virtual.entry.active is False
+                or not {segment[0] for segment in virtual.segments} & devices
+                or any(_share_pixels(virtual, other) for other in playing)
+            ):
+                continue
+            silenced.append(virtual)
+        return silenced
+
+    def restore_room_virtuals(self) -> RestoredEffects:
+        """Put back what a Room effect silenced: the Room effect stops (the room keeps none),
+        then each of those virtuals plays again with the effect and settings it still holds.
+        One that cannot is skipped, with why."""
+        ensure_writable(self._ledfx)
+        silenced = self.silenced_in_room()
+        room = self.room_virtual()
+        if silenced and room is not None:
+            holding = room.active_effect
+            if (
+                holding is not None
+                and not isinstance(holding, DummyEffect)
+                and is_room_effect(type(holding))
+            ):
+                self.clear_effect(VirtualIdStr(room.id))
+        restored: list[str] = []
+        skipped: dict[str, str] = {}
+        for virtual in silenced:
+            try:
+                self.set_active(VirtualIdStr(virtual.id), True)
+            except LedFxError as error:
+                skipped[virtual.id] = str(error)
+            else:
+                restored.append(virtual.id)
+        return RestoredEffects(restored, skipped)
+
+    def _room_segments(self, *, extras: bool = True) -> list[Segment] | None:
+        """Every pixel of each device of the room, in order; None if one is missing.
+
+        The extra devices (the strip under the bed) are in it when they exist, and left out
+        when they do not, or with extras=False (the room as it was before they joined)."""
         segments = []
-        for device_id in ROOM_DEVICES:
+        for device_id in ROOM_DEVICES + (ROOM_EXTRA_DEVICES if extras else ()):
             device = self._ledfx.devices.get(device_id)
             if device is None:
-                return None
+                if device_id in ROOM_DEVICES:
+                    return None
+                continue
             segments.append(Segment(device_id, 0, device.pixel_count - 1, False))
         return segments
 
@@ -2097,6 +2185,18 @@ class Virtuals:
                 return virtual
         return None
 
+    def _room_before_extras(self) -> Virtual | None:
+        """The virtual that runs the devices of the room without the extra ones: the room as it
+        was made before they joined it."""
+        before = self._room_segments(extras=False)
+        if before is None or before == self._room_segments():
+            return None
+        wanted = [tuple(segment) for segment in before]
+        for virtual in self._virtuals.values():
+            if [tuple(segment) for segment in virtual.segments] == wanted:
+                return virtual
+        return None
+
     def ensure_room(self) -> Virtual | None:
         """Make the room virtual exist once every device of the room does.
 
@@ -2106,6 +2206,16 @@ class Virtuals:
         segments = self._room_segments()
         if room is not None or segments is None or self._ledfx.config_store.read_only:
             return room
+        older = self._room_before_extras()
+        if older is not None:
+            # The room made before a device joined it takes the device in: it keeps its
+            # name, its effect and its settings
+            try:
+                _LOGGER.info("Adding the devices that joined the room to %s", older.id)
+                return self.set_segments(VirtualIdStr(older.id), segments)
+            except Invalid as error:
+                _LOGGER.warning("Cannot add the new devices to the room: %s", error)
+                return None
         room = self.add(
             VirtualConfig.model_validate(
                 {"name": ROOM_NAME, "icon_name": ROOM_ICON, "grouping": 1}
@@ -2129,7 +2239,7 @@ class Virtuals:
             return virtual
         devices = {segment[0] for segment in virtual.segments}
         room = self.room_virtual()
-        if room is None or room is virtual or not devices <= set(ROOM_DEVICES):
+        if room is None or room is virtual or not devices <= set(ROOM_MEMBERS):
             return virtual
         shown = room.active_effect
         if shown is None or isinstance(shown, DummyEffect) or not is_room_effect(shown):
@@ -2142,7 +2252,7 @@ class Virtuals:
         if not is_room_effect(self._ledfx.effects.get_class(type_id)):
             return None
         devices = {segment[0] for segment in virtual.segments}
-        if not devices or not devices <= set(ROOM_DEVICES):
+        if not devices or not devices <= set(ROOM_MEMBERS):
             return None
         room = self.room_virtual()
         return None if room is None or room is virtual else room

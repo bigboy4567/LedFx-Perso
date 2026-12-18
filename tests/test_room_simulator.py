@@ -86,8 +86,8 @@ def test_the_layout_says_what_the_room_plays(room_core: MagicMock) -> None:
     assert RoomEndpoint(room_core).describe()["effect"] is None
     from ledfx.configuration.fields import VirtualIdStr
 
-    room_core.virtuals.set_effect(VirtualIdStr(room.id), "room_drop", None)
-    assert RoomEndpoint(room_core).describe()["effect"] == "room_drop"
+    room_core.virtuals.set_effect(VirtualIdStr(room.id), "room_mosaic", None)
+    assert RoomEndpoint(room_core).describe()["effect"] == "room_mosaic"
 
 
 def test_without_a_room_there_is_nothing_to_show(

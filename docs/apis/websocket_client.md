@@ -784,4 +784,3 @@ These could be considered for future enhancements if use cases emerge.
 - **WebSocket Handler Pattern**: See `ledfx/api/websocket.py`
 - **REST API Patterns**: See `ledfx/api/*.py`, especially helpers in `RestEndpoint`
 - **Event System**: See `ledfx/events.py`
-- **Project Coding Standards**: See `.github/copilot-instructions.md`

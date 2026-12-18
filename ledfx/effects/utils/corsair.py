@@ -188,9 +188,11 @@ def mat_layout(pixel_count: int) -> Mat:
 # The LED strip on the wall (the "led du mur" device, over DDP): the last device of the
 # chain, after the PC
 WALL_LEDS = 150
+# The LED strip under the bed (the "ruban" device, "Sous le lit", over DDP): after the wall
+BED_LEDS = 122
 
-# Bands each device answers to: the fans, the pump and the wall the bass, the RAM the
-# mids, the keyboard and the pad the treble
+# Bands each device answers to: the fans, the pump, the wall and the bed the bass, the RAM
+# the mids, the keyboard and the pad the treble
 LOWS, MIDS, HIGHS = range(3)
 
 
@@ -228,7 +230,7 @@ def _device_path(kind: str, pixel_count: int) -> tuple[FloatArray, int]:
     if kind == "aio":
         aio = aio_layout(pixel_count)
         return np.where(aio.pump, aio.angle, 1.0), LOWS
-    if kind == "wall":
+    if kind in ("wall", "bed"):
         return np.arange(pixel_count) / max(pixel_count - 1, 1), LOWS
     ram = ram_layout(pixel_count)
     return (ram.stick + ram.height) / max(ram.sticks, 1), MIDS
@@ -244,14 +246,20 @@ _DESK_DEVICES: Devices = (
 )
 _PC_DEVICES: Devices = _DESK_DEVICES[2:]
 _WALL_DEVICES: Devices = (("wall", WALL_LEDS),)
+_BED_DEVICES: Devices = (("bed", BED_LEDS),)
 
 # The device groups of the setup, in the order their segments run: the PC alone, the
-# whole desk, and the whole desk with the wall after it. The PC alone with the wall
-# is left out: its 262 LEDs are as many as the whole desk, so the count could not tell
-# them apart.
+# whole desk, the whole desk with the wall after it, and the strip under the bed after
+# that. The PC alone with the wall is left out: its 262 LEDs are as many as the whole
+# desk, so the count could not tell them apart.
 RIGS: dict[int, Devices] = {
     sum(count for _, count in devices): devices
-    for devices in (_PC_DEVICES, _DESK_DEVICES, _DESK_DEVICES + _WALL_DEVICES)
+    for devices in (
+        _PC_DEVICES,
+        _DESK_DEVICES,
+        _DESK_DEVICES + _WALL_DEVICES,
+        _DESK_DEVICES + _WALL_DEVICES + _BED_DEVICES,
+    )
 }
 
 
@@ -419,6 +427,8 @@ DESK_SPANS: dict[str, tuple[float, float]] = {
     "ram": (0.88, 1.0),
     # The led du mur runs along the wall above the PC, across the PC's width
     "wall": (0.64, 1.0),
+    # The strip under the bed is to the left of the PC (the mat is between), and lower
+    "bed": (0.22, 0.61),
 }
 # True when the wall's first LED is on the far side of the PC from the keyboard
 WALL_REVERSED = False
@@ -427,12 +437,14 @@ WALL_REVERSED = False
 WALL_ENTERED_AT_END = True
 # The room's full height (the desk to the wall), in desk widths
 ROOM_HEIGHT = 0.6
+# How high the strip under the bed is, 0 at the desk: below it, near the floor
+BED_HEIGHT = -0.35
 
 # The devices of the room that can be moved, and how far from their place (to the right and up,
 # in desk widths) a device can be put. The gear is not where the layout puts it in every
 # room: the simulator moves the devices (see ledfx.api.room, ledfx.room) and every Room effect
 # follows, since they all take the places of the LEDs from here.
-MOVABLE = ("keyboard", "mat", "fans", "aio", "ram", "wall")
+MOVABLE = ("keyboard", "mat", "fans", "aio", "ram", "wall", "bed")
 OFFSET_LIMITS = (1.0, 0.6)
 _offsets: dict[str, tuple[float, float]] = {}
 _layout_version = 0
@@ -500,6 +512,10 @@ def _desk_device(kind: str, pixel_count: int) -> tuple[FloatArray, FloatArray]:
         # High on the wall, along it from one end to the other
         along = np.arange(pixel_count) / max(pixel_count - 1, 1)
         return (1 - along if WALL_REVERSED else along), np.ones(pixel_count)
+    if kind == "bed":
+        # Low in the room, along it from one end to the other
+        along = np.arange(pixel_count) / max(pixel_count - 1, 1)
+        return along, np.full(pixel_count, BED_HEIGHT)
     ram = ram_layout(pixel_count)
     return ram.stick / max(ram.sticks - 1, 1), 0.35 + 0.3 * ram.height
 
@@ -547,6 +563,13 @@ class Room:
     wall: BoolArray
     across: FloatArray
     path: FloatArray
+    # Which LEDs are the strip under the bed (none without it)
+    bed: BoolArray
+
+    @property
+    def pc(self) -> BoolArray:
+        """The LEDs of the PC: what the bass drives, neither the wall nor the bed."""
+        return ~self.wall & ~self.bed & (self.rig.band != HIGHS)
 
     def distance_from(self, x: float, height: float) -> FloatArray:
         """How far each LED is from a point of the room, in desk widths."""
@@ -558,12 +581,18 @@ def room_layout(pixel_count: int) -> Room:
     desk = desk_layout(pixel_count)
     devices = RIGS.get(pixel_count)
     height = desk.height
+    kinds = [kind for kind, _ in devices] if devices is not None else []
     if devices is None:
         wall = np.ones(pixel_count, dtype=bool)
-    elif devices[-1][0] == "wall":
-        wall = rig.stage == rig.stages - 1
+    elif "wall" in kinds:
+        wall = rig.stage == kinds.index("wall")
     else:
         wall = np.zeros(pixel_count, dtype=bool)
+    bed = (
+        rig.stage == kinds.index("bed")
+        if "bed" in kinds
+        else np.zeros(pixel_count, dtype=bool)
+    )
     if devices is not None and devices[0][0] == "keyboard":
         # Seen from the front, the keyboard's far rows sit a little higher than its near ones
         height = height.copy()
@@ -576,4 +605,4 @@ def room_layout(pixel_count: int) -> Room:
     if devices is not None and wall.any() and WALL_ENTERED_AT_END:
         # The wall's LEDs are a block at the end of the chain, taken from its last LED back
         path[wall] = path[wall][::-1]
-    return Room(rig, desk.x, height, wall, np.where(wall, rig.local, 0.0), path)
+    return Room(rig, desk.x, height, wall, np.where(wall, rig.local, 0.0), path, bed)

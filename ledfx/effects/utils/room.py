@@ -140,7 +140,7 @@ class RoomEffect(CorsairEffect, GradientEffect):
         self.path: FloatArray = room.path
         # The middle of the PC, where what the bass makes starts; the middle of the room
         # when there is no PC (any other strip)
-        pc = ~room.wall & (room.rig.band != HIGHS)
+        pc = room.pc
         self.hub = (
             (float(self.x[pc].mean()), float(self.y[pc].mean()))
             if pc.any()
@@ -200,13 +200,6 @@ class RoomEffect(CorsairEffect, GradientEffect):
             if hasattr(self, name)
         }
 
-    def adopt(self, other: "RoomEffect") -> None:
-        """Take over what another Room effect has learned of the music, so that this one,
-        started in the middle of a song (by the Autopilot), is already on the beat, at the
-        song's tempo and against its peaks, instead of learning them again."""
-        for name, value in other.music_state().items():
-            setattr(self, name, value)
-
     def sync_layout(self) -> None:
         """Work out the places of the LEDs again if the devices were moved (in the simulator)
         since this effect did: it starts over where it is, on the music it was playing."""
@@ -221,10 +214,6 @@ class RoomEffect(CorsairEffect, GradientEffect):
                     base.on_activate(self, self.pixel_count)
             for name, value in music.items():
                 setattr(self, name, value)
-
-    def runs_first(self) -> list[int]:
-        """The first LED of each device."""
-        return [first for first, _ in self.runs]
 
     def draw(self, dt: float) -> FloatArray:
         """The frame: one color per LED, (size, 3)."""
@@ -335,10 +324,6 @@ class RoomEffect(CorsairEffect, GradientEffect):
             self._afterglow = np.zeros_like(frame)
         self._afterglow = np.maximum(self._afterglow * float(np.exp(-dt * fade)), frame)
         return self._afterglow
-
-    def random_led(self) -> int:
-        """A LED chosen at random."""
-        return int(self._rng.integers(self.size))
 
     def distance_to(self, x: float, y: float) -> FloatArray:
         """How far each LED is from a point of the room, in desk widths."""
